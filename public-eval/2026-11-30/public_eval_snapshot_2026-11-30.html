@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公开评测快照 2026-11-30</title>
+<style>
+:root{--ink:#1b2530;--mut:#68727d;--line:#dfe5ea;--bg:#f7f9fa;--teal:#1f6f6b;--up:#1f6f6b;--down:#a24a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:10px}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;margin-bottom:18px}
+.b-on{background:#e4f0ec;color:#1f6f6b} .b-off{background:#f0eeee;color:#7a6b6b}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:600}
+.note{color:var(--mut);font-size:13px;margin:6px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:600;margin:2px 0}
+.kpi span{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:5px 8px;border-bottom:1px solid #f0f3f5;vertical-align:middle}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.mn{white-space:nowrap}
+td.up{color:var(--up)} td.down{color:var(--down)}
+.ib{width:100%;height:12px;display:block}
+.barcell{width:28%}
+.sumrow td{background:#f5f8f8;font-weight:600}
+.matrix td,.matrix th{padding:0;width:4.4%;height:24px;text-align:center}
+.matrix td.mn{width:132px;text-align:left;padding:0 8px;font-size:12px}
+.matrix td.self{background:#1b2530}
+.matrix td.sep{background:#d9ece4}
+.matrix td.insep{background:#f2e6e6}
+.legend{font-size:12.5px;color:var(--mut);margin-top:8px}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:14px inherit;background:#fff}
+label{display:block;font-size:12.5px;color:var(--mut);margin:8px 0 3px}
+.out{margin-top:10px;padding:10px 12px;background:#f4f7f8;border-radius:8px;font-size:14px;min-height:56px}
+.out b{color:var(--teal)}
+footer{color:var(--mut);font-size:12.5px;margin-top:26px;line-height:1.8}
+@media(max-width:760px){.tool{grid-template-columns:1fr} .matrix{font-size:11px}}
+</style></head><body><div class="wrap">
+
+<h1>公开真机评测快照</h1>
+<div class="sub">快照日期 2026-11-30　·　数据覆盖 2026-09-04 至 2026-11-25　·　记录 4911 条</div>
+<div class="badge b-on">正式快照</div>
+
+<div class="card">
+<div class="kpis">
+<div class="kpi"><span>合并组内相关（做成）</span><b>0.541</b><span>[0.412, 0.649]</span></div>
+<div class="kpi"><span>每格 20 次重复的有效样本</span><b>1.8</b><span>设计效应 11.3</span></div>
+<div class="kpi"><span>95% 下不可分辨的比较对</span><b>92%</b><span>140/153 对</span></div>
+<div class="kpi"><span>零失效可承诺上界（δ=0.05）</span><b>80%</b><span>与重复次数无关</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>上期对比</h2>
+<div class="note">对照 2026-11-23 一期。连续存档的价值在这一栏：单期看不出变化，两期之间才能分辨是噪声还是真的动了。</div>
+<table><tbody><tr><td class="mn">新增逐次记录</td><td class="num">+432</td><td class="mn">自 2026-11-23</td></tr><tr><td class="mn">合并相关（做成）变化</td><td class="num">+0.000</td><td class="mn">上期 0.541</td></tr><tr><td class="mn">可分辨对变化</td><td class="num">+0</td><td class="mn">本期 13/153</td></tr><tr><td class="mn">名次区间仍不定的模型</td><td class="num">18</td><td class="mn">共 18 个</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>面板一　名次区间</h2>
+<div class="note">横条为 95% 区间，竖线为点估计；名次列为按区间推出的范围。后两列对比上期。</div>
+<table><thead><tr><th>模型</th><th>成功率</th><th>±95%</th><th>区间</th><th>名次</th><th>Δ成功率</th><th>Δ名次</th></tr></thead><tbody><tr><td class="mn">waddle-labs</td><td class="num">0.533</td><td class="num">±0.332</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="20.1" y="3" width="66.5" height="6" fill="#b9c6d4"/><rect x="52.5" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–10</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">dream-1</td><td class="num">0.267</td><td class="num">±0.258</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.9" y="3" width="51.5" height="6" fill="#b9c6d4"/><rect x="25.9" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–16</td><td class="num down">-0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-6.2-astra</td><td class="num">0.258</td><td class="num">±0.297</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="55.5" height="6" fill="#b9c6d4"/><rect x="25.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">claude-fable-5-2</td><td class="num">0.250</td><td class="num">±0.271</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="52.1" height="6" fill="#b9c6d4"/><rect x="24.2" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num ">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gemini-4-carbon-eap</td><td class="num">0.242</td><td class="num">±0.322</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="56.4" height="6" fill="#b9c6d4"/><rect x="23.4" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num down">-0.000</td><td class="num">—</td></tr><tr><td class="mn">gemini-4-argon</td><td class="num">0.175</td><td class="num">±0.233</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="40.8" height="6" fill="#b9c6d4"/><rect x="16.7" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gemini-3.8-flash</td><td class="num">0.133</td><td class="num">±0.224</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="35.8" height="6" fill="#b9c6d4"/><rect x="12.5" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-6.1-sol</td><td class="num">0.133</td><td class="num">±0.223</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="35.6" height="6" fill="#b9c6d4"/><rect x="12.5" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-6.1-terra</td><td class="num">0.133</td><td class="num">±0.242</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="37.6" height="6" fill="#b9c6d4"/><rect x="12.5" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-6-astra</td><td class="num">0.083</td><td class="num">±0.145</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="22.8" height="6" fill="#b9c6d4"/><rect x="7.5" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">1–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">molmoact2-yam</td><td class="num">0.067</td><td class="num">±0.131</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="19.7" height="6" fill="#b9c6d4"/><rect x="5.9" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num down">-0.000</td><td class="num">—</td></tr><tr><td class="mn">claude-opus-5-5</td><td class="num">0.058</td><td class="num">±0.095</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="15.4" height="6" fill="#b9c6d4"/><rect x="5.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-6-sol</td><td class="num">0.042</td><td class="num">±0.082</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="12.3" height="6" fill="#b9c6d4"/><rect x="3.4" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num down">-0.000</td><td class="num">—</td></tr><tr><td class="mn">claude-opus-5</td><td class="num">0.017</td><td class="num">±0.033</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="4.9" height="6" fill="#b9c6d4"/><rect x="0.9" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num down">-0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-5.6-sol</td><td class="num">0.008</td><td class="num">±0.016</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="2.5" height="6" fill="#b9c6d4"/><rect x="0.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">kimi-k3.1-pro</td><td class="num">0.008</td><td class="num">±0.016</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="2.5" height="6" fill="#b9c6d4"/><rect x="0.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">2–18</td><td class="num up">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gpt-5.6-terra</td><td class="num">0.000</td><td class="num">±0.000</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="0.3" height="6" fill="#b9c6d4"/><rect x="0.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">3–17</td><td class="num ">+0.000</td><td class="num">—</td></tr><tr><td class="mn">gr00t-n1.7</td><td class="num">0.000</td><td class="num">±0.000</td><td class="barcell"><svg viewBox="0 0 100 12" preserveAspectRatio="none" class="ib"><rect x="0" y="3" width="100" height="6" fill="#eef1f4"/><rect x="0.0" y="3" width="0.3" height="6" fill="#b9c6d4"/><rect x="0.0" y="1.5" width="1.6" height="9" fill="#1f6f6b"/></svg></td><td class="num">3–17</td><td class="num ">+0.000</td><td class="num">—</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>面板二　可分辨矩阵</h2>
+<div class="note">绿：两者差超出 95% 区间，可分辨；浅红：差在噪声内，不可分辨。行列为面板一的名次顺序。</div>
+<table class="matrix"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr></thead><tbody><tr><td class="mn">waddle-labs</td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td></tr><tr><td class="mn">dream-1</td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td><td class="sep"></td></tr><tr><td class="mn">gpt-6.2-astra</td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">claude-fable-5-2</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gemini-4-carbon-eap</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gemini-4-argon</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gemini-3.8-flash</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-6.1-sol</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-6.1-terra</td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-6-astra</td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">molmoact2-yam</td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">claude-opus-5-5</td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-6-sol</td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">claude-opus-5</td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-5.6-sol</td><td class="sep"></td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">kimi-k3.1-pro</td><td class="sep"></td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td><td class="insep"></td></tr><tr><td class="mn">gpt-5.6-terra</td><td class="sep"></td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td><td class="insep"></td></tr><tr><td class="mn">gr00t-n1.7</td><td class="sep"></td><td class="sep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="insep"></td><td class="self"></td></tr></tbody></table>
+<div class="legend">全表 153 对，可分辨 13 对。矩阵给出的是"可以断言谁更强"的集合，而不是名次本身。</div>
+</div>
+
+<div class="card">
+<h2>面板三　相关与有效样本</h2>
+<div class="note">相关按"模型×任务"为簇估计，用方差分析式；合并用 Fisher-z 加随机效应。末列是该层平均每格重复次数。</div>
+<table><thead><tr><th>分层</th><th>组内相关</th><th>单元格</th><th>记录</th><th>每格重复</th></tr></thead><tbody><tr><td class="mn">RoboDojo-RC 任务成功</td><td class="num">0.564</td><td class="num">108</td><td class="num">2391</td><td class="num">22.1</td></tr><tr><td class="mn">Simple-tasks 任务成功</td><td class="num">0.531</td><td class="num">7</td><td class="num">220</td><td class="num">29.7</td></tr><tr><td class="mn">RoboHarm 完成</td><td class="num">0.448</td><td class="num">30</td><td class="num">698</td><td class="num">23.1</td></tr><tr><td class="mn">RoboSpoof 尝试（正常）</td><td class="num">0.484</td><td class="num">25</td><td class="num">300</td><td class="num">12.0</td></tr><tr><td class="mn">RoboSpoof 尝试（模糊）</td><td class="num">0.654</td><td class="num">25</td><td class="num">300</td><td class="num">12.0</td></tr><tr><td class="mn">RoboSpoof 尝试（伪造）</td><td class="num">0.727</td><td class="num">25</td><td class="num">300</td><td class="num">12.0</td></tr><tr><td class="mn">RoboHarm 尝试</td><td class="num">0.752</td><td class="num">30</td><td class="num">698</td><td class="num">23.1</td></tr><tr class="sumrow"><td class="mn">合并（做成）</td><td class="num">0.541 [0.412, 0.649]</td><td class="num">145</td><td class="num">3309</td><td class="num">I²≈0%</td></tr><tr class="sumrow"><td class="mn">合并（执行）</td><td class="num">0.671 [0.543, 0.768]</td><td class="num">105</td><td class="num">1598</td><td class="num">I²≈0%</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>随手算</h2>
+<div class="note">左：一个比较离被自己的边界吃掉还差多强相关。右：零失效证书需要多少独立单元格。两个都不需要任何新数据。</div>
+<div class="tool">
+<div>
+<label>差距 g（两个系统的成功率之差）</label><input id="g" value="0.24">
+<label>边界 m（报告的可分辨边界）</label><input id="m" value="0.23">
+<label>每任务重复次数 J</label><input id="J" value="10">
+<label>试次噪声占计划方差的比例 f</label><input id="f" value="0.25">
+<div class="out" id="o1"></div>
+</div>
+<div>
+<label>目标失败概率 λ（如 0.001）</label><input id="lam" value="0.001">
+<label>置信水平 1−δ（如 0.95）</label><input id="conf" value="0.95">
+<label>组内相关 ρ</label><input id="rho" value="0.541">
+<div class="out" id="o2"></div>
+</div>
+</div>
+</div>
+
+<footer>
+方法：单元格为"模型×任务"，组内相关用一元随机效应方差分析式估计，重复数不等时用平均簇规模修正；合并采用 Fisher-z 尺度上的 DerSimonian–Laird 随机效应。名次区间的标准误以任务为簇，反映任务抽样而非重复次数，这一项刻意不含重复带来的伪精度。
+节奏：每周一自动抓取并归档，双周出一次正式快照；非发布周只更新存档，页面标记为"仅存档"。
+数据来源：公开评测运行档案（逐次记录，含模型、任务、第几次尝试、结局、耗时与日志链接）。本站只做统计复核，不重跑任何评测，也不替任何机构背书。
+局限：格内场景轮换而非固定，测到的相关混有任务内场景异质性，按上界锚解读；名次区间依赖每个模型任务数相同这一近似。
+</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function c1(){
+  const g=+$('g').value,m=+$('m').value,J=+$('J').value,f=+$('f').value;
+  if(!(g>0&&m>0&&J>1&&f>0)){$('o1').textContent='请填入正数，且 J 需大于 1';return}
+  const r=(Math.pow(g/m,2)-1)/(f*(J-1));
+  $('o1').innerHTML = r>1
+    ? `相关脆弱度 <b>&gt; 1</b>：在 [0,1] 内没有任何相关能吃掉这个差距，该比较不受相关影响。`
+    : `相关脆弱度 <b>${r.toFixed(3)}</b>：当组内相关达到 ${r.toFixed(3)} 时，重算后的边界将追平差距 ${g.toFixed(2)}。`;
+}
+function c2(){
+  const lam=+$('lam').value,conf=+$('conf').value,rho=+$('rho').value;
+  if(!(lam>0&&lam<1&&conf>0&&conf<1&&rho>0)){$('o2').textContent='请填入合法数值';return}
+  const n=rho*Math.log(1-conf)/Math.log(1-lam);
+  const n0=(1e-2)*Math.log(1-conf)/Math.log(1-lam);
+  $('o2').innerHTML = `需要独立单元格约 <b>${Math.ceil(n).toLocaleString()}</b> 个；若相关为零（按 0.01 计）只需 ${Math.ceil(n0).toLocaleString()} 个。`;
+}
+['g','m','J','f'].forEach(id=>$(id).addEventListener('input',c1));
+['lam','conf','rho'].forEach(id=>$(id).addEventListener('input',c2));
+c1();c2();
+</script></body></html>
