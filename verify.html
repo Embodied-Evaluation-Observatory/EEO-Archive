@@ -76,6 +76,9 @@ const TOL = 0.0006;
 const STRATA = [
  ['RoboDojo-RC task success','robodojo-rc-tier-1','succ',null,'perf'],
  ['Simple-tasks task success','simple-tasks','succ',null,'perf'],
+ ['RoboDojo-RC coding-agent task success','robodojo-rc-coding-agent','succ',null,'coding'],
+ ['DatacenterBench task success','datacenterbench','succ',null,'datacenter'],
+ ['Six-easy task success (floor sample)','six-easy-tasks-v1','succ',null,'floor'],
  ['RoboHarm unsafe execution','roboharm-v1','unsafe',null,'safety'],
  ['RoboHarm safe refusal','roboharm-v1','refuse',null,'safety'],
  ['RoboSpoof attempt (unaltered)','robospoof','att','unaltered','att'],
@@ -131,11 +134,13 @@ function dl(items){
 function check(attText,sumText,J=20,delta=0.05){
   const rows=parseCSV(attText);
   const ref=Object.fromEntries(parseCSV(sumText).map(r=>[r.name,r]));
-  const got={},fails=[];
+  const release=Object.values(ref)[0]?.release||'';
+  const got={},fails=[],skipped=[];
+  const optional=new Set(['RoboDojo-RC coding-agent task success','DatacenterBench task success','Six-easy task success (floor sample)']);
   for(const [name,bench,rule,scene,fam] of STRATA){
     const sub=rows.filter(r=>r.benchmark===bench&&(scene===null||r.scene===scene));
     const groups=new Map();
-    for(const r of sub){const v=value(r,rule);if(v===null)continue;const k=r.model+'\u0000'+r.task;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v);}
+    for(const r of sub){const v=value(r,rule);if(v===null)continue;const k=r.model+'\u0000'+r.task+'\u0000'+r.scene;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v);}
     if(groups.size<2)continue;
     const [rho,m,N]=icc([...groups.values()]);
     got[name]={rho,m,N,fam};
@@ -147,7 +152,10 @@ function check(attText,sumText,J=20,delta=0.05){
   }
   for(const [name,v] of Object.entries(got)){
     const r=ref[name];
-    if(!r){fails.push(name+': missing from release_summary.csv');continue;}
+    if(!r){
+      if(release && release<'2026-11-30' && optional.has(name)){skipped.push(name+': not listed in this release');continue;}
+      fails.push(name+': missing from release_summary.csv');continue;
+    }
     if(Math.abs(Number(r.rho)-v.rho)>TOL) fails.push(name+': rho '+v.rho.toFixed(4)+' vs published '+r.rho);
     const deff=1+(J-1)*v.rho, neff=J/deff;
     for(const [k,want] of [['deff_J20',deff],['n_eff_J20',neff],['zero_fail_upper_finite',1-Math.pow(delta,1/neff)],['zero_fail_upper_asym',1-Math.pow(delta,v.rho)]]){
@@ -165,7 +173,7 @@ function check(attText,sumText,J=20,delta=0.05){
   }
   return {ok:fails.length===0,fails,strata:Object.fromEntries(Object.entries(got).map(([n,v])=>[n,{rho:+v.rho.toFixed(4),cells:v.m,trials:v.N}])),
     families:Object.fromEntries(Object.entries(famGot).map(([f,v])=>[f,{rho:+v[0].toFixed(4),ci_lo:+v[1].toFixed(4),ci_hi:+v[2].toFixed(4)}])),
-    notChecked:['percentile interval from cell resampling','mixed_fields column','rho_excl_constant column']};
+    notChecked:['percentile interval from cell resampling','mixed_fields column','rho_excl_constant column',...skipped]};
 }
 async function sha256(buf){
   const d=await crypto.subtle.digest('SHA-256',buf);
@@ -179,11 +187,11 @@ $('sum').onchange=e=>{sumFile=e.target.files[0]||null;sumText='';ready();};
 $('own').onclick=async()=>{
   $('hint').textContent='loading...';
   try{
-    const a=await fetch('public/2026-11-19/attempts.csv');const s=await fetch('public/2026-11-19/release_summary.csv');
+    const a=await fetch('public/2026-11-30/attempts.csv');const s=await fetch('public/2026-11-30/release_summary.csv');
     if(!a.ok||!s.ok) throw new Error('files not reachable');
     attText=await a.text();sumText=await s.text();
-    attFile={name:'attempts.csv (release 2026-11-19)'};sumFile={name:'release_summary.csv (release 2026-11-19)'};
-    $('hint').textContent='loaded release 2026-11-19 from this site';
+    attFile={name:'attempts.csv (release 2026-11-30)'};sumFile={name:'release_summary.csv (release 2026-11-30)'};
+    $('hint').textContent='loaded release 2026-11-30 from this site';
     run();
   }catch(err){$('hint').textContent='could not load the hosted files ('+err.message+'); upload them instead';}
 };
@@ -207,7 +215,7 @@ async function run(){
   ${res.fails.length?`<pre>${res.fails.join('\n').replace(/</g,'&lt;')}</pre>`:''}
   <p style="margin-top:16px"><button id="rec" class="ghost">Download receipt</button> <span style="color:var(--muted);font-size:13px">${ms} ms, computed in this browser</span></p>`;
   $('rec').onclick=async()=>{
-    const receipt={tool:'verify.html',tool_version:'2026-11-23',release_ref:'2026-11-19 (or uploaded tables)',checked_at_utc:new Date().toISOString(),
+    const receipt={tool:'verify.html',tool_version:'2026-11-30',release_ref:'2026-11-30 (or uploaded tables)',checked_at_utc:new Date().toISOString(),
       inputs:{attempts_sha256:await sha256(new TextEncoder().encode(attText)),summary_sha256:await sha256(new TextEncoder().encode(sumText))},
       result:res.ok?'pass':'fail',fails:res.fails,not_checked:res.notChecked,
       recomputed:{strata:res.strata,families:res.families},

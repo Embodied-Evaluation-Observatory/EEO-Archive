@@ -25,6 +25,7 @@ the bytes.
 | 2026-11-15 | Hash only | snapshot held, hash published |
 | 2026-11-17 | Open | snapshot redistributed; L3 reachable by any reader |
 | 2026-11-19 | Open | snapshot referenced from the 2026-11-17 release and verified against its manifest; L3 reachable by any reader |
+| 2026-11-30 | Open | snapshot redistributed with the release; L3 reachable by any reader |
 
 ## Contact address
 

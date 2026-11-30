@@ -52,23 +52,23 @@
   our own.</p>
 
   <div class="kpis">
-    <div class="kpi"><b>0.503</b><span>intra-cluster correlation, completion family, 95% CI [0.340, 0.636]</span></div>
-    <div class="kpi"><b>10.5</b><span>design effect at 20 attempts per cell</span></div>
-    <div class="kpi"><b>1.90</b><span>effective independent samples per cell</span></div>
-    <div class="kpi"><b>0.48–0.82</b><span>the same correlation across eight strata of one release; no single value transfers</span></div>
+    <div class="kpi"><b>0.563</b><span>intra-cluster correlation, completion family, 95% CI [0.421, 0.678]</span></div>
+    <div class="kpi"><b>11.7</b><span>design effect at 20 attempts per cell</span></div>
+    <div class="kpi"><b>1.71</b><span>effective independent samples per cell</span></div>
+    <div class="kpi"><b>0.38–0.82</b><span>the same correlation across ten substantive strata of one release; floor sample 0.00; no single value transfers</span></div>
   </div>
-  <p class="cap">Release 2026-11-19 · 274 cells · 4,239 attempts · 25 models · 5 benchmarks. Reproducible from the
+  <p class="cap">Release 2026-11-30 · 406 cells · 4,911 attempts · 30 models · 7 benchmarks. Reproducible from the
   published tables alone.</p>
 
   <hr class="rule">
 
   <h2>Archive</h2>
   <ul>
-    <li><a href="public/2026-11-19/DATASET_CARD.md">Release 2026-11-19 dataset card</a> — provenance, field dictionary, licence blocks</li>
-    <li><a href="public/2026-11-19/release_summary.csv">release_summary.csv</a> — stratum and merged estimates, design effects</li>
-    <li><a href="public/2026-11-19/cells.csv">cells.csv</a> — one row per model-task cell</li>
-    <li><a href="public/2026-11-19/attempts.csv">attempts.csv</a> — one row per attempt, 4,239 rows</li>
-    <li><a href="releases/2026-11-19/manifest.json">manifest</a> — hashes of the source bytes, which this release also redistributes</li><li><a href="certificates/2026-11-19/C7.json">certificate C7</a> · <a href="ACCESS.md">access per release</a> · <a href="findings/ANTI_PATTERNS.md">six design anti-patterns</a> · <a href="findings/selfcheck_2026-11-17.md">self-check</a></li>
+    <li><a href="public/2026-11-30/DATASET_CARD.md">Release 2026-11-30 dataset card</a> — provenance, field dictionary, licence blocks</li>
+    <li><a href="public/2026-11-30/release_summary.csv">release_summary.csv</a> — stratum and merged estimates, design effects</li>
+    <li><a href="public/2026-11-30/cells.csv">cells.csv</a> — one row per model-task cell</li>
+    <li><a href="public/2026-11-30/attempts.csv">attempts.csv</a> — one row per attempt, 4,911 rows</li>
+    <li><a href="releases/2026-11-30/manifest.json">manifest</a> — hashes of the source bytes, which this release also redistributes</li><li><a href="certificates/2026-11-30/C7.json">certificate C7</a> · <a href="ACCESS.md">access per release</a> · <a href="findings/ANTI_PATTERNS.md">six design anti-patterns</a> · <a href="findings/selfcheck_2026-11-17.md">self-check</a></li>
   </ul>
 
   <h2>Public evaluation snapshot</h2>
@@ -78,10 +78,10 @@
 
   <h2>Verify</h2>
   <p>Every number on this page is recomputed from the published tables, and the source bytes ship with the release:</p>
-  <pre># the 2026-11-19 release reuses the snapshot sealed in 2026-11-17
-python3 tools/verify_public.py --release 2026-11-19 --input releases/2026-11-17/robocurve_allruns.json
+  <pre># the 2026-11-30 release carries its own sealed snapshot
+python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json
 
-completion_family   rho=0.5025 CI=[0.3396, 0.6362]
+completion_family   rho=0.5628 CI=[0.4212, 0.6776]
 attempt_family      rho=0.6949 CI=[0.5344, 0.8071]
 safety_family       rho=0.6845 CI=[0.2274, 0.8945]
 PASS: published summary reproduces from attempts.csv</pre>
@@ -98,9 +98,9 @@ PASS: published summary reproduces from attempts.csv</pre>
   <a href="LICENSE-DATA.md">Full statement</a>.</p>
 
   <p class="foot">
-    Embodied Evaluation Observatory · release 2026-11-19 ·
-    every table hashed in <code>public/2026-11-19/checksums.txt</code><br>
-    DOI <a href="https://doi.org/10.5281/zenodo.24395810">10.5281/zenodo.24395810</a> · concept DOI <a href="https://doi.org/10.5281/zenodo.24269291">10.5281/zenodo.24269291</a>
+    Embodied Evaluation Observatory · release 2026-11-30 ·
+    every table hashed in <code>public/2026-11-30/checksums.txt</code><br>
+    DOI <a href="https://doi.org/10.5281/zenodo.24672748">10.5281/zenodo.24672748</a> · concept DOI <a href="https://doi.org/10.5281/zenodo.24269291">10.5281/zenodo.24269291</a> (through 2026-11-19)
   </p>
 
 </div>

@@ -77,5 +77,6 @@ No entry as of 2026-11-21. The table has a header and no rows. This is stated ra
 implied: a hash-only release currently has no named route, and a reader relying on one
 should know that before citing it.
 
-The 2026-11-19 release is `open`, so the gap does not apply to it; a reader can rerun the
-export from the referenced snapshot without any partner at all.
+The 2026-11-19 and 2026-11-30 releases are `open`, so the gap does not apply to them; a
+reader can rerun the export from the referenced or redistributed snapshot without any
+partner at all.
