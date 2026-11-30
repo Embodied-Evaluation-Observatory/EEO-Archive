@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DatacenterBench 单榜 2026-11-30</title>
+<style>
+:root{--ink:#1b2530;--mut:#68727d;--line:#dfe5ea;--bg:#f7f9fa;--teal:#1f6f6b}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:25px;margin:0 0 6px} .sub{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.card h2{font-size:17px;margin:0 0 4px;font-weight:600}
+.note{color:var(--mut);font-size:13px;margin:6px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi b{display:block;font-size:21px;font-weight:600;margin:2px 0} .kpi span{color:var(--mut);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px} th{text-align:left;color:var(--mut);font-weight:500;border-bottom:1px solid var(--line);padding:6px 8px}
+td{padding:5px 8px;border-bottom:1px solid #f0f3f5} td.num{text-align:right;font-variant-numeric:tabular-nums} td.mn{white-space:nowrap}
+.tag{color:var(--teal);font-size:12px} .warn{background:#fbf5e8;border:1px solid #eadfc4;border-radius:8px;padding:10px 12px;font-size:13px}
+footer{color:var(--mut);font-size:12.5px;margin-top:24px;line-height:1.8}
+</style></head><body><div class="wrap">
+<h1>DatacenterBench 单榜</h1>
+<div class="sub">日期 2026-11-30　·　9 个模型　·　10 个任务　·　270 条记录</div>
+<div class="card">
+<div class="kpis">
+<div class="kpi"><span>组内相关</span><b>0.426</b><span>每格 3.0 次重复</span></div>
+<div class="kpi"><span>设计效应</span><b>1.85</b><span>有效样本 1.62</span></div>
+<div class="kpi"><span>95% 可分辨对</span><b>0/36</b><span>0% 可分辨</span></div>
+<div class="kpi"><span>名次区间跨度</span><b>1–9</b><span>全部模型</span></div>
+</div>
+<div class="warn">本榜独立展示，不并入公开快照的 pooled 相关与名次。每格只有 3 次重复，95% 下所有模型名次区间均为 1–9；本榜用于覆盖展示，不用于细排名。</div>
+</div>
+<div class="card">
+<h2>名次区间</h2>
+<div class="note">均值为跨任务平均成功率；标准误以任务为簇；名次区间按 95% 区间推导。</div>
+<table><thead><tr><th>模型</th><th></th><th>成功率</th><th>±95%</th><th>名次</th><th>任务数</th><th>记录数</th></tr></thead><tbody><tr><td class="mn">gpt-6.1-sol</td><td class="tag"></td><td class="num">0.367</td><td class="num">±0.247</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">gemini-4-argon</td><td class="tag"></td><td class="num">0.333</td><td class="num">±0.275</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">gpt-6-astra</td><td class="tag"></td><td class="num">0.333</td><td class="num">±0.258</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">claude-opus-5-5</td><td class="tag"></td><td class="num">0.200</td><td class="num">±0.144</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">muse-wonder-1.0</td><td class="tag"></td><td class="num">0.167</td><td class="num">±0.201</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">glm-5.3-flash</td><td class="tag">中文模型</td><td class="num">0.133</td><td class="num">±0.144</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">grok-4.7</td><td class="tag"></td><td class="num">0.133</td><td class="num">±0.144</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">kimi-k3</td><td class="tag">中文模型</td><td class="num">0.133</td><td class="num">±0.107</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr><tr><td class="mn">deepseek-v4.1-flash</td><td class="tag">中文模型</td><td class="num">0.100</td><td class="num">±0.196</td><td class="num">1–9</td><td class="num">10</td><td class="num">30</td></tr></tbody></table>
+</div>
+<footer>数据来源：RoboCurve 公开运行档案，benchmark=datacenterbench。仅做统计复核，不重跑评测。<br>
+本页不是正式 archive release，也不带 DOI；正式 release 见 EEO-Archive 的 public/ 目录。</footer>
+</div></body></html>

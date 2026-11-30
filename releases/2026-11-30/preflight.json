@@ -1,0 +1,36 @@
+{
+ "release": "2026-11-30",
+ "gate": "blocked",
+ "checks": [
+  {
+   "check": "manifest",
+   "ok": true,
+   "detail": "2 snapshot file(s) match bytes and sha256"
+  },
+  {
+   "check": "public tables",
+   "ok": true,
+   "detail": "7 published file(s) match checksums.txt"
+  },
+  {
+   "check": "recompute",
+   "ok": true,
+   "detail": "PASS: published summary reproduces from attempts.csv"
+  },
+  {
+   "check": "certificates",
+   "ok": true,
+   "detail": "certificate 47fbb68f3028 intact, issued 2026-11-30T03:42:02Z, layers recompute as recorded (L1, L2, L3)"
+  },
+  {
+   "check": "protocol binding",
+   "ok": true,
+   "detail": "certificate 844040b08bf9, protocol 844040b08bf9"
+  },
+  {
+   "check": "deposit files",
+   "ok": false,
+   "detail": "not verified: pass --zenodo-dir or --zenodo-checksums before publishing"
+  }
+ ]
+}

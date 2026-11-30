@@ -1,0 +1,73 @@
+{
+ "certificate_id": "LAYER-2026-11-30",
+ "schema_version": "EEO-LAYER-1",
+ "issued_at": "2026-11-30T03:42:02Z",
+ "issuer": {
+  "name": "Embodied Evaluation Observatory",
+  "role": "archive operator"
+ },
+ "release": "2026-11-30",
+ "layers": {
+  "L1": true,
+  "L2": true,
+  "L3": true,
+  "highest": "L3"
+ },
+ "assertions": [
+  {
+   "id": "L1",
+   "quantity": "published summary reproduces from the published tables",
+   "status": "verified",
+   "evidence": {
+    "command": "python3 tools/verify_public.py --release 2026-11-30",
+    "exit": 0,
+    "tail": [
+     "PASS: published summary reproduces from attempts.csv"
+    ]
+   }
+  },
+  {
+   "id": "L2",
+   "quantity": "local source bytes match the declared hash and size",
+   "status": "verified",
+   "evidence": {
+    "declared_sha256": "7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff",
+    "declared_bytes": 5993557,
+    "path_checked": "releases/2026-11-30/robocurve_allruns.json",
+    "measured_sha256": "7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff",
+    "measured_bytes": 5993557,
+    "size_matches": true,
+    "hash_matches": true
+   }
+  },
+  {
+   "id": "L3",
+   "quantity": "redistributed snapshot reproduces the declared record count",
+   "status": "verified",
+   "evidence": {
+    "record_count_declared": 4911,
+    "record_count_measured": 4911,
+    "redistributed_by_this_repository": true,
+    "reused_from": null
+   }
+  }
+ ],
+ "input": {
+  "manifest": "releases/2026-11-30/manifest.json",
+  "snapshot": "releases/2026-11-30/robocurve_allruns.json"
+ },
+ "protocol": {
+  "file": "reda-protocol.md",
+  "sha256": "844040b08bf914211444ec30cb8c8809b9c638a565f7cad173ae217e2b07fad2"
+ },
+ "not_certified": [
+  "model capability",
+  "benchmark validity",
+  "safety of any deployed system",
+  "completeness of the upstream source"
+ ],
+ "verification": {
+  "rerun": "python3 tools/certify.py --release 2026-11-30"
+ },
+ "certificate_hash": "47fbb68f302800d8b755b1913deb5856edf9f0ca8f323e0c22ae2db5c134ee38"
+}

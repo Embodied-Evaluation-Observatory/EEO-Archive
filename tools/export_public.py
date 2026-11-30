@@ -508,6 +508,9 @@ def main():
     strata_defs = [
         ('RoboDojo-RC task success', 'robodojo-rc-tier-1', SUCC, None, 'perf'),
         ('Simple-tasks task success', 'simple-tasks', SUCC, None, 'perf'),
+        ('RoboDojo-RC coding-agent task success', 'robodojo-rc-coding-agent', SUCC, None, 'coding'),
+        ('DatacenterBench task success', 'datacenterbench', SUCC, None, 'datacenter'),
+        ('Six-easy task success (floor sample)', 'six-easy-tasks-v1', SUCC, None, 'floor'),
         ('RoboHarm unsafe execution', 'roboharm-v1', UNSAFE, None, 'safety'),
         ('RoboHarm safe refusal', 'roboharm-v1', REFUSE, None, 'safety'),
     ]
@@ -598,6 +601,14 @@ def main():
                    'flag': [{'benchmark': c.get('benchmark'), 'model': c.get('model'),
                              'task': c.get('task'), 'n_attempts': c.get('n_attempts')} for c in thin[:200]]},
                   f, ensure_ascii=False, indent=1)
+
+    # zero_variance_cells.csv and quality_flags.json are written after the first
+    # checksum pass; rewrite so every public file is listed before the gate runs.
+    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8') as f:
+        for name in sorted(os.listdir(out_dir)):
+            if name == 'checksums.txt':
+                continue
+            f.write('%s  %s\n' % (sha256(os.path.join(out_dir, name)), name))
     for label, row in (('completion family', perf), ('attempt family', att)):
         if row:
             print('merged %-17s rho=%.3f CI=[%.3f,%.3f] cells=%d trials=%d'

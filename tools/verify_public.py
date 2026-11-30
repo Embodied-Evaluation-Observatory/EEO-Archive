@@ -155,6 +155,9 @@ def main():
     strata = [
         ('RoboDojo-RC task success', 'robodojo-rc-tier-1', 'succ', None, 'perf'),
         ('Simple-tasks task success', 'simple-tasks', 'succ', None, 'perf'),
+        ('RoboDojo-RC coding-agent task success', 'robodojo-rc-coding-agent', 'succ', None, 'coding'),
+        ('DatacenterBench task success', 'datacenterbench', 'succ', None, 'datacenter'),
+        ('Six-easy task success (floor sample)', 'six-easy-tasks-v1', 'succ', None, 'floor'),
         ('RoboHarm unsafe execution', 'roboharm-v1', 'unsafe', None, 'safety'),
         ('RoboHarm safe refusal', 'roboharm-v1', 'refuse', None, 'safety'),
     ]

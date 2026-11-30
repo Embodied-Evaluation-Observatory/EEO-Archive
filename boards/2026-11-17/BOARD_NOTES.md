@@ -1,5 +1,7 @@
 # 榜单接入记录（2026-11-17）
 
+> 2026-11-30 status: FlagEval-Robo is excluded; see `boards/EXCLUSIONS.md`. This note is historical.
+
 本轮把四家公开榜单接进同一套单元表，并做了两件此前只在 robocurve 上做过的事：一是用不需要样本量的检验判断"两个模型是否分得开"，二是对照各站是否公布每格次数。
 
 ## 一、接入方式
@@ -13,7 +15,7 @@
 
 RoboChallenge 的任务与本体映射藏在打包 JS 里（`task_id`、`robot_tag`、`task_name` 三元组），已抽成 `raw/robochallenge_task_meta.json`。四类本体的任务分布：ARX5、UR5、W1、ALOHA。
 
-未接入：FlagEval-Robo（`flagevalrobo.baai.ac.cn`，Vue SPA，榜单接口需登录态，未找到公开 JSON）；RoboDojo（`robodojo-benchmark.com`，数据在 `/data/rolloutManifest.generated.json`，7.4MB，下载超时，且内容是视频清单而非成绩）；RoboColiseum（域名不可达，仅见于厂商宣传）。
+未接入：RoboDojo（`robodojo-benchmark.com`，数据在 `/data/rolloutManifest.generated.json`，7.4MB，下载超时，且内容是视频清单而非成绩）；RoboColiseum（域名不可达，仅见于厂商宣传）。FlagEval-Robo 的接入结果见 `boards/EXCLUSIONS.md`。
 
 ## 二、各站披露情况
 
@@ -65,7 +67,7 @@ python3 tools/board_audit.py --raw boards/2026-11-17/raw --out boards/2026-11-17
 
 RoboTwin 是唯一能直接与 robocurve 比口径的榜单，先把它做成纵向跟踪对象，每月留快照。
 RoboChallenge 补抓 `leaderboard_tag_*.json`，把本体内与本体间的对子分开算。
-FlagEval-Robo 需要登录态，若要接入，走浏览器会话，不硬猜接口。
+FlagEval-Robo 的接入结果见 `boards/EXCLUSIONS.md`。
 RoboDojo 与 RoboColiseum 暂列不可接入，记录原因即可。
 
 ## Comparability warning
