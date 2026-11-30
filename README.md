@@ -103,14 +103,15 @@ Three blocks, not one.
 
 ```
 EEO Archive, release 2026-11-30. Embodied Evaluation Observatory.
-DOI 10.5281/zenodo.24672748 (concept 10.5281/zenodo.24269291)
+DOI 10.5281/zenodo.24672748
 Snapshot sha256 7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff.
 ```
 
 Version DOI 10.5281/zenodo.24672748 identifies the 2026-11-30 deposit, which carries the
 2026-11-30 tables and the sealed source snapshot. Earlier deposits remain citable for their
-own bytes and are not withdrawn. When citing the archive as a continuing series rather than
-a single release, use the concept DOI 10.5281/zenodo.24269291.
+own bytes and are not withdrawn. Concept DOI 10.5281/zenodo.24269291 covers releases through
+2026-11-19; the 2026-11-30 release uses version DOI 10.5281/zenodo.24672748. Do not treat
+`24269291` as automatically resolving to the latest release.
 
 Publication order and the pre-publication gate are in `RELEASE_GATE.md`; run it with
 `python3 tools/preflight.py --release <date> --input <snapshot> --zenodo-dir <download>`.

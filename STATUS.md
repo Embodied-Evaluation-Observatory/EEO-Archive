@@ -26,11 +26,12 @@
 | 2026-11-19 | `10.5281/zenodo.24395810` | the scene-keyed tables, comparability and frontier tables, the probe, the certificates, the board summary and the protocol, 21 files plus a checksum list | previous version, still citable |
 | 2026-11-30 | `10.5281/zenodo.24672748` | the 2026-11-30 release: public tables, certificates, manifest, release notes and protocol binding | current |
 
-Concept DOI `10.5281/zenodo.24269291` covers the series. The 2026-11-30 deposit was
+Concept DOI `10.5281/zenodo.24269291` covers releases through 2026-11-19.
+The 2026-11-30 release uses version DOI `10.5281/zenodo.24672748`. The 2026-11-30 deposit was
 published only after `tools/preflight.py` passed all six gate items against the files
 downloaded back from the Zenodo deposit; that run is recorded in
-`releases/2026-11-30/preflight.json`. Cite the version DOI for a
-specific release, the concept DOI for the series. The intermediate record is kept online
+`releases/2026-11-30/preflight.json`. Cite the version DOI for this release;
+do not treat `24269291` as automatically resolving to the latest release. The intermediate record is kept online
 because Zenodo does not allow a published deposit to be edited or deleted; its description
 states which bytes it serves.
 
