@@ -102,16 +102,15 @@ Three blocks, not one.
 ## Citing
 
 ```
-EEO Archive, release 2026-11-18. Embodied Evaluation Observatory.
-DOI 10.5281/zenodo.24325457 (concept 10.5281/zenodo.24269291)
-Snapshot sha256 5d960b810011077725dee438081e0978ee640f71494a84e915c69d87eebff850.
+EEO Archive, release 2026-11-30. Embodied Evaluation Observatory.
+DOI 10.5281/zenodo.24672748 (concept 10.5281/zenodo.24269291)
+Snapshot sha256 7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff.
 ```
 
-Version DOI 10.5281/zenodo.24325457 identifies the 2026-11-18 deposit, which carries the
-corrected 2026-11-17 tables and the redistributed snapshot. The earlier deposit
-(10.5281/zenodo.24269292) remains citable for the 2026-11-15 bytes and is not withdrawn.
-When citing the archive as a continuing series rather than a single release, use the concept
-DOI 10.5281/zenodo.24269291.
+Version DOI 10.5281/zenodo.24672748 identifies the 2026-11-30 deposit, which carries the
+2026-11-30 tables and the sealed source snapshot. Earlier deposits remain citable for their
+own bytes and are not withdrawn. When citing the archive as a continuing series rather than
+a single release, use the concept DOI 10.5281/zenodo.24269291.
 
 Publication order and the pre-publication gate are in `RELEASE_GATE.md`; run it with
 `python3 tools/preflight.py --release <date> --input <snapshot> --zenodo-dir <download>`.
