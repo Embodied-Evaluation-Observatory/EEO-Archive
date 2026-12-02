@@ -196,12 +196,13 @@ ul.status li:last-child{border-bottom:0}
   key. The request and the procedure are in
   <a href="governance/REPRODUCTION_INVITATION.md">REPRODUCTION_INVITATION.md</a>.</p>
   <div class="panel" style="font-size:.85rem">
-    <code>python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json</code><br>
-    <code>python3 tools/preflight.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json --zenodo-dir &lt;deposit copy&gt;</code>
-    <p class="sub" style="margin:12px 0 0">The first recomputes the summary from the attempts and exits zero on
-    agreement. The second adds the deposit check; without a local copy of the deposit it blocks that item by
-    design and says so. <code>governance/verification_partners.csv</code> carries only its header: no outside
-    run has been recorded, and the file is not filled in with friendly-sounding entries.</p>
+    <code>python3 tools/reproduce.py --release 2026-11-30</code> — L1 arithmetic<br>
+    <code>python3 tools/reproduce.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json</code> — L2 snapshot hash<br>
+    <code>python3 tools/reproduce.py --release 2026-11-30 --scope export --input releases/2026-11-30/robocurve_allruns.json --name "..." --org "..."</code> — L3 export
+    <p class="sub" style="margin:12px 0 0">L3 creates a temporary clean root, runs <code>tools/export_public.py</code>,
+    and compares all eight published files byte for byte; it never writes into <code>public/2026-11-30</code>.
+    <code>tools/preflight.py</code> is a separate deposit check. <code>governance/verification_partners.csv</code>
+    carries only its header: no outside run has been recorded, and the file is not filled in with friendly-sounding entries.</p>
   </div>
 </section>
 

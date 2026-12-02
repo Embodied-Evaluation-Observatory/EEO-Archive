@@ -56,18 +56,26 @@ reader can recompute every number we quote.
 ## Check it
 
 ```
-python3 tools/verify_public.py --release 2026-11-17 --input releases/2026-11-17/robocurve_allruns.json
+python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json
 ```
 
 This verifies every published file against `checksums.txt`, then recomputes the seven
 strata and both family merges from `attempts.csv` alone, and compares them with
-`release_summary.csv`. On release `2026-11-17` it prints:
+`release_summary.csv`. On release `2026-11-30` it prints:
 
 ```
-completion_family   rho=0.5025 CI=[0.3396, 0.6362]
-attempt_family      rho=0.6707 CI=[0.5433, 0.7679]
-safety_family       rho=0.6229 CI=[0.2388, 0.8384]
+completion_family   rho=0.5628 CI=[0.4212, 0.6776]
+attempt_family      rho=0.6949 CI=[0.5344, 0.8071]
+safety_family       rho=0.6845 CI=[0.2274, 0.8945]
 PASS: published summary reproduces from attempts.csv
+```
+
+For the full L3 export check — rebuild the public tables from the sealed snapshot in a
+temporary clean root and compare all eight published files byte for byte:
+
+```
+python3 tools/reproduce.py --release 2026-11-30 --scope export \
+    --input releases/2026-11-30/robocurve_allruns.json
 ```
 
 If the numbers we quote cannot be reproduced from what we publish, that is a defect and
@@ -85,7 +93,8 @@ Access differs by release, and `ACCESS.md` states it per release.
   than a relicensed work; see `LICENSE-DATA.md` block 4.
 
 `tools/verify_public.py` works from the published tables alone; `--input` adds a check
-of the redistributed bytes against the manifest hash.
+of the redistributed bytes against the manifest hash. `tools/reproduce.py --scope export`
+adds the L3 re-export and byte comparison.
 
 ## Licence
 

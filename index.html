@@ -79,16 +79,19 @@
   <h2>Verify</h2>
   <p>Every number on this page is recomputed from the published tables, and the source bytes ship with the release.</p>
   <p class="lede-2" style="margin:0 0 10px">
-    <a href="verify.html">Browser check</a> — load the two published tables; the page recomputes in your browser and downloads a receipt.
-    · <a href="https://github.com/Embodied-Evaluation-Observatory/EEO-Archive">Clone from GitHub</a> — run the full check locally with <code>python3 tools/verify_public.py --release 2026-11-30</code>.
+    <a href="verify.html">Browser check</a> — L1 arithmetic: load the two published tables; the page recomputes in your browser and downloads a receipt.
+    · <a href="https://github.com/Embodied-Evaluation-Observatory/EEO-Archive">Clone from GitHub</a> — L3 full export with <code>python3 tools/reproduce.py --release 2026-11-30 --scope export</code>.
   </p>
-  <pre># the 2026-11-30 release carries its own sealed snapshot
-python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json
+  <pre># L1 arithmetic
+python3 tools/verify_public.py --release 2026-11-30
 
 completion_family   rho=0.5628 CI=[0.4212, 0.6776]
 attempt_family      rho=0.6949 CI=[0.5344, 0.8071]
 safety_family       rho=0.6845 CI=[0.2274, 0.8945]
-PASS: published summary reproduces from attempts.csv</pre>
+
+# L2 + L3: re-export from the sealed snapshot and compare all eight published files
+python3 tools/reproduce.py --release 2026-11-30 --scope export \
+    --input releases/2026-11-30/robocurve_allruns.json</pre>
 
   <h2>Protocol</h2>
   <p>Method and reporting obligations: <a href="reda-protocol.md">the protocol specification, version 1.2</a>.

@@ -60,12 +60,12 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin
 
 <h2>What this check covers, and what it does not</h2>
 <p>It recomputes each stratum's correlation, cell and attempt counts, the design effect and effective sample size at 20 attempts per cell, both zero-failure bounds, and the family merge with its interval. Those are the deterministic parts.</p>
-<p>It does not recompute the percentile interval that comes from resampling cells, and it does not check the newer columns <code>mixed_fields</code> and <code>rho_excl_constant</code>. The Python verifier does all of that; this page is the quick check, and the receipt says which is which.</p>
+<p>It does not recompute the percentile interval that comes from resampling cells, and it does not check the newer columns <code>mixed_fields</code> and <code>rho_excl_constant</code>. The Python verifier does all of that for L1/L2; this page is the quick L1 check, and the receipt says which is which.</p>
 
 <div class="note"><b>Reading the result.</b> A pass means the summary follows from the table under the published rules. It does not mean the evaluation measured what it claims, and it does not mean the attempts are complete.</div>
 
 <h2>If you want a receipt someone else can re-run</h2>
-<p>Run <code>python3 tools/verify_public.py --release &lt;id&gt;</code> in a clone, or fork the repository and run the <em>Reproduce a release</em> workflow. Both produce the same JSON shape as the button above, with file hashes and the tool version. Open an issue with the receipt attached; it gets recorded in <code>governance/verification_partners.csv</code>.</p>
+<p>For L1/L2, run <code>python3 tools/verify_public.py --release &lt;id&gt; --input releases/&lt;id&gt;/robocurve_allruns.json</code> in a clone. For the L3 export — rebuild the public tables from the sealed snapshot and compare all eight published files — run <code>python3 tools/reproduce.py --release &lt;id&gt; --scope export</code>. Both produce the same JSON receipt shape as the button above, with file hashes and the tool version. Open an issue with the receipt attached; it gets recorded in <code>governance/verification_partners.csv</code>.</p>
 
 <footer>Embodied Evaluation Observatory. This page is static: no analytics, no network calls except fetching the files you ask it to load.</footer>
 </main>
@@ -219,7 +219,7 @@ async function run(){
       inputs:{attempts_sha256:await sha256(new TextEncoder().encode(attText)),summary_sha256:await sha256(new TextEncoder().encode(sumText))},
       result:res.ok?'pass':'fail',fails:res.fails,not_checked:res.notChecked,
       recomputed:{strata:res.strata,families:res.families},
-      note:'Browser check. Percentile intervals, mixed_fields and rho_excl_constant are not recomputed here; run tools/verify_public.py for the full check.'};
+      note:'Browser check is L1 only. Percentile intervals, mixed_fields and rho_excl_constant are not recomputed here. For L2 add --input; for L3 export run tools/reproduce.py --scope export.'};
     const blob=new Blob([JSON.stringify(receipt,null,1)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='receipt-'+new Date().toISOString().slice(0,10)+'.json';a.click();
   };

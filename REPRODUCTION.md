@@ -12,13 +12,28 @@ Two minutes on an ordinary laptop, no account, no data sent anywhere:
 ```
 git clone https://github.com/Embodied-Evaluation-Observatory/EEO-Archive.git
 cd EEO-Archive
-python3 tools/reproduce.py --release 2026-11-17
+python3 tools/reproduce.py --release 2026-11-30
 ```
 
-That prints a receipt JSON and a verdict. If they hold the snapshot and want the harder
-check, add `--input releases/2026-11-17/robocurve_allruns.json`. Anyone who would rather
-not touch a terminal can drop the two tables into `verify.html`, which computes the
-deterministic checks in the browser and downloads the same receipt shape.
+Use the default branch, not the `v2026.11.30` tag: the tag predates the 2026-12-02
+external-check tooling. Record `git rev-parse HEAD`.
+
+That prints an L1 arithmetic receipt and a verdict. Add
+`--input releases/2026-11-30/robocurve_allruns.json` for L2 (snapshot hash). For the full
+L3 check, add `--scope export`:
+
+```
+python3 tools/reproduce.py --release 2026-11-30 --scope export \
+    --input releases/2026-11-30/robocurve_allruns.json \
+    --name "Your Name" --org "Your Organisation"
+```
+
+`--scope export` creates a temporary clean root, runs `tools/export_public.py` there, and
+compares all eight published files byte for byte. It does not write into the existing
+`public/2026-11-30`. The receipt's `export` block records `matched`, `missing`,
+`mismatches`, and `extra`. Anyone who would rather not touch a terminal can drop the two
+tables into `verify.html`, which computes L1 in the browser and downloads the browser
+receipt shape; that is not L3.
 
 Forking the repository and running the **Reproduce a release** workflow also works; the
 receipt lands as a build artifact. GitHub Actions is then the "backend", and the runner is
@@ -47,7 +62,7 @@ The message that works is short and specific. Do not send a white paper.
 > your machine and send the receipt? Named or anonymous, your choice. If it fails, that is
 > the more useful outcome and we will publish the failure too.
 >
-> `git clone … && python3 tools/reproduce.py --release 2026-11-17`
+> `git clone … && python3 tools/reproduce.py --release 2026-11-30 --scope export`
 
 Send it to individuals, one at a time, with the specific release id and the specific command.
 A broadcast to a mailing list gets nothing.

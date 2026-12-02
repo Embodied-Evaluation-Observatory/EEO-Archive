@@ -16,7 +16,8 @@ Outputs, under eeo-archive/public/<release>/ :
 
 Refuses to write if the output directory already exists (same rule as freeze).
 Private artefacts (rig alias map) go to eeo-archive/private/ and are never
-published.
+published. ``--no-parquet`` suppresses the optional parquet copies so an
+external export reproduces the CSV-only published file set byte for byte.
 """
 import argparse
 import collections
@@ -471,6 +472,8 @@ def main():
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--J', type=int, default=20)
     ap.add_argument('--delta', type=float, default=0.05)
+    ap.add_argument('--no-parquet', action='store_true',
+                    help='do not emit optional parquet copies')
     args = ap.parse_args()
 
     root = args.root
@@ -540,14 +543,15 @@ def main():
                   f, ensure_ascii=False, indent=2)
 
     parquet = []
-    try:
-        import pandas as pd  # noqa: F401
-        import pyarrow  # noqa: F401
-        for name, rows in (('attempts', attempts), ('cells', cells), ('release_summary', summary)):
-            pd.DataFrame(rows).to_parquet(os.path.join(out_dir, name + '.parquet'), index=False)
-            parquet.append(name + '.parquet')
-    except Exception:
-        parquet = []
+    if not args.no_parquet:
+        try:
+            import pandas as pd  # noqa: F401
+            import pyarrow  # noqa: F401
+            for name, rows in (('attempts', attempts), ('cells', cells), ('release_summary', summary)):
+                pd.DataFrame(rows).to_parquet(os.path.join(out_dir, name + '.parquet'), index=False)
+                parquet.append(name + '.parquet')
+        except Exception:
+            parquet = []
 
     proto_path = os.path.join(root, 'reda-protocol.md')
     proto_txt = open(proto_path, encoding='utf-8').read() if os.path.isfile(proto_path) else ''
