@@ -9,10 +9,10 @@ file is the request, and the procedure, for anyone willing to do it.
 ```
 git clone https://github.com/Embodied-Evaluation-Observatory/EEO-Archive.git
 cd EEO-Archive
-python3 tools/verify_public.py --release 2026-11-17 \
-    --input releases/2026-11-17/robocurve_allruns.json
-python3 tools/preflight.py --release 2026-11-17 \
-    --input releases/2026-11-17/robocurve_allruns.json --zenodo-dir <path to deposit copy>
+python3 tools/verify_public.py --release 2026-11-30 \
+    --input releases/2026-11-30/robocurve_allruns.json
+python3 tools/preflight.py --release 2026-11-30 \
+    --input releases/2026-11-30/robocurve_allruns.json --zenodo-dir <path to deposit copy>
 ```
 
 The first command recomputes the published summary from the published attempts and
