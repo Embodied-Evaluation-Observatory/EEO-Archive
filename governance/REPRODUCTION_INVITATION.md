@@ -8,7 +8,7 @@ This archive distinguishes three things that are often conflated:
 | **L2 — sealed bytes** | the redistributed snapshot's bytes match the manifest | anyone holding the snapshot, with `verify_public.py --input` |
 | **L3 — export** | the public tables can be rebuilt from the redistributed snapshot and match byte for byte | an outside party, with `reproduce.py --scope export` |
 
-The certificate's `L3: true` means **L3 is reachable** because the snapshot is redistributed. It does not mean an outside party has already run the export. This file is the request and the procedure for that outside run.
+The certificate's `L3: true` means **L3 is reachable** because the snapshot is redistributed. It is not by itself a record of an outside run; those are listed in `governance/verification_partners.csv`. One external export run is recorded as of 2026-12-04 (GTIIT). This file is the request and the procedure for that outside run.
 
 ## What to run
 
@@ -78,9 +78,9 @@ No Zenodo deposit is needed for L3. `tools/preflight.py` is a separate deposit c
 
 A completed run is recorded in `governance/verification_partners.csv` with date, scope
 (`arithmetic` / `export` / `deposit`), access route, and outcome. A row is added only after
-the receipt has been inspected and the verdict reproduced by the maintainer. No partner
-rows exist as of this release; the file carries only its header. That is a fact about the
-archive, not a placeholder to be filled in with friendly-sounding entries.
+the receipt has been inspected and the verdict reproduced by the maintainer. One run is
+recorded as of 2026-12-04: GTIIT, 2026-11-30 export, 8/8 files. That is a record of the
+check, not a placeholder to be filled in with friendly-sounding entries.
 
 ## What it does not cover
 

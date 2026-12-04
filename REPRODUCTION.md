@@ -102,14 +102,14 @@ maintainer. No placeholder rows, no "in conversation" entries.
 `CERTIFICATE_LEVELS.md` keeps L3 as reachability. A separate field records the outside run:
 
 ```
-"external_reproductions": [{"scope": "arithmetic", "result": "pass",
-                            "receipt": "receipts/2026-11-17.json",
-                            "organisation": "…", "date": "…"}]
+"external_reproductions": [{"scope": "export", "result": "pass",
+                            "receipt": "receipts/2026-11-30-2026-12-04T1112Z.json",
+                            "organisation": "GTIIT", "date": "2026-12-04"}]
 ```
 
 Until that array is non-empty, every public statement says "L3 reachable, no outside run
-recorded". After the first passing run it says "L3 reachable; independently re-run once
-(arithmetic, <date>)". It never says "independently verified" without naming the scope,
+recorded". With the first passing run it says "L3 reachable; independently re-run once
+(export, 2026-12-04)". It never says "independently verified" without naming the scope,
 because arithmetic reproduction and source access are different claims.
 
 ## If the run fails

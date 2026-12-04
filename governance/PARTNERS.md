@@ -7,25 +7,28 @@ means, and how one is added or removed. `verification_partners.csv` holds the en
 
 ## What an entry means
 
-An entry says: this organisation, on these terms, is able to check these releases, and has
-said so in writing. It does **not** say the check was performed, that it passed, or that
-the organisation endorses anything here. Those would be different claims, recorded
-elsewhere or not at all.
+An entry records either a named external run or a standing route for a restricted
+release. For an open release, the run is the record: the party need not hold anything
+the archive lacks. An entry does **not** say the party endorses anything here; a receipt
+row says the run happened and what it covered, not that the result is an endorsement.
 
 Registration is never used as evidence in a certificate. A certificate can record that a
 route exists; it cannot record that a partner used it.
 
 ## Who can be named
 
-Any of these, provided the person or organisation controls something the archive does not:
+Any of these, recorded with the access route actually used:
 
 - the holder of a restricted input, able to recompute a published estimate from its own
   copy;
 - an institution able to run the checker against a copy it already holds under a licence;
-- a reader who obtained a copy through the source's own access route.
+- a reader who obtained a copy through the source's own access route;
+- an external reproducer of an open release, whose run and receipt are the record.
 
 An entity that only has the published tables is not a partner for a hash-only release: it
 has nothing the archive lacks, and the check it can run is the one any reader can run.
+For an open release, that is exactly the point: anyone can run the export, and the first
+named run is recorded as such.
 
 ## What is recorded
 
@@ -34,11 +37,11 @@ The columns in `verification_partners.csv`:
 | Column | Meaning |
 |---|---|
 | `organisation` | name as the party writes it |
-| `role` | `input holder`, `independent recheck`, or `route provider` |
+| `role` | `external reproducer`, `input holder`, `independent recheck`, or `route provider` |
 | `release_scope` | the release ids the agreement covers, comma separated |
-| `access_route` | `hash only`, `open`, or `controlled`, per `ACCESS.md` |
-| `scope_of_check` | what they agreed to check, in their words, not ours |
-| `agreed_on` | date of the written agreement, `YYYY-MM-DD` |
+| `access_route` | `public tables`, `redistributed snapshot`, or `sealed bytes`, per `REPRODUCTION.md` |
+| `scope_of_check` | `arithmetic`, `export`, or `deposit` |
+| `agreed_on` | date the receipt was issued; for a standing route, the date of written agreement, `YYYY-MM-DD` |
 | `public_note` | one sentence the party has approved for publication |
 | `evidence_link` | public artifact produced by the check, if any; empty until one exists |
 
@@ -73,10 +76,9 @@ publish its own findings, including findings that contradict this archive.
 
 ## Current state
 
-No entry as of 2026-11-21. The table has a header and no rows. This is stated rather than
-implied: a hash-only release currently has no named route, and a reader relying on one
-should know that before citing it.
+One entry as of 2026-12-04: GTIIT, external reproducer, 2026-11-30 export, redistributed
+snapshot. The receipt is `receipts/2026-11-30-2026-12-04T1112Z.json`; the run matched
+all eight published files. This is the only registered run.
 
-The 2026-11-19 and 2026-11-30 releases are `open`, so the gap does not apply to them; a
-reader can rerun the export from the referenced or redistributed snapshot without any
-partner at all.
+The 2026-11-19 and 2026-11-30 releases are `open`, so a reader can rerun the export from
+the referenced or redistributed snapshot without any partner at all.

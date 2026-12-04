@@ -25,7 +25,7 @@ the bytes.
 | 2026-11-15 | Hash only | snapshot held, hash published |
 | 2026-11-17 | Open | snapshot redistributed; L3 reachable by any reader |
 | 2026-11-19 | Open | snapshot referenced from the 2026-11-17 release and verified against its manifest; L3 reachable by any reader |
-| 2026-11-30 | Open | snapshot redistributed with the release; L3 reachable by any reader |
+| 2026-11-30 | Open | snapshot redistributed with the release; L3 reachable by any reader; external export run 2026-12-04 (GTIIT, 8/8 files) |
 
 ## Contact address
 
@@ -47,10 +47,10 @@ a bounce reaching the sender, so an unanswered message is not proof it never arr
 
 Where a release is hash-only, the asymmetry is real: only the holder can finish
 the chain. `governance/verification_partners.csv` records who can, on what terms,
-so that the gap is stated rather than hidden. The table is currently empty: no holder
-has registered as of 2026-11-18, and the archive does not list parties that have not
-agreed. Entries are added at the request of
-the holder; the archive does not claim a partner has verified anything beyond the
+so that the gap is stated rather than hidden. One external export run is registered
+as of 2026-12-04: GTIIT re-exported the 2026-11-30 release from the redistributed
+snapshot and matched all eight published files. Entries are added at the request of
+the party; the archive does not claim a partner has verified anything beyond the
 scope recorded there.
 
 ## What this archive will not do

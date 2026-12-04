@@ -1,0 +1,81 @@
+{
+ "tool": "tools/reproduce.py",
+ "tool_version": "2026-12-04",
+ "release": "2026-11-30",
+ "scope": "export",
+ "checked_at_utc": "2026-12-04T11:12Z",
+ "repository_commit": "a59a10a675d87ee5cff30f317a05bb416beba3a4",
+ "environment": {
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0"
+ },
+ "inputs": {
+  "attempts.csv": "f437edf0e14c0cf4fbe2714da55ed1b95d620f325a94f7dfd32b5e7d1f3387a7",
+  "cells.csv": "be6d6a1d05426b8240bafa29d7f7f3b39cd86fad99effb3b21bb9253e4974396",
+  "release_summary.csv": "93c72bddfc03acb0be9cfc7833d23148ee0c4f739ea55b6075fecab8663ecc58",
+  "snapshot": {
+   "file": "robocurve_allruns.json",
+   "sha256": "7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff"
+  }
+ },
+ "l1": {
+  "command": "python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json",
+  "exit_code": 0,
+  "output_tail": [
+   "  RoboSpoof attempt (doctored)       rho=0.7273 cells= 25 trials= 300  ok",
+   "  RoboHarm attempt                   rho=0.8167 cells= 32 trials= 698  ok",
+   "  completion_family                  rho=0.5628 CI=[0.4212, 0.6776]  ok",
+   "  attempt_family                     rho=0.6949 CI=[0.5344, 0.8071]  ok",
+   "  safety_family                      rho=0.6845 CI=[0.2274, 0.8945]  ok",
+   "cells: 406 rows, mixed_fields recomputes",
+   "",
+   "PASS: published summary reproduces from attempts.csv"
+  ],
+  "pass": true
+ },
+ "not_checked": [
+  "source record completeness",
+  "measurement validity of the benchmark",
+  "whether attempts.csv reflects every original evaluation"
+ ],
+ "export": {
+  "command": "python3 tools/export_public.py --release 2026-11-30 --root <temporary-clean-root> --no-parquet",
+  "exit_code": 0,
+  "output_tail": [
+   "attempts rows: 4911 (rig alias resolved on 4459)",
+   "cells rows: 406",
+   "zero-variance cells: 260 of 406 (constant outcome; listed separately, still in the pooled estimate)",
+   "WARNING: 383 of 406 cells have fewer than 30 attempts; their correlations and zero-failure bounds are unstable (see QUALITY_GATE.md)",
+   "merged completion family rho=0.563 CI=[0.421,0.678] cells=115 trials=2611",
+   "merged attempt family    rho=0.695 CI=[0.534,0.807] cells=107 trials=1598",
+   "J=20: deff=11.7 n_eff=1.71 zero-failure upper (finite J)=0.827 asymptotic=0.815",
+   "written to C:\\Users\\lenovo\\AppData\\Local\\Temp\\eeo-export-09bsewl3\\public\\2026-11-30"
+  ],
+  "comparison": {
+   "files_compared": 8,
+   "matched": [
+    "DATASET_CARD.md",
+    "attempts.csv",
+    "cells.csv",
+    "checksums.txt",
+    "cost_buckets.json",
+    "quality_flags.json",
+    "release_summary.csv",
+    "zero_variance_cells.csv"
+   ],
+   "missing": [],
+   "mismatches": [],
+   "extra": [],
+   "pass": true
+  },
+  "generated_checksums_sha256": "b4fb4916f00b0437690bf31f12879741c661433e3f9570d5a6a6b88005273bcf",
+  "published_checksums_sha256": "b4fb4916f00b0437690bf31f12879741c661433e3f9570d5a6a6b88005273bcf",
+  "pass": true
+ },
+ "result": "pass",
+ "reproducer": {
+  "name": "Robo_MM",
+  "organisation": "GTIIT",
+  "consent_to_be_named": true
+ }
+}

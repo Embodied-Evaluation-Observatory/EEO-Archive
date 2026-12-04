@@ -11,8 +11,9 @@
 - What does not exist: cross-release trend tracking, failure-cause coverage
   beyond a 16-log pilot, video verification, and any certification of safety or
   performance. None of these are promised.
-- Scale, stated plainly: one maintainer, a handful of releases, no external
-  users yet. Treat the outputs as a working record, not as an authority.
+- Scale, stated plainly: one maintainer, a handful of releases, one external export
+  run (GTIIT, 2026-12-04), and no broader external user base. Treat the outputs as a
+  working record, not as an authority.
 - Corrections are published as new releases; earlier releases stay citable and
   are not rewritten.
 
