@@ -146,7 +146,7 @@ def load_alias_map(path, seal=True):
 
 def save_alias_map(path, mapping):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as f:
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(mapping, f, ensure_ascii=False, indent=2, sort_keys=True)
     if os.name != 'nt':
         os.chmod(path, 0o600)
@@ -535,7 +535,7 @@ def main():
     write_csv(os.path.join(out_dir, 'attempts.csv'), attempts)
     write_csv(os.path.join(out_dir, 'cells.csv'), cells)
     write_csv(os.path.join(out_dir, 'release_summary.csv'), summary)
-    with open(os.path.join(out_dir, 'cost_buckets.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'cost_buckets.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'release': release, 'unit': 'source cost field',
                    'edges': [round(e, 4) for e in edges],
                    'labels': ['c1', 'c2', 'c3', 'c4', 'c5'],
@@ -572,10 +572,10 @@ def main():
         rig_na=sum(1 for a in attempts if a['rig_alias'] == 'RIG-NA'),
     )
     card += '\n## Format\n\nTables are distributed as %s.\n' % fmt
-    with open(os.path.join(out_dir, 'DATASET_CARD.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'DATASET_CARD.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(card)
 
-    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8', newline='\n') as f:
         for name in sorted(os.listdir(out_dir)):
             if name == 'checksums.txt':
                 continue
@@ -600,7 +600,7 @@ def main():
         print('WARNING: %d of %d cells have fewer than %d attempts; their correlations '
               'and zero-failure bounds are unstable (see QUALITY_GATE.md)'
               % (len(thin), len(cells), MIN_TRIALS))
-    with open(os.path.join(out_dir, 'quality_flags.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'quality_flags.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'min_trials': MIN_TRIALS, 'thin_cells': len(thin), 'cells': len(cells),
                    'flag': [{'benchmark': c.get('benchmark'), 'model': c.get('model'),
                              'task': c.get('task'), 'n_attempts': c.get('n_attempts')} for c in thin[:200]]},
@@ -608,7 +608,7 @@ def main():
 
     # zero_variance_cells.csv and quality_flags.json are written after the first
     # checksum pass; rewrite so every public file is listed before the gate runs.
-    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8', newline='\n') as f:
         for name in sorted(os.listdir(out_dir)):
             if name == 'checksums.txt':
                 continue

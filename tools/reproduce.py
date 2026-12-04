@@ -30,7 +30,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOOL_VERSION = '2026-12-02'
+TOOL_VERSION = '2026-12-04'
 PARTNER_HEADER = ('organisation', 'role', 'release_scope', 'access_route',
                   'scope_of_check', 'agreed_on', 'public_note', 'evidence_link')
 
@@ -191,7 +191,7 @@ def main():
     out = a.out or os.path.join(ROOT, 'receipts', '%s-%s.json'
                                 % (a.release, receipt['checked_at_utc'].replace(':', '')))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, 'w', encoding='utf-8') as f:
+    with open(out, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(receipt, f, ensure_ascii=False, indent=1)
 
     summary = {'result': verdict, 'receipt': out, 'scope': a.scope}
