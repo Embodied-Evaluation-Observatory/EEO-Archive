@@ -1,6 +1,9 @@
 # PR — errata: ICC(1) estimand label and the 0/0 stratum (schema 3)
 
-Base: `release/2026-11-30` → `main`. Branch: `errata/icc-estimand-2026-12-06`.
+Base: the published freeze `v2026.11.30` (`e5dfe9c`), target `main`. Branch:
+`errata/icc-estimand-2026-12-06`. (The local `release/2026-11-30` branch carries the same tree —
+`b4d7c80` — so the commits are replayed onto the tag rather than onto a second freeze commit.
+An errata against a published artifact should sit on the artifact, not on a look-alike.)
 
 ## Why
 
@@ -55,10 +58,10 @@ single-cell, no-within-df), mixed stratum, legacy contract, published-table inva
 (no 0/0 ρ, blank-derived columns, summary omission, `parse_rho`, schema version).
 `tests/run_tests.sh` — unit tests then the byte-for-byte fixture gate.
 
-Note: the fixture gate was already failing on `release/2026-11-30` before this branch — the
-committed golden `cells.csv` predates the DatacenterBench layer commit. Golden outputs are
-regenerated here, which also makes that gate green. Flagged rather than silently absorbed, in
-case you would prefer a separate commit for the drift.
+The fixture gate was already failing on `release/2026-11-30` before this branch — the committed
+golden `cells.csv` predates the DatacenterBench layer commit. The drift fix is its **own commit**
+(`test: refresh the fixture golden…`, regenerated from the unpatched exporter, green on its own),
+so the errata diff contains only errata. Reviewing the two separately is possible.
 
 ## Freeze policy
 
@@ -66,6 +69,11 @@ case you would prefer a separate commit for the drift.
 `python3 tools/export_public.py --release 2026-11-30 --root <copy> --J 20`; the replacement row
 for six-easy is recorded in `errata/2026-12-06-icc-estimand/out/six_easy_corrected.csv`. The next
 release cut ships schema 3 directly.
+
+## Landing
+
+Per the working rule for this environment, nothing is pushed from here: the branch is handed over
+as a bundle for review, and the commits are landed from the maintainer's clone.
 
 ## Asked of the reviewer
 
