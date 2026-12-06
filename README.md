@@ -58,18 +58,26 @@ reader can recompute every number we quote.
 ## Check it
 
 ```
-python3 tools/verify_public.py --release 2026-11-17 --input releases/2026-11-17/robocurve_allruns.json
+python3 tools/verify_public.py --release 2026-11-30 --input releases/2026-11-30/robocurve_allruns.json
 ```
 
 This verifies every published file against `checksums.txt`, then recomputes the seven
 strata and both family merges from `attempts.csv` alone, and compares them with
-`release_summary.csv`. On release `2026-11-17` it prints:
+`release_summary.csv`. On release `2026-11-30` it prints:
 
 ```
-completion_family   rho=0.5025 CI=[0.3396, 0.6362]
-attempt_family      rho=0.6707 CI=[0.5433, 0.7679]
-safety_family       rho=0.6229 CI=[0.2388, 0.8384]
+completion_family   rho=0.5628 CI=[0.4212, 0.6776]
+attempt_family      rho=0.6949 CI=[0.5344, 0.8071]
+safety_family       rho=0.6845 CI=[0.2274, 0.8945]
 PASS: published summary reproduces from attempts.csv
+```
+
+For the full L3 export check — rebuild the public tables from the sealed snapshot in a
+temporary clean root and compare all eight published files byte for byte:
+
+```
+python3 tools/reproduce.py --release 2026-11-30 --scope export \
+    --input releases/2026-11-30/robocurve_allruns.json
 ```
 
 If the numbers we quote cannot be reproduced from what we publish, that is a defect and
@@ -87,7 +95,8 @@ Access differs by release, and `ACCESS.md` states it per release.
   than a relicensed work; see `LICENSE-DATA.md` block 4.
 
 `tools/verify_public.py` works from the published tables alone; `--input` adds a check
-of the redistributed bytes against the manifest hash.
+of the redistributed bytes against the manifest hash. `tools/reproduce.py --scope export`
+adds the L3 re-export and byte comparison.
 
 ## Licence
 
@@ -104,16 +113,16 @@ Three blocks, not one.
 ## Citing
 
 ```
-EEO Archive, release 2026-11-18. Embodied Evaluation Observatory.
-DOI 10.5281/zenodo.24325457 (concept 10.5281/zenodo.24269291)
-Snapshot sha256 5d960b810011077725dee438081e0978ee640f71494a84e915c69d87eebff850.
+EEO Archive, release 2026-11-30. Embodied Evaluation Observatory.
+DOI 10.5281/zenodo.24672748
+Snapshot sha256 7b8f31351493e5f2afe6a72ca17a9b3c7c7c646e56e4dba4ab36a81ecf35a6ff.
 ```
 
-Version DOI 10.5281/zenodo.24325457 identifies the 2026-11-18 deposit, which carries the
-corrected 2026-11-17 tables and the redistributed snapshot. The earlier deposit
-(10.5281/zenodo.24269292) remains citable for the 2026-11-15 bytes and is not withdrawn.
-When citing the archive as a continuing series rather than a single release, use the concept
-DOI 10.5281/zenodo.24269291.
+Version DOI 10.5281/zenodo.24672748 identifies the 2026-11-30 deposit, which carries the
+2026-11-30 tables and the sealed source snapshot. Earlier deposits remain citable for their
+own bytes and are not withdrawn. Concept DOI 10.5281/zenodo.24269291 covers releases through
+2026-11-19; the 2026-11-30 release uses version DOI 10.5281/zenodo.24672748. Do not treat
+`24269291` as automatically resolving to the latest release.
 
 Publication order and the pre-publication gate are in `RELEASE_GATE.md`; run it with
 `python3 tools/preflight.py --release <date> --input <snapshot> --zenodo-dir <download>`.

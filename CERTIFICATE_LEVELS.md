@@ -38,8 +38,11 @@ change to it.
 | Release | L1 | L2 | L3 |
 |---|---|---|---|
 | 2026-11-17 | reached | reached | reached |
+| 2026-11-30 | reached | reached | reached |
 
-L3 is reached for this release because the snapshot is redistributed with it.
+L3 is reached for 2026-11-30 because the snapshot is redistributed with it, and
+has been independently re-run once: GTIIT re-exported it on Windows on 2026-12-04
+and matched all eight published files (`receipts/2026-11-30-2026-12-04T1112Z.json`).
 Where upstream terms forbid redistribution, a release can reach L2 only; the
 certificate then states that plainly instead of implying a check nobody outside
 can perform.

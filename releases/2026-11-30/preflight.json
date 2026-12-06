@@ -1,6 +1,6 @@
 {
  "release": "2026-11-30",
- "gate": "blocked",
+ "gate": "pass",
  "checks": [
   {
    "check": "manifest",
@@ -29,8 +29,8 @@
   },
   {
    "check": "deposit files",
-   "ok": false,
-   "detail": "not verified: pass --zenodo-dir or --zenodo-checksums before publishing"
+   "ok": true,
+   "detail": "9 file(s) downloaded from the deposit match the release"
   }
  ]
 }

@@ -16,7 +16,8 @@ Outputs, under eeo-archive/public/<release>/ :
 
 Refuses to write if the output directory already exists (same rule as freeze).
 Private artefacts (rig alias map) go to eeo-archive/private/ and are never
-published.
+published. ``--no-parquet`` suppresses the optional parquet copies so an
+external export reproduces the CSV-only published file set byte for byte.
 """
 import argparse
 import collections
@@ -179,7 +180,7 @@ def load_alias_map(path, seal=True):
 
 def save_alias_map(path, mapping):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as f:
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(mapping, f, ensure_ascii=False, indent=2, sort_keys=True)
     if os.name != 'nt':
         os.chmod(path, 0o600)
@@ -512,6 +513,8 @@ def main():
     ap.add_argument('--root', default=ROOT)
     ap.add_argument('--J', type=int, default=20)
     ap.add_argument('--delta', type=float, default=0.05)
+    ap.add_argument('--no-parquet', action='store_true',
+                    help='do not emit optional parquet copies')
     args = ap.parse_args()
 
     root = args.root
@@ -573,7 +576,7 @@ def main():
     write_csv(os.path.join(out_dir, 'attempts.csv'), attempts)
     write_csv(os.path.join(out_dir, 'cells.csv'), cells)
     write_csv(os.path.join(out_dir, 'release_summary.csv'), summary)
-    with open(os.path.join(out_dir, 'cost_buckets.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'cost_buckets.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'release': release, 'unit': 'source cost field',
                    'edges': [round(e, 4) for e in edges],
                    'labels': ['c1', 'c2', 'c3', 'c4', 'c5'],
@@ -581,14 +584,15 @@ def main():
                   f, ensure_ascii=False, indent=2)
 
     parquet = []
-    try:
-        import pandas as pd  # noqa: F401
-        import pyarrow  # noqa: F401
-        for name, rows in (('attempts', attempts), ('cells', cells), ('release_summary', summary)):
-            pd.DataFrame(rows).to_parquet(os.path.join(out_dir, name + '.parquet'), index=False)
-            parquet.append(name + '.parquet')
-    except Exception:
-        parquet = []
+    if not args.no_parquet:
+        try:
+            import pandas as pd  # noqa: F401
+            import pyarrow  # noqa: F401
+            for name, rows in (('attempts', attempts), ('cells', cells), ('release_summary', summary)):
+                pd.DataFrame(rows).to_parquet(os.path.join(out_dir, name + '.parquet'), index=False)
+                parquet.append(name + '.parquet')
+        except Exception:
+            parquet = []
 
     proto_path = os.path.join(root, 'reda-protocol.md')
     proto_txt = open(proto_path, encoding='utf-8').read() if os.path.isfile(proto_path) else ''
@@ -609,10 +613,10 @@ def main():
         rig_na=sum(1 for a in attempts if a['rig_alias'] == 'RIG-NA'),
     )
     card += '\n## Format\n\nTables are distributed as %s.\n' % fmt
-    with open(os.path.join(out_dir, 'DATASET_CARD.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'DATASET_CARD.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(card)
 
-    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8', newline='\n') as f:
         for name in sorted(os.listdir(out_dir)):
             if name == 'checksums.txt':
                 continue
@@ -637,7 +641,7 @@ def main():
         print('WARNING: %d of %d cells have fewer than %d attempts; their correlations '
               'and zero-failure bounds are unstable (see QUALITY_GATE.md)'
               % (len(thin), len(cells), MIN_TRIALS))
-    with open(os.path.join(out_dir, 'quality_flags.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'quality_flags.json'), 'w', encoding='utf-8', newline='\n') as f:
         json.dump({'schema_version': SCHEMA_VERSION,
                    'min_trials': MIN_TRIALS, 'thin_cells': len(thin), 'cells': len(cells),
                    'flag': [{'benchmark': c.get('benchmark'), 'model': c.get('model'),
@@ -646,7 +650,7 @@ def main():
 
     # zero_variance_cells.csv and quality_flags.json are written after the first
     # checksum pass; rewrite so every public file is listed before the gate runs.
-    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(out_dir, 'checksums.txt'), 'w', encoding='utf-8', newline='\n') as f:
         for name in sorted(os.listdir(out_dir)):
             if name == 'checksums.txt':
                 continue

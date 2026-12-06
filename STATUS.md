@@ -11,8 +11,9 @@
 - What does not exist: cross-release trend tracking, failure-cause coverage
   beyond a 16-log pilot, video verification, and any certification of safety or
   performance. None of these are promised.
-- Scale, stated plainly: one maintainer, a handful of releases, no external
-  users yet. Treat the outputs as a working record, not as an authority.
+- Scale, stated plainly: one maintainer, a handful of releases, one external export
+  run (GTIIT, 2026-12-04), and no broader external user base. Treat the outputs as a
+  working record, not as an authority.
 - Corrections are published as new releases; earlier releases stay citable and
   are not rewritten.
 
@@ -23,13 +24,15 @@
 | 2026-11-15 | `10.5281/zenodo.24269292` | the 2026-11-15 bytes | citable, not withdrawn |
 | intermediate | `10.5281/zenodo.24288113` | the 2026-11-15 files under 2026-11-18 metadata | superseded: published before its files were replaced |
 | 2026-11-18 | `10.5281/zenodo.24325457` | the corrected 2026-11-17 tables and the redistributed snapshot | previous version, still citable |
-| 2026-11-19 | `10.5281/zenodo.24395810` | the scene-keyed tables, comparability and frontier tables, the probe, the certificates, the board summary and the protocol, 21 files plus a checksum list | current |
+| 2026-11-19 | `10.5281/zenodo.24395810` | the scene-keyed tables, comparability and frontier tables, the probe, the certificates, the board summary and the protocol, 21 files plus a checksum list | previous version, still citable |
+| 2026-11-30 | `10.5281/zenodo.24672748` | the 2026-11-30 release: public tables, certificates, manifest, release notes and protocol binding | current |
 
-Concept DOI `10.5281/zenodo.24269291` covers the series. The 2026-11-19 deposit was
+Concept DOI `10.5281/zenodo.24269291` covers releases through 2026-11-19.
+The 2026-11-30 release uses version DOI `10.5281/zenodo.24672748`. The 2026-11-30 deposit was
 published only after `tools/preflight.py` passed all six gate items against the files
-downloaded back from the Zenodo draft; that run is recorded in
-`releases/2026-11-19/preflight.json`. Cite the version DOI for a
-specific release, the concept DOI for the series. The intermediate record is kept online
+downloaded back from the Zenodo deposit; that run is recorded in
+`releases/2026-11-30/preflight.json`. Cite the version DOI for this release;
+do not treat `24269291` as automatically resolving to the latest release. The intermediate record is kept online
 because Zenodo does not allow a published deposit to be edited or deleted; its description
 states which bytes it serves.
 
