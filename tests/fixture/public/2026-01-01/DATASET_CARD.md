@@ -22,10 +22,11 @@ by anyone. This release was frozen as release `2026-01-01` (release hash
 |---|---|
 | Source archive | https://robocurve.org/all-runs/ |
 | Frozen at (UTC) | 2026-01-01T00:00:00+00:00 |
-| Records | 60 attempts, 20 cells |
+| Records | 60 attempts, 4 cells |
 | Models | 2 |
 | Benchmarks | 5 |
-| Protocol | Repetition and Discernibility Audit (ReDA), version 1.0 |
+| Protocol | Repetition and Discernibility Audit (ReDA), version unknown |
+| Protocol file | `reda-protocol.md`, sha256 `not found` |
 
 ## Tables
 

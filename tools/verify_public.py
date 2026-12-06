@@ -173,7 +173,7 @@ def main():
     if scene_in_key:
         print('cells: key includes scene; rho groups by model+task+scene')
 
-    got, dropped = {}, {}
+    got, dropped, got_deg = {}, {}, []
     for name, bench, rule, scene, fam in strata:
         sub = [r for r in rows if r['benchmark'] == bench
                and (scene is None or r['scene'] == scene)]
@@ -193,6 +193,11 @@ def main():
             continue                     # stratum empty in this release; nothing to check
         rho, m, N = icc(list(groups.values()))
         constant = {k for k, v in groups.items() if sum(v) in (0, len(v))}
+        if m < 2 or N <= m or len(constant) == len(groups):
+            print('  %-38s degenerate (rho = 0/0); excluded from pooled statements' % name)
+            dropped[name] += 0
+            got_deg.append(name)
+            continue
         keep = {k: v for k, v in groups.items() if k not in constant}
         excl = round(icc([v for v in keep.values()])[0], 4) if len(keep) >= 2 else ''
         lo, hi = boot_ci(groups)
@@ -283,6 +288,37 @@ def main():
     cells_path = os.path.join(pub, 'cells.csv')
     if os.path.isfile(cells_path):
         pub_cells = list(csv.DictReader(open(cells_path, encoding='utf-8')))
+        if 'icc_estimand' in (pub_cells[0].keys() if pub_cells else []):
+            tags = {c.get('icc_estimand', '') for c in pub_cells}
+            if len(tags) != 1 or '' in tags:
+                fails.append('cells.csv carries %d distinct icc_estimand values, expected 1'
+                             % len(tags))
+            by_stratum = collections.defaultdict(list)
+            for c in pub_cells:
+                by_stratum[c.get('stratum', '')].append(c)
+            const = [c for c in pub_cells if c.get('cell_constant', '') == 'True']
+            for name, rows_ in by_stratum.items():
+                rhos = {r_.get('stratum_rho', '') for r_ in rows_}
+                if len(rhos) != 1:
+                    fails.append('%s carries %d distinct stratum_rho values within one stratum'
+                                 % (name, len(rhos)))
+                    continue
+                rho_s = rhos.pop()
+                all_const = all(r_.get('cell_constant', '') == 'True' for r_ in rows_)
+                if all_const and rho_s != '':
+                    fails.append('%s is constant across all its cells but publishes rho=%s; '
+                                 'a 0/0 stratum must be blank, not a number' % (name, rho_s))
+                for r_ in rows_:
+                    derived = (r_.get('deff_cell', ''), r_.get('n_eff_cell', ''))
+                    if rho_s == '' and any(d != '' for d in derived):
+                        fails.append('%s/%s has no stratum_rho but a derived deff/n_eff'
+                                     % (name, r_.get('model', '')))
+                        break
+            print('cells: icc_estimand present; %d of %d cells are constant-outcome '
+                  '(flagged, not given a 0/0 rho)' % (len(const), len(pub_cells)))
+        else:
+            print('schema: cells.csv predates errata 2026-12-06; a constant cell may carry '
+                  'rho=0 (reads as "no clustering"), so per-cell deff is unreliable')
         by_cell = collections.defaultdict(list)
         for r in rows:
             by_cell[(r['benchmark'], r['model'], r['task'], r['scene'])].append(r)

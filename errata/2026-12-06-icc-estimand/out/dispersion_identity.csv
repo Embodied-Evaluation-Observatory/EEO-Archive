@@ -1,0 +1,6 @@
+benchmark,cells,attempts_used,df,pearson_chi2,chi2_minus_attempts,ratio,n_over_df,identical,reads_as_deff,is_deff
+robodojo-rc-tier-1,108,920,879,920.0,0.0,1.0466,1.0466,yes,1.047,no - df count
+robodojo-rc-coding-agent,18,220,209,220.0,-0.0,1.0526,1.0526,yes,1.053,no - df count
+simple-tasks,7,200,194,200.0,0.0,1.0309,1.0309,yes,1.031,no - df count
+datacenterbench,90,78,52,78.0,0.0,1.5,1.5,yes,1.5,no - df count
+"synthetic: latent draw per cell, 85% adherence (strong dependence)",108,2310,2205,2310.0,0.0,1.0476,1.0476,yes,1.048,no - df count

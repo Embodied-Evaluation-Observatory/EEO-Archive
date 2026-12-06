@@ -81,6 +81,40 @@ def icc(groups):
     return (max(0.0, (msb - msw) / den) if den > 0 else 0.0), m, N, n0
 
 
+def parse_rho(value):
+    """None when a stratum's rho is undefined (blank in the CSV), else float.
+
+    Consumers that used to do ``float(row['stratum_rho'])`` must call this instead:
+    since schema 3 a 0/0 stratum is published blank rather than as 0.0.
+    """
+    if value in (None, ''):
+        return None
+    return float(value)
+
+
+SCHEMA_VERSION = 'EEO-PUBLIC-CELLS-3'   # 3: adds icc_estimand + cell_constant (errata 2026-12-06)
+
+ICC_ESTIMAND = ('trial=attempt; cluster=(model, task, scene); '
+                'target=population mean over tasks (NOT per-cell precision)')
+
+
+def icc_labeled(groups):
+    """ICC(1) plus an explicit degeneracy flag.
+
+    A cell whose outcome is constant has MSB = MSW = 0, so the ratio is 0/0.
+    Reporting 0.0 there reads as "no clustering, full information", which is the
+    opposite of what a constant cell means. This wrapper returns rho = None and
+    degenerate = True so callers can exclude it from every pooled statement.
+    """
+    live = [x for x in groups if x and len(x) >= 2]
+    m, N = len(live), sum(len(x) for x in live)
+    if m < 2 or N <= m:
+        return None, m, N, float('nan'), True   # one cell, or no within-cell df
+    rho, m, N, n0 = icc(groups)
+    degenerate = all(sum(x) == 0 or sum(x) == len(x) for x in live)
+    return (None if degenerate else rho), m, N, n0, degenerate
+
+
 MIX_FIELDS = (('grading_method', 'grading'), ('source_tag', 'source'),
               ('effort', 'effort'), ('mode', 'mode'))
 
@@ -254,10 +288,13 @@ def build_cells(runs, strata_defs):
             cell_runs[k].append(r)
         if len(groups) < 2:
             continue                      # stratum has no usable cells in this release
-        rho, m, N, n0 = icc(list(groups.values()))
+        rho, m, N, n0, degenerate = icc_labeled(list(groups.values()))
+        # A constant-outcome stratum has rho = 0/0. Its cells are still published
+        # (the raw attempts are public), but the derived rho/deff/n_eff are left
+        # blank rather than reported as 0, which would read as "no clustering".
         for key, vals in groups.items():
             n = len(vals)
-            deff = 1 + (n - 1) * rho
+            deff = '' if degenerate else 1 + (n - 1) * rho
             out.append({
                 'benchmark': bench,
                 'model': key[0],
@@ -266,15 +303,17 @@ def build_cells(runs, strata_defs):
                 'key_fields': 'model;task;scene',
                 'family': fam,
                 'stratum': name,
-                'stratum_rho': round(rho, 4),
+                'stratum_rho': '' if degenerate else round(rho, 4),
                 'n_attempts': n,
                 'n_success': int(sum(vals)),
                 'p_hat': round(sum(vals) / n, 4),
-                'deff_cell': round(deff, 3),
-                'n_eff_cell': round(n / deff, 3) if deff > 0 else '',
+                'deff_cell': '' if degenerate else round(deff, 3),
+                'n_eff_cell': '' if degenerate else round(n / deff, 3),
                 'n_cells_in_stratum': m,
                 'n_attempts_in_stratum': N,
                 'mixed_fields': mixed_fields(cell_runs[key]),
+                'icc_estimand': ICC_ESTIMAND,
+                'cell_constant': len(set(vals)) == 1,
             })
     return out
 
@@ -293,8 +332,10 @@ def build_summary(runs, strata_defs, delta=0.05, J=20):
                     r.get('scene') or '')].append(v)
         if len(groups) < 2:
             continue                      # stratum has no usable cells in this release
-        rho, m, N, n0 = icc(list(groups.values()))
+        rho, m, N, n0, degenerate = icc_labeled(list(groups.values()))
         constant = {k for k, v in groups.items() if sum(v) in (0, len(v))}
+        if degenerate:
+            continue                  # constant stratum: excluded, see icc_labeled
         keep = {k: v for k, v in groups.items() if k not in constant}
         excl = round(icc(list(keep.values()))[0], 4) if len(keep) >= 2 else ''
         lo, hi = boot_ci(groups)
@@ -601,7 +642,8 @@ def main():
               'and zero-failure bounds are unstable (see QUALITY_GATE.md)'
               % (len(thin), len(cells), MIN_TRIALS))
     with open(os.path.join(out_dir, 'quality_flags.json'), 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'min_trials': MIN_TRIALS, 'thin_cells': len(thin), 'cells': len(cells),
+        json.dump({'schema_version': SCHEMA_VERSION,
+                   'min_trials': MIN_TRIALS, 'thin_cells': len(thin), 'cells': len(cells),
                    'flag': [{'benchmark': c.get('benchmark'), 'model': c.get('model'),
                              'task': c.get('task'), 'n_attempts': c.get('n_attempts')} for c in thin[:200]]},
                   f, ensure_ascii=False, indent=1)

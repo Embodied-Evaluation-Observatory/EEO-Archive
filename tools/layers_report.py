@@ -31,8 +31,12 @@ def main():
     per = collections.defaultdict(list)
     for (s, _m, _t, _sc), keys in split.items():
         per[s].append(len(keys))
-    canon = {r['stratum']: float(r['stratum_rho']) for r in cells}
-    key_rho = {r['stratum']: float(r['stratum_rho_by_key']) for r in bykey}
+    def _rho(value):
+        # Since schema 3 a 0/0 stratum is published blank, not as 0 (errata 2026-12-06).
+        return None if value in ('', None) else float(value)
+
+    canon = {r['stratum']: _rho(r['stratum_rho']) for r in cells}
+    key_rho = {r['stratum']: _rho(r.get('stratum_rho_by_key')) for r in bykey}
 
     md = ['# Comparability key and stratification, release %s' % a.release, '',
           'The cell key is `model + task + scene`. Where a cell also varies on '
@@ -44,9 +48,11 @@ def main():
     for s in sorted(per, key=lambda x: (-len(per[x]), x)):
         k = per[s]
         n = len(k) if not isinstance(k, int) else k
-        md.append('| %s | %d | %d | %d (%.0f%%) | %.4f | %.4f |'
+        fmt = lambda v: 'undefined (0/0)' if v is None else '%.4f' % v   # noqa: E731
+        md.append('| %s | %d | %d | %d (%.0f%%) | %s | %s |'
                   % (s, n, sum(k), sum(1 for x in k if x > 1),
-                     100 * sum(1 for x in k if x > 1) / n, canon.get(s, 0), key_rho.get(s, 0)))
+                     100 * sum(1 for x in k if x > 1) / n,
+                     fmt(canon.get(s)), fmt(key_rho.get(s))))
 
     md += ['', 'Field composition of attempts (top levels):', '',
            '| Field | levels | most frequent |', '|---|---|---|']

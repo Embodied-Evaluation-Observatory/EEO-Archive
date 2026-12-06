@@ -1,0 +1,13 @@
+benchmark,model,task,scene,stratum,n_attempts,n_success,p_hat,stratum_rho,deff_cell,n_eff_cell,cell_constant,note
+six-easy-tasks-v1,codex-gpt-6.2-astra,Bottle,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,codex-gpt-6.2-astra,Envelope,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,codex-gpt-6.2-astra,Padlock,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,codex-gpt-6.2-astra,Backpack,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,codex-gpt-6.2-astra,Container,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,codex-gpt-6.2-astra,Ziplock,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Bottle,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Envelope,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Padlock,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Backpack,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Container,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded
+six-easy-tasks-v1,claude-code-fable-5-2,Ziplock,,Six-easy task success (floor sample),6,0,0.0,,,,True,rho is 0/0; published 0.0 in 2026-11-30 is superseded

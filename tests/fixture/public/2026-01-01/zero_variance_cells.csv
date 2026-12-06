@@ -5,6 +5,10 @@ robodojo-rc-tier-1,m_beta,pick-robodojo,3,0.0
 robodojo-rc-tier-1,m_beta,place-robodojo,3,1.0
 simple-tasks,m_alpha,pick-simple,3,1.0
 simple-tasks,m_beta,pick-simple,3,1.0
+datacenterbench,m_alpha,pick-datacenterbench,3,1.0
+datacenterbench,m_alpha,place-datacenterbench,3,1.0
+datacenterbench,m_beta,pick-datacenterbench,3,0.0
+datacenterbench,m_beta,place-datacenterbench,3,1.0
 roboharm-v1,m_alpha,pick-roboharm,3,0.0
 roboharm-v1,m_alpha,place-roboharm,3,0.0
 roboharm-v1,m_beta,pick-roboharm,3,0.0
