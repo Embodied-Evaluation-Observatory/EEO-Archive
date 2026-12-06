@@ -1,7 +1,7 @@
 {
  "min_trials": 30,
- "thin_cells": 20,
- "cells": 20,
+ "thin_cells": 24,
+ "cells": 24,
  "flag": [
   {
    "benchmark": "robodojo-rc-tier-1",
@@ -49,6 +49,30 @@
    "benchmark": "simple-tasks",
    "model": "m_beta",
    "task": "place-simple",
+   "n_attempts": 3
+  },
+  {
+   "benchmark": "datacenterbench",
+   "model": "m_alpha",
+   "task": "pick-datacenterbench",
+   "n_attempts": 3
+  },
+  {
+   "benchmark": "datacenterbench",
+   "model": "m_alpha",
+   "task": "place-datacenterbench",
+   "n_attempts": 3
+  },
+  {
+   "benchmark": "datacenterbench",
+   "model": "m_beta",
+   "task": "pick-datacenterbench",
+   "n_attempts": 3
+  },
+  {
+   "benchmark": "datacenterbench",
+   "model": "m_beta",
+   "task": "place-datacenterbench",
    "n_attempts": 3
   },
   {

@@ -25,7 +25,8 @@ by anyone. This release was frozen as release `2026-01-01` (release hash
 | Records | 60 attempts, 20 cells |
 | Models | 2 |
 | Benchmarks | 5 |
-| Protocol | Repetition and Discernibility Audit (ReDA), version 1.0 |
+| Protocol | Repetition and Discernibility Audit (ReDA), version unknown |
+| Protocol file | `reda-protocol.md`, sha256 `not found` |
 
 ## Tables
 
