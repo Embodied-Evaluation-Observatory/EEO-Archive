@@ -28,15 +28,17 @@ reader can recompute every number we quote.
 | Path | Contents |
 |---|---|
 | `public/<release>/attempts.csv` | one row per attempt, de-identified and truncated |
-| `public/<release>/cells.csv` | one row per model-task cell, with its stratum |
+| `public/<release>/cells.csv` | one row per model-task cell, with its stratum, an `icc_estimand` label and a `cell_constant` flag (schema 3) |
 | `public/<release>/release_summary.csv` | stratum and merged estimates, design effects |
 | `public/<release>/DATASET_CARD.md` | provenance, field dictionary, licence blocks |
 | `public/<release>/checksums.txt` | sha256 of every published file |
 | `releases/<release>/manifest.json` | sha256 and size of the sealed source bytes |
 | `provenance/<release>.md` | where the bytes came from, when, and how many |
+| `CHANGELOG.md` | schema changes and errata, one entry per release cut |
 | `tools/export_public.py` | produces the public tables from sealed bytes |
 | `tools/verify_public.py` | recomputes the summary from the public table alone |
 | `tools/freeze_release.py` | creates an immutable release; refuses to overwrite one |
+| `errata/2026-12-06-icc-estimand/` | statement, scripts and outputs for the ICC estimand label and the 0/0 stratum |
 | `tools/sample_budget.py` | cell counts for a target bound or half-width; `--check` reproduces protocol section 4 |
 | `tools/check_signing.py` | total, signed and unsigned commits, and whether `STATUS.md` still matches |
 | `reda-protocol.md` | the ReDA protocol specification, version 1.2 |
