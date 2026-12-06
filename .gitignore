@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 .venv/
 tests/fixture/public/2026-01-02/
+tests/fixture/public/*/*.parquet
