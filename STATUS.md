@@ -28,6 +28,7 @@
 | 2026-11-30 | `10.5281/zenodo.24672748` | the 2026-11-30 release: public tables, certificates, manifest, release notes and protocol binding | current |
 
 Concept DOI `10.5281/zenodo.24269291` covers releases through 2026-11-19.
+Concept `10.5281/zenodo.24672747` continues the series from 2026-11-30 onward; the 2026-11-30 deposit is its first version.
 The 2026-11-30 release uses version DOI `10.5281/zenodo.24672748`. The 2026-11-30 deposit was
 published only after `tools/preflight.py` passed all six gate items against the files
 downloaded back from the Zenodo deposit; that run is recorded in
