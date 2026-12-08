@@ -124,6 +124,13 @@ own bytes and are not withdrawn. Concept DOI 10.5281/zenodo.24269291 covers rele
 2026-11-19; the 2026-11-30 release uses version DOI 10.5281/zenodo.24672748. Do not treat
 `24269291` as automatically resolving to the latest release.
 
+Concept DOI `10.5281/zenodo.24672747` is the series from 2026-11-30 onward, and the
+2026-11-30 deposit is its first version. Cite the concept DOI when referring to the series
+and the version DOI when referring to specific bytes. The series spans two concepts because
+the 2026-11-30 deposit was created as a new upload rather than as a new version; the
+deposit's own metadata records the lineage (`isVersionOf` → `24672747`, `continues` →
+`24269291`), and `24269291` stays open at 2026-11-19.
+
 Publication order and the pre-publication gate are in `RELEASE_GATE.md`; run it with
 `python3 tools/preflight.py --release <date> --input <snapshot> --zenodo-dir <download>`.
 Signing policy is in `SIGNING.md`.
