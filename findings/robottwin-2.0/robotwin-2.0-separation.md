@@ -1,0 +1,85 @@
+# RoboTwin 2.0: which policy pairs separate at the published budget
+
+Five policies, 50 tasks, 100 rollouts per task, two settings. Every pair is read from the transcribed per-task table; a paired task-level t interval (df = 49) is printed for each. The full grid is C(5,2) = 20 pairs: **17 separated, 3 unresolved** at the published budget; **14 survive a single Holm family over all 20 pairs**. The full table is 5×2×50×100 = 50,000 rollouts; the 5,000 figure is one policy×setting layer (50 tasks × 100 rollouts). The median half-width over all 20 transcribed pairs is ±4.4 pts.
+
+## Provenance
+
+- Source: RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, retrieved 2026-12-26. Appendix K is policy x setting; appendix L is embodiment x pipeline.
+- Transcription check: per-task counts match the printed means to 0.04 points; at 1% resolution and n=100 a k% cell is k successes in 100 rollouts, so the transcription is lossless.
+- Level: A- · aggregate-exact. Per-task counts are present; per-rollout records and timestamps are not, so the cluster ICC is estimable and the clock cannot be audited.
+- Per-task table: `readings/data/robotwin-pairs-per-task.csv`; pair table: `readings/data/robotwin-pairs.csv`; generator: `tools/robotwin_pairs.py`.
+
+## Easy (clean) — printed means
+
+| DP3 | Pi0 | RDT | ACT | DP |
+|---|---|---|---|---|
+| 55.2 | 46.4 | 34.5 | 29.7 | 28.0 |
+
+| Pair | Δ (pts) | 95% paired t interval | p | readout | Holm |
+|---|---|---|---|---|---|
+| RDT – Pi0 | -11.9 | [-16.5, -7.3] | 0.0000 | separated | survives |
+| RDT – ACT | +4.8 | [+0.5, +9.0] | 0.0296 | separated | — |
+| RDT – DP | +6.5 | [+1.5, +11.4] | 0.0111 | separated | — |
+| RDT – DP3 | -20.7 | [-24.9, -16.6] | 0.0000 | separated | survives |
+| Pi0 – ACT | +16.7 | [+11.9, +21.5] | 0.0000 | separated | survives |
+| Pi0 – DP | +18.4 | [+13.0, +23.8] | 0.0000 | separated | survives |
+| Pi0 – DP3 | -8.8 | [-13.0, -4.6] | 0.0001 | separated | survives |
+| ACT – DP | +1.7 | [-4.1, +7.5] | 0.5595 | unresolved | — |
+| ACT – DP3 | -25.5 | [-31.3, -19.7] | 0.0000 | separated | survives |
+| DP – DP3 | -27.2 | [-32.6, -21.8] | 0.0000 | separated | survives |
+
+## Hard (randomized) — printed means
+
+| DP3 | Pi0 | RDT | ACT | DP |
+|---|---|---|---|---|
+| 5.0 | 16.3 | 13.7 | 1.7 | 0.6 |
+
+| Pair | Δ (pts) | 95% paired t interval | p | readout | Holm |
+|---|---|---|---|---|---|
+| RDT – Pi0 | -2.6 | [-6.0, +0.7] | 0.1212 | unresolved | — |
+| RDT – ACT | +12.0 | [+8.3, +15.7] | 0.0000 | separated | survives |
+| RDT – DP | +13.1 | [+8.8, +17.4] | 0.0000 | separated | survives |
+| RDT – DP3 | +8.8 | [+4.6, +12.9] | 0.0001 | separated | survives |
+| Pi0 – ACT | +14.6 | [+10.0, +19.2] | 0.0000 | separated | survives |
+| Pi0 – DP | +15.7 | [+10.5, +20.9] | 0.0000 | separated | survives |
+| Pi0 – DP3 | +11.4 | [+6.3, +16.5] | 0.0000 | separated | survives |
+| ACT – DP | +1.1 | [-0.4, +2.6] | 0.1475 | unresolved | — |
+| ACT – DP3 | -3.2 | [-6.1, -0.3] | 0.0316 | separated | — |
+| DP – DP3 | -4.3 | [-6.8, -1.8] | 0.0010 | separated | survives |
+
+## Two calibers, same difference
+
+The Pi0 46.4 versus DP3 55.2 contrast (Easy) shows why the caliber matters. The means-only caliber carries the cluster ICC into the binomial standard error; the paired caliber cancels the task-difficulty term.
+
+| Caliber | Inputs | Half-width | Interval | Reads |
+|---|---|---|---|---|
+| Means-only (non-paired) | two means, ρ = 0.370, deff = 37.6 | ±12.0 | [-20.8, +3.2] | unresolved |
+| Paired, 50 task cells | per-task differences | ±4.2 | [-13.0, -4.6] | separated |
+
+This is an equal-cluster design: every task carries the same m₀ = n = 100 rollouts, so the design effect deff = 1+(n−1)ρ holds exactly rather than as an unequal-cluster approximation.
+
+The means-only interval needs only two averages and cannot recover the task-level pairing; the paired interval needs the per-task table.
+
+## Unresolved pairs: required task count
+
+The required task count holds rollouts per task fixed at 100; it is solved by iterating the t quantile on the observed between-task dispersion. It is not the n→∞ limit: the rollout floor is the between-task term, which more rollouts per task cannot remove, and is listed in its own column.
+
+The floor removes the binomial sampling term as the per-task average mean_t[p_t(1-p_t)] over the two policies, not the mean-rate product p̄(1-p̄). Because p(1-p) is concave, p̄(1-p̄) ≥ mean_t[p_t(1-p_t)], so the mean-rate product overstates the binomial term and would understate the floor; the per-task average is used here.
+
+| Setting | Pair | Δ (pts) | Interval | Tasks to separate (100 rollouts/task) | Floor half-width at 50 tasks (pts) |
+|---|---|---|---|---|---|
+| Easy (clean) | ACT – DP | +1.7 | [-4.1, +7.5] | 559 | ±5.6 |
+| Hard (randomized) | RDT – Pi0 | -2.6 | [-6.0, +0.7] | 80 | ±3.1 |
+| Hard (randomized) | ACT – DP | +1.1 | [-0.4, +2.6] | 92 | ±1.4 |
+
+## Estimands kept apart
+
+| Estimator | Value | Source | Feeds deff |
+|---|---|---|---|
+| Cluster ICC(1), pooled | 0.336 | appendix K | yes |
+| Cluster ICC(1), Easy | 0.370 | appendix K | yes |
+| Cluster ICC(1), Hard | 0.219 | appendix K | yes |
+| Cluster ICC(1), embodiment | 0.458 | appendix L | no (other stratum reading) |
+| Task-rate reliability | 0.92–0.98 | other estimand | no |
+
+Appendix L scores expert-code data generation, not policy success; the two grids have different variance sources, so by the domain-transfer rule the embodiment ICC, like the task-rate reliability, does not enter the policy deff. deff = 1+(J−1)ρ accepts only the unit-level ICC(1) of policy success, whose denominator is the binomial variance; the other two use a different stratum's variance and the sampling variance of the cell means, respectively.

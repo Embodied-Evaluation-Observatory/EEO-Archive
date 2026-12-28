@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RoboTwin 2.0 · Resolution</title>
+<style>
+/* palette derived from the measurement itself: petrol bench, cyan interval,
+   acid green separated, amber unresolved, magenta missing, violet paired band */
+:root{
+  --ink-950:#020c13;--ink-900:#04141d;--ink-850:#071e28;--ink-800:#0a2733;
+  --ink-700:#0f3441;--ink-600:#154553;--ink-500:#1d5b6b;
+  --cy:#22e0ff;--cy-d:#0d7f96;--gr:#7dff4d;--am:#ffb020;--mg:#ff3d8b;--vi:#a78bfa;
+  --warm:#f7f0e4;--warm2:#ded3c2;--cool:#96b2bd;--cool2:#6b8994;--dim:#4b6873;
+  --nav:60px;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --e:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ink-950);color:var(--warm);line-height:1.66;overflow-x:hidden;font-feature-settings:"tnum" 1}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg::before{content:'';position:absolute;inset:-20%;
+  background:
+    radial-gradient(46% 38% at 12% 5%,rgba(34,224,255,.16),transparent 62%),
+    radial-gradient(42% 44% at 88% 18%,rgba(167,139,250,.13),transparent 64%),
+    radial-gradient(52% 42% at 62% 88%,rgba(125,255,77,.07),transparent 66%),
+    linear-gradient(168deg,var(--ink-900),var(--ink-950) 46%,#030f16);
+  animation:drift 46s var(--e) infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-2.4%,1.7%,0) scale(1.05)}100%{transform:translate3d(2%,-1.9%,0) scale(1.03)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.36;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.scan{position:fixed;left:0;right:0;height:1px;z-index:2;pointer-events:none;opacity:.42;
+  background:linear-gradient(90deg,transparent,rgba(34,224,255,.5) 24%,rgba(125,255,77,.3) 60%,transparent);animation:scan 16s linear infinite}
+@keyframes scan{0%{top:-2%}100%{top:102%}}
+*{scrollbar-width:thin;scrollbar-color:var(--ink-500) var(--ink-900)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ink-900);border-left:1px solid rgba(34,224,255,.09)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--ink-500),var(--ink-600));border:2px solid var(--ink-900);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cy-d),var(--ink-500))}
+::-webkit-scrollbar-thumb:active{background:var(--cy-d)}
+::-webkit-scrollbar-corner{background:var(--ink-900)}
+
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:100;display:flex;align-items:center;gap:18px;
+  padding:0 clamp(13px,3vw,32px);background:rgba(4,20,29,.86);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(34,224,255,.16)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--warm);flex-shrink:0}
+.brand svg{width:24px;height:24px}
+.brand b{font-size:14px;font-weight:800;display:block;white-space:nowrap}
+.brand i{font-family:var(--mono);font-size:8.5px;color:var(--cy);letter-spacing:.18em;font-style:normal;display:block;line-height:1;margin-top:2px}
+.nl{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nl::-webkit-scrollbar{display:none}
+.nl a{font-size:12.5px;color:var(--cool);text-decoration:none;padding:7px 11px;border-radius:99px;white-space:nowrap;transition:.22s var(--e)}
+.nl a:hover{color:var(--warm);background:rgba(34,224,255,.09)}
+.nl a.on{color:var(--ink-950);background:var(--cy);font-weight:700}
+.nb{flex-shrink:0;font-family:var(--mono);font-size:10px;padding:5px 10px;border-radius:99px;border:1px solid rgba(125,255,77,.4);color:var(--gr);background:rgba(125,255,77,.08);white-space:nowrap}
+@media(max-width:900px){.nb{display:none}}
+@media(max-width:600px){.brand i{display:none}.nl a{padding:6px 8px;font-size:11.5px}}
+
+main{position:relative;z-index:3}
+section{scroll-margin-top:calc(var(--nav) + 16px)}
+.wrap{max-width:1300px;margin:0 auto;padding:0 clamp(13px,3vw,32px)}
+.pad{padding:clamp(36px,5.5vh,64px) 0}
+.hero{padding:calc(var(--nav) + clamp(32px,6vh,66px)) 0 clamp(26px,4vh,44px)}
+.tag{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cy);
+  border:1px solid rgba(34,224,255,.3);padding:6px 13px;border-radius:99px;background:rgba(34,224,255,.06);margin-bottom:18px}
+.tag i{width:6px;height:6px;border-radius:99px;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:blip 2.6s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font-size:clamp(28px,5.4vw,56px);line-height:1.06;font-weight:850;letter-spacing:-.028em;max-width:20ch;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(96deg,var(--cy),var(--gr) 50%,var(--am));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(14px,1.5vw,16.5px);color:var(--warm2);max-width:68ch;margin-bottom:22px}
+.lede b{color:var(--warm);font-weight:650}
+.ros{display:grid;grid-template-columns:repeat(auto-fit,minmax(166px,1fr));gap:11px;margin-bottom:20px}
+.ro{position:relative;padding:15px 16px 13px;border-radius:12px;overflow:hidden;background:linear-gradient(158deg,var(--ink-850),var(--ink-900));border:1px solid rgba(34,224,255,.16)}
+.ro::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.ro .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:var(--cool2);text-transform:uppercase}
+.ro .v{font-family:var(--mono);font-size:clamp(25px,3.4vw,35px);font-weight:700;line-height:1.06;color:var(--c);letter-spacing:-.02em;margin:4px 0 2px}
+.ro .v small{font-size:.42em;color:var(--cool);font-weight:400;letter-spacing:.03em}
+.ro .n{font-size:11px;color:var(--cool);line-height:1.45}
+.strip{border:1px solid rgba(34,224,255,.16);border-radius:12px;padding:14px 16px;background:linear-gradient(140deg,rgba(10,39,51,.8),rgba(4,20,29,.6))}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sh b{font-size:12.5px;font-weight:700}
+.sh span{font-family:var(--mono);font-size:10px;color:var(--cool2)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:60px 1fr 62px;align-items:center;gap:11px}
+.bar .nm{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--c)}
+.bar .tr{height:14px;border-radius:4px;background:rgba(150,178,189,.09);position:relative;overflow:hidden}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),var(--c));transition:width 1s var(--e)}
+.bar .fl::after{content:'';position:absolute;inset:0;opacity:.3;background-image:repeating-linear-gradient(var(--pat,45deg),transparent 0 3px,rgba(2,12,19,.55) 3px 5px)}
+.bar .vl{font-family:var(--mono);font-size:12.5px;text-align:right;font-weight:600}
+
+.sech{margin-bottom:18px}
+.sech .num{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--cy);display:block;margin-bottom:6px}
+h2{font-size:clamp(20px,3vw,31px);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin-bottom:7px}
+.sech p{color:var(--cool);font-size:13.5px;max-width:76ch}
+
+.contrast{display:grid;grid-template-columns:1fr auto 1fr;overflow:hidden;border-radius:18px;background:linear-gradient(158deg,var(--ink-850),var(--ink-900));border:1px solid rgba(34,224,255,.18)}
+@media(max-width:880px){.contrast{grid-template-columns:1fr}}
+.cs{padding:clamp(18px,3vw,26px)}
+.cs.a{background:linear-gradient(150deg,rgba(255,176,32,.09),transparent 70%)}
+.cs.b{background:linear-gradient(210deg,rgba(125,255,77,.1),transparent 70%)}
+.cm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 20px;background:rgba(2,12,19,.55);border-left:1px solid rgba(34,224,255,.16);border-right:1px solid rgba(34,224,255,.16)}
+@media(max-width:880px){.cm{border:none;border-top:1px solid rgba(34,224,255,.16);border-bottom:1px solid rgba(34,224,255,.16);flex-direction:row;gap:12px}}
+.cm .l{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--cool2);text-align:center}
+.cm .big{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.02em}
+.cm .ar{color:var(--cy);font-size:18px;animation:pulse 2.8s infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
+.ct{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;padding:4px 9px;border-radius:5px;display:inline-block;margin-bottom:11px}
+.ct.a{color:var(--am);background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.34)}
+.ct.b{color:var(--gr);background:rgba(125,255,77,.12);border:1px solid rgba(125,255,77,.34)}
+.cs h3{font-size:15px;font-weight:750;margin-bottom:4px}
+.cs .s2{font-size:11.5px;color:var(--cool);margin-bottom:13px}
+.hw{font-family:var(--mono);font-size:clamp(27px,4vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.hw.a{color:var(--am)}.hw.b{color:var(--gr)}
+.cv{margin-top:10px;font-size:12.5px;font-weight:650}
+.cv.a{color:var(--am)}.cv.b{color:var(--gr)}
+.cn{margin-top:10px;font-size:11.5px;color:var(--cool2);line-height:1.6}
+.cn b{color:var(--warm2)}
+.cmini{margin-top:12px;height:36px;display:block;width:100%}
+
+.bench{display:grid;grid-template-columns:296px minmax(0,1fr);gap:15px;align-items:start}
+@media(max-width:1080px){.bench{grid-template-columns:1fr}}
+.rail{position:sticky;top:calc(var(--nav) + 13px);border-radius:18px;padding:15px;background:linear-gradient(168deg,var(--ink-800),var(--ink-900));border:1px solid rgba(34,224,255,.22);max-height:calc(100vh - var(--nav) - 26px);overflow-y:auto}
+@media(max-width:1080px){.rail{position:static;max-height:none}}
+.rh{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(34,224,255,.14)}
+.rh b{font-size:12px;font-weight:750}
+.rh .d{width:7px;height:7px;border-radius:99px;background:var(--gr);box-shadow:0 0 9px var(--gr)}
+.rh span{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--dim);letter-spacing:.1em}
+.ctl{margin-bottom:13px}
+.ctl>label,.ctl>.cl{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--cool);margin-bottom:6px;font-weight:600}
+.ctl .val{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--cy);font-weight:700}
+.ctl .hint{font-size:10px;color:var(--dim);margin-top:5px;line-height:1.5}
+.seg{display:flex;gap:3px;background:rgba(2,12,19,.6);padding:3px;border-radius:9px;border:1px solid rgba(34,224,255,.14)}
+.seg button{flex:1;font-family:var(--sans);font-size:11px;font-weight:650;padding:7px 4px;border:0;cursor:pointer;background:transparent;color:var(--cool);border-radius:6px;transition:.2s var(--e)}
+.seg button:hover{color:var(--warm);background:rgba(34,224,255,.1)}
+.seg button.on{background:var(--cy);color:var(--ink-950)}
+.seg.v button.on{background:var(--vi);color:#fff}
+select{width:100%;font-family:var(--mono);font-size:11.5px;padding:8px 10px;border-radius:8px;background:rgba(2,12,19,.7);color:var(--warm);border:1px solid rgba(34,224,255,.22);cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2322e0ff'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+select:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:21px;background:transparent;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--cy-d),var(--ink-600));border:1px solid rgba(34,224,255,.2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:99px;margin-top:-6.5px;background:radial-gradient(circle at 34% 32%,#fff,var(--cy) 62%);border:1px solid var(--ink-950);box-shadow:0 0 11px rgba(34,224,255,.75);transition:.16s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:linear-gradient(90deg,var(--cy-d),var(--ink-600))}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:1px solid var(--ink-950);border-radius:99px;background:var(--cy);box-shadow:0 0 11px rgba(34,224,255,.75)}
+input[type=range]:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:99px}
+.sw{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 0;font-size:11.5px;color:var(--cool);font-weight:600}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .tk{width:35px;height:19px;border-radius:99px;background:rgba(2,12,19,.8);flex-shrink:0;border:1px solid rgba(150,178,189,.28);position:relative;transition:.24s var(--e)}
+.sw .tk::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:99px;background:var(--cool2);transition:.24s var(--e)}
+.sw input:checked+.tk{background:rgba(125,255,77,.22);border-color:var(--gr)}
+.sw input:checked+.tk::after{left:18px;background:var(--gr);box-shadow:0 0 9px var(--gr)}
+.sw input:focus-visible+.tk{outline:2px solid var(--cy);outline-offset:2px}
+.sw:hover{color:var(--warm)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:10px;padding:6px 9px;border-radius:99px;cursor:pointer;background:rgba(2,12,19,.6);border:1px solid rgba(150,178,189,.22);color:var(--cool);transition:.2s var(--e)}
+.chip:hover{border-color:var(--cy);color:var(--warm)}
+.chip.on{background:var(--cy);border-color:var(--cy);color:var(--ink-950);font-weight:700}
+.chip.on[data-v=ok]{background:var(--gr);border-color:var(--gr)}
+.chip.on[data-v=no]{background:var(--am);border-color:var(--am)}
+.chip.on[data-v=na]{background:var(--mg);border-color:var(--mg);color:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(34,224,255,.14)}
+.btn{font-family:var(--sans);font-size:11px;font-weight:650;padding:9px 8px;border-radius:8px;cursor:pointer;background:rgba(34,224,255,.1);border:1px solid rgba(34,224,255,.3);color:var(--cy);transition:.2s var(--e);display:flex;align-items:center;justify-content:center;gap:5px}
+.btn:hover{background:rgba(34,224,255,.2);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.w{grid-column:1/-1}
+.btn.g{background:rgba(125,255,77,.11);border-color:rgba(125,255,77,.34);color:var(--gr)}
+.btn.g:hover{background:rgba(125,255,77,.2)}
+.btn.m{background:rgba(167,139,250,.11);border-color:rgba(167,139,250,.34);color:var(--vi)}
+.btn.m:hover{background:rgba(167,139,250,.2)}
+.btn:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+.stage{display:flex;flex-direction:column;gap:15px;min-width:0}
+.scope{position:sticky;top:calc(var(--nav) + 13px);z-index:20;border-radius:18px;overflow:hidden;background:linear-gradient(165deg,var(--ink-800),var(--ink-950));border:1px solid rgba(34,224,255,.24);box-shadow:0 20px 50px -22px rgba(0,0,0,.85)}
+@media(max-width:1080px){.scope{position:static}}
+.sch{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid rgba(34,224,255,.14);flex-wrap:wrap}
+.sch .t{font-size:12.5px;font-weight:750}
+.sch .m{font-family:var(--mono);font-size:10px;color:var(--cool2)}
+.sch .live{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:10px;padding:4px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.pill.g{color:var(--gr);border-color:rgba(125,255,77,.4);background:rgba(125,255,77,.09)}
+.pill.a{color:var(--am);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.09)}
+.pill.m{color:var(--mg);border-color:rgba(255,61,139,.4);background:rgba(255,61,139,.09)}
+.scb{padding:5px 9px 10px}
+#svgScope{display:block;width:100%;height:auto;touch-action:pan-y}
+.scf{display:flex;gap:13px;flex-wrap:wrap;padding:9px 16px 12px;border-top:1px solid rgba(34,224,255,.1);font-family:var(--mono);font-size:10px;color:var(--cool2)}
+.scf b{color:var(--warm);font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:5px}
+.lg i{width:11px;height:3px;border-radius:2px;display:block}
+
+.ledger{border-radius:18px;overflow:hidden;background:linear-gradient(170deg,var(--ink-850),var(--ink-900));border:1px solid rgba(34,224,255,.15)}
+.lh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(34,224,255,.14);flex-wrap:wrap}
+.lh b{font-size:12.5px;font-weight:750}
+.lh .c{font-family:var(--mono);font-size:10px;color:var(--cool2);margin-left:auto}
+.row{border-bottom:1px solid rgba(34,224,255,.07);transition:background .2s}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(34,224,255,.045)}
+.row.sel{background:rgba(34,224,255,.085)}
+.rb{width:100%;display:grid;grid-template-columns:24px minmax(130px,1.3fr) 78px minmax(110px,1fr) 106px;align-items:center;gap:11px;padding:11px 16px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--sans);color:var(--warm)}
+@media(max-width:780px){.rb{grid-template-columns:20px 1fr 90px;gap:9px;padding:11px 12px}.rb .mini{display:none}.rb .df{text-align:right}}
+.rb:focus-visible{outline:2px solid var(--cy);outline-offset:-2px}
+.rk{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.pair{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;min-width:0}
+.pair .d{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.pair .vs{color:var(--dim);font-family:var(--mono);font-size:9.5px;font-weight:400}
+.pair .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df{font-family:var(--mono);font-size:13.5px;font-weight:700}
+.mini{height:21px}
+.vd{font-family:var(--mono);font-size:9.5px;padding:5px 8px;border-radius:6px;text-align:center;line-height:1.3;font-weight:600}
+.vd.ok{color:var(--gr);background:rgba(125,255,77,.13);border:1px solid rgba(125,255,77,.32)}
+.vd.no{color:var(--am);background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.32)}
+.vd.na{color:var(--mg);background:rgba(255,61,139,.13);border:1px solid rgba(255,61,139,.32)}
+.vd sub{display:block;font-size:8px;opacity:.72;font-weight:400}
+.detail{overflow:hidden;max-height:0;transition:max-height .42s var(--e)}
+.row.sel .detail{max-height:600px}
+.di{padding:3px 16px 18px;display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+@media(max-width:780px){.di{grid-template-columns:1fr;gap:14px;padding:3px 12px 16px}}
+.db h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--cy);margin-bottom:9px;text-transform:uppercase}
+.vbar{height:25px;border-radius:6px;overflow:hidden;display:flex;border:1px solid rgba(34,224,255,.2);background:rgba(2,12,19,.6)}
+.vbar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--ink-950);transition:width .5s var(--e);overflow:hidden;white-space:nowrap}
+.vbar .tv{background:linear-gradient(90deg,var(--vi),#c4b0ff)}
+.vbar .sv{background:linear-gradient(90deg,var(--cy-d),var(--cy))}
+.vleg{display:flex;flex-direction:column;gap:6px;margin-top:9px;font-size:11px;color:var(--cool)}
+.vleg div{display:flex;gap:7px;align-items:flex-start;line-height:1.5}
+.vleg i{width:9px;height:9px;border-radius:2px;flex-shrink:0;margin-top:5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 13px;font-size:11.5px}
+.kv dt{color:var(--cool2)}
+.kv dd{font-family:var(--mono);color:var(--warm);text-align:right;font-weight:600}
+.kv dd.hi{color:var(--cy)}.kv dd.g{color:var(--gr)}.kv dd.a{color:var(--am)}.kv dd.m{color:var(--mg)}
+.sent{margin-top:12px;padding:11px 13px;border-radius:9px;font-size:11.5px;line-height:1.68;background:rgba(2,12,19,.55);border:1px solid rgba(34,224,255,.16);color:var(--warm2)}
+.sent b{color:var(--warm)}
+.empty{padding:30px 20px;text-align:center;color:var(--cool2);font-size:12.5px}
+
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:13px}
+.price{padding:18px;border-radius:16px;position:relative;background:linear-gradient(158deg,rgba(255,176,32,.09),var(--ink-900) 62%);border:1px solid rgba(255,176,32,.26)}
+.price .hd{display:flex;align-items:center;gap:7px;margin-bottom:3px;font-size:14.5px;font-weight:750}
+.price .hd .d{width:8px;height:8px;border-radius:2px}
+.price .s2{font-family:var(--mono);font-size:9.5px;color:var(--am);letter-spacing:.08em;margin-bottom:12px}
+.price .need{font-family:var(--mono);font-size:clamp(27px,3.8vw,37px);font-weight:700;color:var(--am);letter-spacing:-.03em;line-height:1}
+.price .need small{font-size:.34em;color:var(--cool);font-weight:400;margin-left:5px}
+.price .runs{font-family:var(--mono);font-size:11px;color:var(--cool);margin-top:4px}
+.price .fl{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,176,32,.2);font-size:11.5px;color:var(--warm2);line-height:1.6}
+.price .fl b{font-family:var(--mono);color:var(--am)}
+.price svg{display:block;width:100%;height:auto;margin-top:10px}
+
+.prov{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+@media(max-width:880px){.prov{grid-template-columns:1fr}}
+.pb{padding:20px;border-radius:16px;background:linear-gradient(158deg,var(--ink-850),var(--ink-900));border:1px solid rgba(34,224,255,.16)}
+.pb h3{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--cy);margin-bottom:12px;text-transform:uppercase}
+.pl{display:flex;flex-direction:column;gap:10px}
+.pi{display:grid;grid-template-columns:78px 1fr;gap:11px;font-size:12px;align-items:start}
+.pi dt{font-family:var(--mono);font-size:10px;color:var(--cool2);padding-top:2px}
+.pi dd{color:var(--warm2);line-height:1.62}
+.pi dd b{color:var(--warm)}
+.pi dd code{font-family:var(--mono);font-size:10.5px;color:var(--cy);word-break:break-all}
+.rung{display:inline-flex;font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:6px;background:rgba(167,139,250,.13);border:1px solid rgba(167,139,250,.34);color:var(--vi)}
+.checks{display:flex;flex-direction:column;gap:9px}
+.ck{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--warm2);line-height:1.6}
+.ck svg{flex-shrink:0;margin-top:3px}
+.ck b{font-family:var(--mono);color:var(--gr)}
+.rho{margin-top:14px;padding:13px;border-radius:11px;background:rgba(2,12,19,.5);border:1px solid rgba(167,139,250,.24)}
+.rt{width:100%;border-collapse:collapse;font-size:11.5px}
+.rt th{text-align:left;font-family:var(--mono);font-size:9px;color:var(--cool2);font-weight:600;padding:5px 6px;border-bottom:1px solid rgba(150,178,189,.2)}
+.rt td{padding:5px 6px;border-bottom:1px solid rgba(150,178,189,.08);color:var(--warm2)}
+.rt td:first-child{color:var(--warm);font-weight:600}
+.rt td.m{font-family:var(--mono);color:var(--cy)}
+.rt tr:last-child td{border-bottom:0}
+.rho p{font-size:11px;color:var(--cool);margin-top:9px;line-height:1.62}
+.rho p b{color:var(--vi)}
+
+footer{margin-top:clamp(34px,5vh,60px);border-top:1px solid rgba(34,224,255,.16);padding:24px 0 40px}
+.fm{display:flex;gap:15px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);z-index:200;padding:11px 20px;border-radius:99px;font-size:12px;font-weight:650;background:rgba(7,30,40,.96);border:1px solid var(--gr);color:var(--gr);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:.3s var(--e);box-shadow:0 12px 34px -12px rgba(0,0,0,.8);max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:var(--mg);color:var(--mg)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--e),transform .7s var(--e)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><div class="scan"></div>
+
+<nav>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="1.5" y="10" width="21" height="4" rx="2" fill="#0f3441" stroke="#22e0ff" stroke-width="1.2"/>
+      <path d="M6 6v12M18 6v12" stroke="#7dff4d" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="12" r="2.4" fill="#ffb020"/>
+      <path d="M12 3v3M12 18v3" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    <span><b data-i18n="brand_k">Resolution</b><i>RESOLUTION</i></span>
+  </a>
+  <div class="nl" id="nl">
+    <a href="#contrast" data-i18n="nav_contrast">Two calibers</a><a href="#bench" data-i18n="nav_bench">Bench</a><a href="#cost" data-i18n="nav_cost">Tasks needed</a><a href="#source" data-i18n="nav_source">Data and method</a>
+  </div>
+  <div class="nb" id="nb">paired · 95% · 50×100</div>
+  <button class="nb" id="langBtn" type="button" style="cursor:pointer">中文</button>
+</nav>
+
+<main id="top">
+
+<section class="hero wrap">
+  <div class="tag rv"><i></i><span data-i18n="tag"></span></div>
+  <h1 class="rv" data-i18n="title"></h1>
+  <p class="lede rv" data-i18n="lede"></p>
+
+  <div class="ros rv">
+    <div class="ro" style="--c:var(--gr)"><div class="k" data-i18n="tile_ok_k">Separated</div><div class="v" id="roOk">–</div><div class="n" data-i18n="tile_ok_n"></div></div>
+    <div class="ro" style="--c:var(--am)"><div class="k" data-i18n="tile_no_k">Unresolved</div><div class="v" id="roNo">–</div><div class="n" data-i18n="tile_no_n"></div></div>
+    <div class="ro" style="--c:var(--mg)"><div class="k" data-i18n="tile_pairs_k">Pairs</div><div class="v" id="roNa">–</div><div class="n" data-i18n="tile_pairs_n"></div></div>
+    <div class="ro" style="--c:var(--cy)"><div class="k" data-i18n="tile_res_k">Resolution</div><div class="v" id="roRes">–<small> pts</small></div><div class="n" data-i18n="tile_res_n"></div></div>
+  </div>
+
+  <div class="strip rv">
+    <div class="sh"><b data-i18n="strip_avg"></b><span id="stripMeta"></span></div>
+    <div class="bars" id="bars"></div>
+  </div>
+</section>
+
+<section class="pad wrap" id="contrast">
+  <div class="sech rv"><span class="num" data-i18n="c1_num"></span>
+    <h2 data-i18n="c1_h2"></h2>
+    <p data-i18n="c1_p"></p></div>
+  <div class="contrast rv">
+    <div class="cs a">
+      <span class="ct a" data-i18n="ctA"></span>
+      <h3 id="h3A"></h3>
+      <div class="s2" data-i18n="s2A"></div>
+      <div class="hw a" id="hwA">±12.0</div>
+      <div class="cv a" id="cvA"></div>
+      <svg class="cmini" id="miniA" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="cn" id="cnA"></div>
+    </div>
+    <div class="cm"><div class="l" data-i18n="mid_diff"></div><div class="big">8.8</div><div class="l" data-i18n="mid_unit"></div><div class="ar">→</div></div>
+    <div class="cs b">
+      <span class="ct b" data-i18n="ctB"></span>
+      <h3 data-i18n="h3B"></h3>
+      <div class="s2" data-i18n="s2B"></div>
+      <div class="hw b" id="hwB">±4.2</div>
+      <div class="cv b" id="cvB"></div>
+      <svg class="cmini" id="miniB" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="cn" data-i18n="cnB"></div>
+    </div>
+  </div>
+  <p class="cn" style="margin-top:14px;color:var(--dim);font-size:12px" data-i18n="equal_note"></p>
+</section>
+
+<section class="pad wrap" id="bench">
+  <div class="sech rv"><span class="num" data-i18n="b2_num"></span>
+    <h2 data-i18n="b2_h2"></h2>
+    <p data-i18n="b2_p"></p></div>
+  <div class="bench rv">
+    <aside class="rail" aria-label="Console">
+      <div class="rh"><span class="d"></span><b data-i18n="rail_title"></b><span data-i18n="rail_live"></span></div>
+      <div class="ctl"><div class="cl" data-i18n="f_setting"></div>
+        <div class="seg" id="segSet"><button data-s="easy" class="on" data-i18n="seg_easy"></button><button data-s="hard" data-i18n="seg_hard"></button></div>
+        <div class="hint" id="rhoHint"></div></div>
+      <div class="ctl"><div class="cl" data-i18n="f_caliber"></div>
+        <div class="seg v" id="segCal"><button data-c="paired" class="on" data-i18n="seg_paired"></button><button data-c="means" data-i18n="seg_means"></button></div>
+        <div class="hint" data-i18n="h_paired"></div></div>
+      <div class="ctl"><label for="cA" data-i18n="f_conf"></label><span class="val" id="vA">95%</span>
+        <select id="cA"><option value="0.10" data-i18n="opt_c90"></option><option value="0.05" selected data-i18n="opt_c95"></option><option value="0.01" data-i18n="opt_c99"></option></select></div>
+      <div class="ctl"><label for="cN" data-i18n="f_roll"></label><span class="val" id="vN">100</span>
+        <input type="range" id="cN" min="10" max="1000" step="10" value="100">
+        <div class="hint" data-i18n="h_roll"></div></div>
+      <div class="ctl"><label for="cK" data-i18n="f_tasks"></label><span class="val" id="vK">50</span>
+        <input type="range" id="cK" min="5" max="600" step="1" value="50">
+        <div class="hint" data-i18n="h_tasks"></div></div>
+      <div class="ctl"><label for="cD" data-i18n="f_delta"></label><span class="val" id="vD">0.0 pts</span>
+        <input type="range" id="cD" min="0" max="10" step="0.5" value="0">
+        <div class="hint" data-i18n="h_delta"></div></div>
+      <div class="ctl"><label class="sw"><input type="checkbox" id="cH"><span class="tk"></span><span data-i18n="f_holm"></span></label>
+        <div class="hint" id="hHint"></div></div>
+      <div class="ctl"><label class="sw"><input type="checkbox" id="cG" checked><span class="tk"></span><span data-i18n="f_ghost"></span></label></div>
+      <div class="ctl"><label for="cS" data-i18n="f_sort"></label>
+        <select id="cS"><option value="gap" data-i18n="opt_gap"></option><option value="tight" data-i18n="opt_tight"></option><option value="name" data-i18n="opt_name"></option></select></div>
+      <div class="ctl"><div class="cl" data-i18n="f_filter"></div>
+        <div class="chips" id="chips"><button class="chip on" data-v="all" data-i18n="chip_all"></button><button class="chip" data-v="ok" data-i18n="chip_ok"></button><button class="chip" data-v="no" data-i18n="chip_no"></button></div></div>
+      <div class="acts">
+        <button class="btn" id="bReset" data-i18n="btn_reset"></button>
+        <button class="btn m" id="bRand" data-i18n="btn_rand"></button>
+        <button class="btn g w" id="bCsv" data-i18n="btn_csv"></button>
+        <button class="btn w" id="bFig" data-i18n="btn_fig"></button>
+        <button class="btn w" id="bCopy" data-i18n="btn_copy"></button>
+      </div>
+    </aside>
+    <div class="stage">
+      <div class="scope">
+        <div class="sch"><span class="t" data-i18n="scope_view"></span><span class="m" id="scPair"></span><span class="live" id="scPills"></span></div>
+        <div class="scb"><svg id="svgScope" viewBox="0 0 900 240" role="img" aria-label="Interval view"></svg></div>
+        <div class="scf">
+          <span class="lg"><i style="background:var(--gr)"></i><span data-i18n="lg_ok"></span></span>
+          <span class="lg"><i style="background:var(--am)"></i><span data-i18n="lg_no"></span></span>
+          <span class="lg"><i style="background:var(--vi)"></i><span data-i18n="lg_delta"></span></span>
+          <span><span data-i18n="zero"></span> <b>0</b> · <span data-i18n="unit"></span> <b></b></span>
+        </div>
+      </div>
+      <div class="ledger">
+        <div class="lh"><b data-i18n="ledger"></b><span class="c" id="lCount"></span></div>
+        <div id="rows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad wrap" id="cost">
+  <div class="sech rv"><span class="num" data-i18n="c3_num"></span>
+    <h2 data-i18n="c3_h2"></h2>
+    <p data-i18n="c3_p"></p></div>
+  <div class="prices rv" id="prices"></div>
+</section>
+
+<section class="pad wrap" id="source">
+  <div class="sech rv"><span class="num" data-i18n="s4_num"></span>
+    <h2 data-i18n="s4_h2"></h2>
+    <p data-i18n="s4_p"></p></div>
+  <div class="prov rv">
+    <div class="pb">
+      <h3 data-i18n="prov_title"></h3>
+      <dl class="pl">
+        <div class="pi"><dt data-i18n="pr_data"></dt><dd data-i18n="pr_data_v"></dd></div>
+        <div class="pi"><dt data-i18n="pr_trans"></dt><dd data-i18n="pr_trans_v"></dd></div>
+        <div class="pi"><dt data-i18n="pr_level"></dt><dd data-i18n="pr_level_v"></dd></div>
+        <div class="pi"><dt data-i18n="pr_scope"></dt><dd data-i18n="pr_scope_v"></dd></div>
+        <div class="pi"><dt data-i18n="pr_script"></dt><dd><code>robotwin_pairs.py</code><br><code>robotwin-pairs.csv</code><br><code>robotwin-pairs-per-task.csv</code></dd></div>
+      </dl>
+      <div class="rho">
+        <table class="rt">
+          <thead><tr><th data-i18n="est_h_estimator"></th><th data-i18n="est_h_value"></th><th data-i18n="est_h_source"></th><th data-i18n="est_h_deff"></th></tr></thead>
+          <tbody>
+            <tr><td>Cluster ICC(1) pooled</td><td class="m">0.336</td><td>Appendix K</td><td class="m" data-i18n="feed_yes"></td></tr>
+            <tr><td>Cluster ICC(1) Easy</td><td class="m">0.370</td><td>Appendix K</td><td class="m" data-i18n="feed_yes"></td></tr>
+            <tr><td>Cluster ICC(1) Hard</td><td class="m">0.219</td><td>Appendix K</td><td class="m" data-i18n="feed_yes"></td></tr>
+            <tr><td data-i18n="est_embodiment"></td><td class="m">0.458</td><td>Appendix L</td><td class="m" style="color:var(--mg)" data-i18n="feed_no_other"></td></tr>
+            <tr><td>Task-rate reliability</td><td class="m">0.92–0.98</td><td data-i18n="est_other"></td><td class="m" style="color:var(--mg)" data-i18n="feed_no"></td></tr>
+          </tbody>
+        </table>
+        <p data-i18n="rho_note"></p>
+      </div>
+    </div>
+    <div class="pb">
+      <h3 data-i18n="algo_title"></h3>
+      <div class="checks">
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_1"></div></div>
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_2"></div></div>
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_3"></div></div>
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_4"></div></div>
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_5"></div></div>
+        <div class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#7dff4d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div data-i18n="algo_6"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="fm">
+    <span>RESOLUTION · RoboTwin 2.0</span>
+    <span>arXiv:2506.18088v2 · appendix K table 10</span>
+    <span>retrieved 2026-12-26</span>
+    <span>rung A- · aggregate-exact</span>
+    <span id="fmHash"></span>
+  </div>
+  <div class="fm" style="margin-top:8px">
+    <span data-i18n="footer_doi"></span>
+  </div>
+</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ── math ── */
+function lgamma(z){const g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(z<.5)return Math.log(Math.PI/Math.sin(Math.PI*z))-lgamma(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<8;i++)x+=g[i]/(z+i+1);const t=z+7.5;
+ return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x);}
+function betacf(a,b,x){const M=300,E=3e-14,F=1e-300,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;
+ if(Math.abs(d)<F)d=F;d=1/d;let h=d;
+ for(let m=1;m<=M;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));
+  d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;
+  aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;
+  const del=d*c;h*=del;if(Math.abs(del-1)<E)break;}return h;}
+function betainc(a,b,x){if(x<=0)return 0;if(x>=1)return 1;
+ const bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+ return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function tCDF(t,df){const p=.5*betainc(df/2,.5,df/(df+t*t));return t>0?1-p:p;}
+const _tq=new Map();
+function tQ(p,df){df=Math.max(1,Math.round(df));const k=p+"|"+df;if(_tq.has(k))return _tq.get(k);
+ let lo=-200,hi=200;for(let i=0;i<80;i++){const m=(lo+hi)/2;if(tCDF(m,df)<p)lo=m;else hi=m;}
+ const v=(lo+hi)/2;_tq.set(k,v);return v;}
+function normInv(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],
+ b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],
+ c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],
+ d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],pl=.02425;let q,r;
+ if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function needTasks(diff,sd,al){if(Math.abs(diff)<1e-9||sd<=0)return Infinity;
+ const z=normInv(1-al/2);let k=Math.max(3,Math.ceil(Math.pow(z*sd/Math.abs(diff),2)));
+ for(let i=0;i<80;i++){const t=tQ(1-al/2,k-1),n=Math.ceil(Math.pow(t*sd/Math.abs(diff),2));if(n<=k)break;k=Math.min(n,400000);}
+ let g=0;while(k>3&&g++<4000){const t=tQ(1-al/2,k-2);if(t*sd/Math.sqrt(k-1)<Math.abs(diff))k--;else break;}return k;}
+
+/* DATA and STR are injected by robotwin_pairs.py from the transcribed CSVs and the single string table. */
+const DATA = {"hash":"830f32bcd645a80cca0959832ad994e4be29d81acf16d290868f326cb70c5628","settings":{"easy":{"rho":0.37,"src":"appendix K · Easy","means":{"DP3":55.2,"Pi0":46.4,"RDT":34.5,"ACT":29.7,"DP":28.0},"bin":{"DP3":0.161848,"Pi0":0.16109,"RDT":0.14365,"ACT":0.110338,"DP":0.135424},"pairs":[["RDT","Pi0",-16.5,-7.3],["RDT","ACT",0.5,9.0],["RDT","DP",1.5,11.4],["RDT","DP3",-24.9,-16.6],["Pi0","ACT",11.9,21.5],["Pi0","DP",13.0,23.8],["Pi0","DP3",-13.0,-4.6],["ACT","DP",-4.1,7.5],["ACT","DP3",-31.3,-19.7],["DP","DP3",-32.6,-21.8]],"miss":[]},"hard":{"rho":0.219,"src":"appendix K · Hard","means":{"DP3":5.0,"Pi0":16.3,"RDT":13.7,"ACT":1.7,"DP":0.6},"bin":{"DP3":0.03842,"Pi0":0.101214,"RDT":0.093232,"ACT":0.014674,"DP":0.005572},"pairs":[["RDT","Pi0",-6.0,0.7],["RDT","ACT",8.3,15.7],["RDT","DP",8.8,17.4],["RDT","DP3",4.6,12.9],["Pi0","ACT",10.0,19.2],["Pi0","DP",10.5,20.9],["Pi0","DP3",6.3,16.5],["ACT","DP",-0.4,2.6],["ACT","DP3",-6.1,-0.3],["DP","DP3",-6.8,-1.8]],"miss":[]}},"prices":[{"a":"ACT","b":"DP","s":"easy","d":1.7,"lo":-4.1,"hi":7.5,"k":559,"runs":55900,"fl":5.6},{"a":"RDT","b":"Pi0","s":"hard","d":-2.6,"lo":-6.0,"hi":0.7,"k":80,"runs":8000,"fl":3.1},{"a":"ACT","b":"DP","s":"hard","d":1.1,"lo":-0.4,"hi":2.6,"k":92,"runs":9200,"fl":1.4}],"resolution":4.4,"resolution_n":20};
+const STR = {"en":{"brand_k":"Resolution","nav_contrast":"Two calibers","nav_bench":"Bench","nav_cost":"Tasks needed","nav_source":"Data and method","tag":"RoboTwin 2.0 · public per-task success, appendix K table 10","title":"Which pairs <em>actually separate</em>","lede":"One public dataset: <b>5 policies, 50 tasks, 100 rollouts per task, two settings</b>. Full grid 5×2×50×100 = 50,000 rollouts; the 5,000 figure is one policy×setting layer. Each pair gets its interval; unresolved pairs get the task count required to separate.","tile_ok_k":"Separated","tile_ok_n":"Interval excludes 0; direction and size are stateable","tile_no_k":"Unresolved","tile_no_n":"Interval contains 0; direction cannot be set at this budget","tile_pairs_k":"Pairs","tile_pairs_n":"All policy pairs in the grid","tile_res_k":"Resolution","tile_res_n":"median half-width over all 20 pairs; half-width = the smallest |Δ| that separates that pair","pts":"pts","strip_avg":"Published means","c1_num":"01 — Two calibers","c1_h2":"Same difference; interval width depends on the per-task table","c1_p":"Both half-widths come from the same pair on the same data. Caliber A needs only two averages; caliber B needs the per-task counts.","ctA":"Caliber A · two means · non-paired","s2A":"Binomial SE × design effect","mid_diff":"same difference","mid_unit":"points","ctB":"Caliber B · 50 task cells paired","h3B":"Same pair, same data","s2B":"Paired task t interval, df = 49","cnB":"Pairing cancels the task-difficulty term; the remaining variance is between the two policies. <b>Caliber B needs per-task counts; means cannot be reversed into it.</b>","equal_note":"Equal-cluster design: every task carries the same 100 rollouts, so deff = 1+(n−1)ρ holds exactly, not as an unequal-cluster approximation.","b2_num":"02 — Bench","b2_h2":"Recompute parameters live","b2_p":"Defaults are the public-readout parameter set: paired t interval, 95%, 50 tasks × 100 rollouts, no family correction. Deviations after the controls are model extrapolations.","rail_title":"Console","rail_live":"LIVE","f_setting":"Setting","f_caliber":"Caliber","f_conf":"Confidence","f_roll":"Rollouts per task","f_tasks":"Tasks","f_delta":"Meaningful gap δ","f_holm":"Holm family correction","f_ghost":"Show other pairs","f_sort":"Sort","f_filter":"Filter","seg_easy":"Easy (clean)","seg_hard":"Hard (randomized)","seg_paired":"Per-task paired","seg_means":"Means only","opt_gap":"By |Δ| desc","opt_tight":"Unresolved first","opt_name":"By policy name","chip_all":"All","chip_ok":"Separated","chip_no":"Unresolved","btn_reset":"Reset","btn_rand":"Random pair","btn_csv":"Export CSV","btn_fig":"Export figure SVG","btn_copy":"Copy conclusion","h_paired":"Paired caliber needs the per-task table; means-only does not.","h_roll":"More rollouts only shrink the binomial term.","h_tasks":"Task count is the other dimension that narrows the interval.","h_delta":"Marked meaningless when |Δ| is below δ.","scope_view":"Interval view","lg_ok":"Excludes 0 → separated","lg_no":"Contains 0 → unresolved","lg_delta":"δ band","zero":"zero","unit":"points","ledger":"Per-pair results","c3_num":"03 — Tasks needed","c3_h2":"What unresolved pairs need to separate","c3_p":"Required task count follows |Δ| and the between-task dispersion. The floor is the half-width at 50 tasks after removing the binomial term; more rollouts per task cannot lower it.","s4_num":"04 — Data and method","s4_h2":"Provenance, scope and formulas","s4_p":"Page numbers are rendered by the script from the transcribed CSV.","prov_title":"Provenance","pr_data":"Data","pr_trans":"Transcription check","pr_level":"Level","pr_scope":"Scope","pr_script":"Script","pr_data_v":"<b>RoboTwin 2.0 appendix K table 10</b>, arXiv:2506.18088v2, retrieved 2026-12-26. Appendix K is policy×setting; appendix L is embodiment×pipeline.","pr_trans_v":"Matches the printed means to a <b>max 0.04 points</b> deviation. At 1% resolution and n=100 the transcription is lossless: k% is k successes in 100 rollouts.","pr_level_v":"<span class=\"rung\">A- · aggregate-exact</span> per-task counts present; no per-rollout records or timestamps, so ρ is estimable but the clock cannot be audited.","pr_scope_v":"Appendix K table 10 full grid: <b>5 policies × 2 settings × 50 tasks</b>; all 20 intervals come from per-task counts.","est_h_estimator":"Estimator","est_h_value":"Value","est_h_source":"Source","est_h_deff":"Feeds deff","est_embodiment":"Cluster ICC(1), embodiment","est_other":"another estimand","rho_note":"Appendix L scores expert-code data generation, not policy success; the two grids have different variance sources, so by the domain-transfer rule the embodiment ICC, like the task-rate reliability, does not enter the policy deff. <b>deff = 1+(J−1)ρ accepts only the unit-level ICC(1) of policy success</b>, whose denominator is the binomial variance; the other two use a different stratum's variance and the sampling variance of the cell means.","algo_title":"Algorithm","algo_1":"Main table: <b>50 task paired differences</b>, t interval, <b>df = 49</b>. Single-task layer: Newcombe mixed-score interval.","algo_2":"Variance decomposition: <b>sd²(Δ) = between-task true difference + binomial sampling term</b>. The sampling term scales 1/n; the true term does not move with rollouts.","algo_3":"Required task count solved by <b>iterating the t quantile</b>: the smallest k such that t(α/2,k−1)·sd/√k &lt; |Δ|.","algo_4":"Means-only: <b>SE = √(deff·[p₁(1−p₁)+p₂(1−p₂)]/N)</b>, deff = 1+(n−1)ρ, N = k·n, normal quantile.","algo_5":"Family correction off by default; each pair judged at α alone. Holm tightens level by level with threshold α/(m−i).","algo_6":"Full grid 20 pairs: <b>17 separated / 3 unresolved</b>; after one Holm family over all 20, <b>14 survive</b>.","sub_pos":"positive","sub_meaningless":"meaningless","sub_inzero":"interval contains 0","chip_na":"missing","chip_na_sub":"no counts","sent_miss":"{a} and {b}: no per-task counts; interval cannot be computed.","sent_ok":"At {k} tasks × {n} rollouts, in the {setting}, {lead} is positive: Δ {d} pts ({ci}% interval [{lo}, {hi}], excludes 0{holm}).","sent_no":"At {k} tasks × {n} rollouts, in the {setting}, {a} and {b} are unresolved (Δ {d} pts, {ci}% [{lo}, {hi}]; interval contains 0).","sent_holm":", holds after Holm","d_status":"Status","d_variance":"Variance decomposition","d_readout":"Readout","row_diff":"Δ","row_hw":"Half-width","row_interval":"Interval","row_p":"p value","row_holm_thr":"Holm threshold","row_floor":"Floor half-width","row_need":"Tasks needed","row_deff":"Design effect","row_method":"Method","between":"Between-task true difference","sampling":"Binomial sampling","between_note":"does not change with rollouts per task; lowers only with task count.","sampling_note":"scales as 1/n.","means_only_note":"Means-only multiplies deff = {deff} into the binomial SE; it does not cancel the task-difficulty term.","count_tpl":"Showing {n} rows · separated {ok} · unresolved {no}{na}","empty":"No pairs under the current filter.","pill_ok":"Separated {n}","pill_no":"Unresolved {n}","pill_na":"Missing {n}","price_per_task":"tasks · 100 rollouts each","price_runs":"= {runs} rollouts at the public budget","price_floor":"Floor at 50 tasks (between-task term, irreducible by more rollouts) ±<b>{fl} pts</b>.","price_default_note":"Task count is computed by the generator from the per-task table; it becomes a model extrapolation after the controls move.","price_extrap":"Model extrapolation: floor ±{fl} · {need} tasks (parameters deviate from the public readout).","fig_title":"RoboTwin 2.0 · Resolution","fig_sub":"{setting} · {k} tasks × {n} rollouts · {ci}% {caliber}{holm}","fig_caption":"Same 8.8 pt difference: two means only ±12.0 (unresolved); 50 paired tasks ±4.2 (separated).","fig_unit":"unit: points","rand_pick":"Picked {a} and {b}","toast_reset":"Reset to the public-readout parameter set","toast_none_other":"No other pair available","toast_copied":"Conclusion copied","toast_copy_fail":"Copy failed","toast_export_rows":"Exported {n} rows","toast_no_sel":"No pair selected","cal_paired":"paired","cal_means":"means","nb_paired":"paired","nb_means":"means","pair_unit":"vs","strip_meta":"{setting} · {n} rollouts/task · {k} tasks · {unit}","bar_missing":"missing","h3A":"{a} {va} vs {b} {vb}","cnA":"ρ = {rho} (cluster ICC, {src}); deff = {deff}.","cv_a":"{status} — diff {d} pts falls inside the interval","cv_b":"Separated — {lead} positive, interval [{lo}, {hi}], excludes 0","scope_missing":"No per-task counts for this pair","axis_low":"← lower","axis_high":"higher →","unreachable":"unreachable","curve_aria":"Half-width vs task count","curve_diff":"Δ {ad}","curve_tasks":"{kn} tasks","price_s2":"{setting} · Δ {d} pts · interval [{lo}, {hi}]","fig_meta":"Transcribed {n} pairs · separated {ok} · unresolved {no} · median half-width {r} pts","fig_legend_ok":"■ Separated: interval excludes 0","fig_legend_no":"■ Unresolved: interval contains 0","fig_prov":"RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, retrieved 2026-12-26. Max transcription deviation 0.04 pts. ERS A- (aggregate-exact).","opt_c90":"90% — narrower","opt_c95":"95% — public readout","opt_c99":"99% — wider","holm_on":"On: {n} pairs tighten level by level, threshold α/(m−i).","holm_off":"Off: each pair judged at α alone.","rho_hint":"ρ = {rho} (cluster ICC, {src}; enters deff in means-only).","toast_fig":"Figure SVG exported","feed_yes":"yes","feed_no":"no","feed_no_other":"no (other-stratum readout)","footer_doi":"The page URL changes with the main branch; the version DOI is fixed on deposit for citation pinning (pending 1.0.2 deposit)."},"zh":{"brand_k":"分辨力","nav_contrast":"两种口径","nav_bench":"测算台","nav_cost":"所需任务数","nav_source":"数据与算法","tag":"RoboTwin 2.0 · 附录 K 表 10 公开逐任务成功率","title":"五个策略中，哪些对<em>真的分得开</em>","lede":"同一份公开数据：<b>5 个策略、50 个任务、每任务 100 次、两种场景</b>。全表 5×2×50×100 = 50,000 场；5,000 场为单个 policy×setting 层。每一对给出区间；不可分辨的对给出分开所需任务数。","tile_ok_k":"已分开","tile_ok_n":"区间不含 0，方向与幅度可陈述","tile_no_k":"不可分辨","tile_no_n":"区间含 0，此预算下无法定向","tile_pairs_k":"对数","tile_pairs_n":"全网格策略对","tile_res_k":"分辨力","tile_res_n":"全部 20 对的半宽中位数；半宽 = 能分开该对的最小 |Δ|","pts":"点","strip_avg":"公开平均分","c1_num":"01 — 两种口径","c1_h2":"同一差值，区间宽度取决于是否取得逐任务表","c1_p":"两个半宽来自同一对策略、同一份数据。口径 A 仅需两个均值；口径 B 需要 50 个任务各自的计数。","ctA":"口径 A · 两个均值 · 非配对","s2A":"二项标准误 × 设计效应","mid_diff":"同一差值","mid_unit":"百分点","ctB":"口径 B · 50 任务逐格配对","h3B":"同一对、同一份数据","s2B":"任务配对 t 区间，df = 49","cnB":"配对消去任务难度项，剩余方差为两策略之间的差异。<b>此口径需要逐任务计数，均值不可反推。</b>","equal_note":"等簇设计：50 个任务每任务同为 100 次，m₀ = n = 100，deff = 1+(n−1)ρ 精确成立，不是不等簇的近似修正。","b2_num":"02 — 测算台","b2_h2":"参数即时重算","b2_p":"默认值为公开读数所用参数组：任务配对 t 区间、95%、50 任务 × 100 次、不做族错误校正。控件拨动后的值为模型外推。","rail_title":"控制台","rail_live":"LIVE","f_setting":"场景","f_caliber":"口径","f_conf":"置信水平","f_roll":"每任务试次","f_tasks":"任务数","f_delta":"有意义差距 δ","f_holm":"Holm 族错误校正","f_ghost":"显示其它对的区间","f_sort":"排序","f_filter":"筛选","seg_easy":"Easy 干净","seg_hard":"Hard 随机","seg_paired":"逐任务配对","seg_means":"仅均值","opt_gap":"按 |Δ| 降序","opt_tight":"不可分辨优先","opt_name":"按策略名","chip_all":"全部","chip_ok":"已分开","chip_no":"不可分辨","btn_reset":"重置","btn_rand":"随机选对","btn_csv":"导出 CSV","btn_fig":"导出单图 SVG","btn_copy":"复制结论句","h_paired":"配对口径需逐任务表；仅均值口径不需。","h_roll":"增加试次仅缩小二项抽样项。","h_tasks":"任务数是降低区间宽度的另一维。","h_delta":"差值绝对值小于 δ 时标为实际无意义。","scope_view":"区间视图","lg_ok":"不含 0 → 已分开","lg_no":"含 0 → 不可分辨","lg_delta":"δ 带","zero":"零点","unit":"百分点","ledger":"逐对结果","c3_num":"03 — 所需任务数","c3_h2":"不可分辨对的分开条件","c3_p":"所需任务数由差值绝对值与任务间离散度决定。地板为 50 任务下扣除二项抽样项后的半宽，增加每任务试次不能降至该值以下。","s4_num":"04 — 数据与算法","s4_h2":"出处、转录范围与计算式","s4_p":"页面数值由脚本从转录 CSV 渲染。","prov_title":"出处","pr_data":"数据","pr_trans":"转录核对","pr_level":"定级","pr_scope":"转录范围","pr_script":"脚本","pr_data_v":"<b>RoboTwin 2.0 附录 K 表 10</b>，arXiv:2506.18088v2，2026-12-26 取回。附录 K 为策略×场景，附录 L 为 embodiment×pipeline。","pr_trans_v":"与印刷均值核对，<b>最大偏差 0.04 点</b>。1% 分辨率、n=100 时转录无损：k% 即 100 次中 k 次成功。","pr_level_v":"<span class=\"rung\">A- · aggregate-exact</span> 有逐任务计数，无逐次记录与时间戳，ρ 可算准、时钟不可核。","pr_scope_v":"附录 K 表 10 全网格：<b>5 策略 × 2 场景 × 50 任务</b>，20 对区间全部由逐任务计数算出。","est_h_estimator":"估计量","est_h_value":"值","est_h_source":"出处","est_h_deff":"入 deff","est_embodiment":"簇内 ICC(1) embodiment","est_other":"另一估计量","rho_note":"附录 L 的评分对象为专家代码数据生成，非策略成功率，两个网格方差来源不同；按域转移判据，它与任务率可靠性一样，<b>不进入策略 deff</b>。<b>deff = 1+(J−1)ρ 只接受策略成功率的单元级 ICC(1)</b>，分母为伯努利方差；其余两个量的分母分别是另一分层的方差与单元均值的抽样方差。","algo_title":"算法","algo_1":"主表：<b>50 个任务的配对差值</b>，t 区间，<b>df = 49</b>。单任务层：Newcombe 混合得分区间。","algo_2":"方差分解：<b>sd²(Δ) = 任务间真实差异项 + 二项抽样项</b>。抽样项按 1/n 缩放，真实项不随试次变化。","algo_3":"所需任务数由 <b>t 分位迭代求解</b>：最小的 k 使 t(α/2,k−1)·sd/√k &lt; |Δ|。","algo_4":"仅均值口径：<b>SE = √(deff·[p₁(1−p₁)+p₂(1−p₂)]/N)</b>，deff = 1+(n−1)ρ，N = k·n，正态分位。","algo_5":"族错误校正默认关闭，按每对 α 单独判；开启 Holm 后按对数逐级收紧，阈值 α/(m−i)。","algo_6":"全网格 20 对：<b>17 对已分开 / 3 对不可分辨</b>；按 20 对一个族做 Holm 校正后 <b>14 对</b>存活。","sub_pos":"为正","sub_meaningless":"无意义","sub_inzero":"区间含 0","chip_na":"缺数据","chip_na_sub":"无计数","sent_miss":"{a} 对 {b}：未取得逐任务计数，区间不可计算。","sent_ok":"在 {k} 任务、每任务 {n} 次、{setting} 场景下，{lead} 方向为正：差值 {d} 点（{ci}% 区间 [{lo}, {hi}]，不含 0{holm}）。","sent_no":"在 {k} 任务 × 每任务 {n} 次、{setting} 场景下，{a} 与 {b} 不可分辨（Δ {d} 点，{ci}% [{lo}, {hi}]；区间含 0）。","sent_holm":"，Holm 校正后仍成立","d_status":"状态","d_variance":"方差分解","d_readout":"读数","row_diff":"差值 Δ","row_hw":"半宽","row_interval":"区间","row_p":"p 值","row_holm_thr":"Holm 阈值","row_floor":"地板半宽","row_need":"所需任务数","row_deff":"设计效应","row_method":"算法","between":"任务间真实差异","sampling":"二项抽样","between_note":"不随每任务试次变化，仅由任务数降低。","sampling_note":"按 1/n 缩放。","means_only_note":"仅均值口径将 deff = {deff} 乘入二项标准误，不消去任务难度项。","count_tpl":"显示 {n} 行 · 已分开 {ok} · 不可分辨 {no}{na}","empty":"当前筛选下无对。","pill_ok":"已分开 {n}","pill_no":"不可分辨 {n}","pill_na":"缺数据 {n}","price_per_task":"个任务 · 每任务 100 次","price_runs":"公开预算下合 {runs} 场","price_floor":"50 任务下地板（任务间项，加试次不可消除）±<b>{fl} 点</b>。","price_default_note":"任务数由生成器从逐任务表求得；拨动左侧参数后即变为模型外推。","price_extrap":"模型外推：地板 ±{fl} · 所需 {need} 任务（参数已偏离公开读数）。","fig_title":"RoboTwin 2.0 · 分辨力","fig_sub":"{setting} · {k} 任务 × 每任务 {n} 次 · {ci}% {caliber}{holm}","fig_caption":"同一差值 8.8 点：仅两个均值 ±12.0（不可分辨）；50 任务逐格配对 ±4.2（已分开）。","fig_unit":"单位：百分点","rand_pick":"已选 {a} 对 {b}","toast_reset":"已重置为公开读数参数组","toast_none_other":"无其它可选对","toast_copied":"结论句已复制","toast_copy_fail":"复制失败","toast_export_rows":"已导出 {n} 行","toast_no_sel":"无选中对","cal_paired":"任务配对 t 区间","cal_means":"非配对设计效应区间","nb_paired":"配对","nb_means":"仅均值","pair_unit":"对","strip_meta":"{setting} · 每任务 {n} 次 · {k} 任务 · {unit}","bar_missing":"缺数据","h3A":"{a} {va} 对 {b} {vb}","cnA":"ρ = {rho}（簇内 ICC，{src}），deff = {deff}。","cv_a":"{status} — 差值 {d} 点落在区间内","cv_b":"已分开 — {lead} 方向为正，区间 [{lo}, {hi}]，不含 0","scope_missing":"该对缺逐任务计数","axis_low":"← 前者更低","axis_high":"前者更高 →","unreachable":"不可达","curve_aria":"半宽随任务数下降","curve_diff":"差值 {ad}","curve_tasks":"{kn} 任务","price_s2":"{setting} · 差值 {d} 点 · 区间 [{lo} … {hi}]","fig_meta":"已转录 {n} 对 · 已分开 {ok} · 不可分辨 {no} · 半宽中位数 {r} 点","fig_legend_ok":"■ 已分开：区间不含 0","fig_legend_no":"■ 不可分辨：区间含 0","fig_prov":"RoboTwin 2.0 附录 K 表 10，arXiv:2506.18088v2，2026-12-26 取回。转录与印刷均值最大偏差 0.04 点。ERS A-（aggregate-exact）。","opt_c90":"90% — 区间更窄","opt_c95":"95% — 公开读数所用","opt_c99":"99% — 区间更宽","holm_on":"开启：{n} 对逐级收紧，阈值 α/(m−i)。","holm_off":"关闭：按每对 α 单独判。","rho_hint":"ρ = {rho}（簇内 ICC，{src}；仅均值口径代入 deff）。","toast_fig":"已导出单图 SVG","feed_yes":"是","feed_no":"否","feed_no_other":"否（另一分层读数）","footer_doi":"页面 URL 随主分支变化；版本 DOI 在沉积后固定，供引用钉版本（待 1.0.2 沉积）。"}};
+const POL={DP3:{n:"DP3",c:"#7dff4d",p:"45deg"},Pi0:{n:"Pi0",c:"#22e0ff",p:"90deg"},RDT:{n:"RDT",c:"#a78bfa",p:"135deg"},ACT:{n:"ACT",c:"#ffb020",p:"0deg"},DP:{n:"DP",c:"#ff3d8b",p:"60deg"}};
+const ORDER=["DP3","Pi0","RDT","ACT","DP"];
+const SET={};
+for(const _k of Object.keys(DATA.settings)){const _d=DATA.settings[_k];SET[_k]={rho:_d.rho,src:_d.src,means:_d.means,bin:_d.bin,pairs:_d.pairs,miss:_d.miss,label:""};}
+const BASE={k:50,n:100};
+const PRICES=DATA.prices;
+
+let L = "en";
+const t = k => (STR[L] && STR[L][k]) || STR.en[k] || k;
+const setLabels = () => { SET.easy.label=t("seg_easy"); SET.hard.label=t("seg_hard"); };
+function applyLang(){
+  setLabels();
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v=t(el.dataset.i18n);
+    el.innerHTML=v;
+  });
+  const btn=document.getElementById("langBtn");
+  if(btn) btn.textContent = L==="en"?"中文":"EN";
+}
+function setLang(l){ L=l; applyLang(); all(); }
+document.addEventListener("DOMContentLoaded",()=>{
+  const b=document.getElementById("langBtn");
+  if(b) b.addEventListener("click",()=>setLang(L==="en"?"zh":"en"));
+});
+
+const S={setting:"easy",caliber:"paired",alpha:.05,n:100,k:50,delta:0,holm:false,ghost:true,sort:"gap",filter:"all",sel:"Pi0|DP3"};
+let C=[],HASH="pending";
+const key=p=>p.a+"|"+p.b;
+const f1=x=>(x==null||!isFinite(x))?"—":x.toFixed(1);
+const f2=x=>(x==null||!isFinite(x))?"—":x.toFixed(2);
+const sg=x=>(x>0?"+":"")+f1(x);
+const nf=x=>isFinite(x)?x.toLocaleString("en-US"):"∞";
+function toast(m,bad){const t=document.getElementById("toast");t.textContent=m;t.classList.toggle("err",!!bad);t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+function dl(n,txt,mime){const b=new Blob([txt],{type:mime||"text/plain;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){
+ const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok;}}
+
+/* ── model ── */
+const sdCI=(lo,hi)=>(hi-lo)/2/tQ(.975,BASE.k-1)*Math.sqrt(BASE.k);
+function evaluate(){
+ const cfg=SET[S.setting],out=[],N=S.k*S.n,tq=tQ(1-S.alpha/2,Math.max(1,S.k-1)),z=normInv(1-S.alpha/2);
+ cfg.pairs.forEach(([a,b,lo,hi])=>{const d=cfg.means[a]-cfg.means[b],sd=sdCI(lo,hi),
+  bin=(cfg.bin[a]+cfg.bin[b])/BASE.n*1e4;
+  out.push({a,b,d,sd100:sd,bin100:bin,vt:Math.max(sd*sd-bin,sd*sd*.04),tr:true});});
+ cfg.miss.forEach(([a,b])=>{const ma=cfg.means[a],mb=cfg.means[b];
+  out.push({a,b,d:(ma!=null&&mb!=null)?ma-mb:null,tr:false});});
+ out.forEach(p=>{
+  if(!p.tr){p.v="na";return;}
+  if(S.caliber==="paired"){
+   const vs=p.bin100*BASE.n/S.n,sd=Math.sqrt(p.vt+vs);
+   p.hw=tq*sd/Math.sqrt(S.k);p.sd=sd;p.vs=vs;p.floor=tq*Math.sqrt(p.vt/S.k);
+   p.stat=Math.abs(p.d)/(sd/Math.sqrt(S.k));p.p=2*(1-tCDF(p.stat,Math.max(1,S.k-1)));
+   p.need=needTasks(p.d,sd,S.alpha);p.method=t("cal_paired")+" · df="+(S.k-1);
+  }else{
+   const pa=cfg.means[p.a]/100,pb=cfg.means[p.b]/100,deff=1+(S.n-1)*cfg.rho,
+    se=Math.sqrt(deff*(pa*(1-pa)+pb*(1-pb))/N)*100;
+   p.hw=z*se;p.deff=deff;p.stat=Math.abs(p.d)/se;p.p=2*(1-tCDF(p.stat,1e6));
+   p.floor=null;p.need=Infinity;p.vt=null;p.vs=null;p.method=t("cal_means")+" · deff="+deff.toFixed(1);
+  }
+  p.lo=p.d-p.hw;p.hi=p.d+p.hw;p.p=Math.max(0,Math.min(1,p.p));
+  p.sep=(p.lo>0||p.hi<0);p.meaning=Math.abs(p.d)>=S.delta;});
+ const tr=out.filter(p=>p.tr).sort((x,y)=>x.p-y.p),m=tr.length;
+ tr.forEach((p,i)=>{p.thr=S.alpha/(m-i);p.pass=p.p<=p.thr;});
+ if(S.holm){let block=false;tr.forEach(p=>{if(!p.pass)block=true;p.adj=!block;});}
+ else tr.forEach(p=>p.adj=p.sep);
+ out.forEach(p=>{if(!p.tr){p.v="na";return;}
+  const ok=S.holm?p.adj:p.sep;p.v=!ok?"no":(!p.meaning?"no":"ok");p.lead=p.d>0?p.a:p.b;});
+ C=out;
+ if(!C.some(p=>key(p)===S.sel)){const f=C.find(p=>p.tr)||C[0];S.sel=f?key(f):null;}
+}
+const sel=()=>C.find(p=>key(p)===S.sel)||C[0];
+function resolution(){return DATA.resolution;}
+
+/* ── hero ── */
+function renderBars(){const cfg=SET[S.setting];
+ document.getElementById("stripMeta").textContent=fill("strip_meta",{setting:cfg.label,n:S.n,k:S.k,unit:t("unit")});
+ const h=document.getElementById("bars");
+ h.innerHTML=ORDER.map(id=>{const p=POL[id],v=cfg.means[id],has=v!=null;
+  return `<div class="bar" style="--c:${p.c};--pat:${p.p}"><span class="nm">${p.n}</span>
+   <span class="tr"><i class="fl" data-w="${has?v:0}"></i></span>
+   <span class="vl" style="${has?"":"color:var(--mg);font-size:11px"}">${has?f1(v):t("bar_missing")}</span></div>`;}).join("");
+ requestAnimationFrame(()=>h.querySelectorAll(".fl").forEach(e=>e.style.width=e.dataset.w+"%"));}
+function renderRos(){const ok=C.filter(p=>p.v==="ok").length,no=C.filter(p=>p.v==="no").length;
+ document.getElementById("roOk").innerHTML=ok+'<small> / '+C.filter(p=>p.tr).length+'</small>';
+ document.getElementById("roNo").innerHTML=no+'<small> '+t("pair_unit")+'</small>';
+ document.getElementById("roNa").innerHTML='20<small> '+t("pair_unit")+'</small>';
+ const r=resolution();document.getElementById("roRes").innerHTML=(r==null?"—":f1(r))+'<small> '+t("pts")+'</small>';}
+
+/* ── contrast ── */
+function miniBand(svg,lo,hi,ok){const W=300,cx=W/2,sc=W/76,c=ok?"#7dff4d":"#ffb020",x1=cx+lo*sc,x2=cx+hi*sc;
+ svg.innerHTML=`<line x1="0" y1="18" x2="${W}" y2="18" stroke="rgba(150,178,189,.16)"/>
+  <line x1="${cx}" y1="5" x2="${cx}" y2="31" stroke="#f7f0e4" stroke-width="1.3" stroke-dasharray="3 3" opacity=".6"/>
+  <rect x="${Math.min(x1,x2)}" y="12" width="${Math.abs(x2-x1)}" height="12" rx="6" fill="${c}" opacity=".28"/>
+  <rect x="${Math.min(x1,x2)}" y="12" width="${Math.abs(x2-x1)}" height="12" rx="6" fill="none" stroke="${c}" stroke-width="1.2"/>
+  <circle cx="${cx+(lo+hi)/2*sc}" cy="18" r="4" fill="${c}"/>`;}
+function renderContrast(){const cfg=SET.easy,pa=cfg.means.Pi0/100,pb=cfg.means.DP3/100,N=BASE.k*BASE.n,
+ deff=1+(BASE.n-1)*cfg.rho,se=Math.sqrt(deff*(pa*(1-pa)+pb*(1-pb))/N)*100,hwA=1.96*se,d=cfg.means.Pi0-cfg.means.DP3;
+ document.getElementById("h3A").innerHTML=fill("h3A",{a:"Pi0",va:f1(cfg.means.Pi0),b:"DP3",vb:f1(cfg.means.DP3)});
+ document.getElementById("hwA").textContent="±"+f1(hwA);
+ document.getElementById("cnA").innerHTML=fill("cnA",{rho:cfg.rho.toFixed(3),src:cfg.src,deff:deff.toFixed(1)});
+ const ok=(d-hwA>0||d+hwA<0);
+ document.getElementById("cvA").textContent=fill("cv_a",{status:ok?t("chip_ok"):t("chip_no"),d:f1(Math.abs(d))});
+ miniBand(document.getElementById("miniA"),d-hwA,d+hwA,ok);
+ const p=SET.easy.pairs.find(x=>x[0]==="Pi0"&&x[1]==="DP3"),hwB=(p[3]-p[2])/2;
+ document.getElementById("hwB").textContent="±"+f1(hwB);
+ document.getElementById("cvB").textContent=fill("cv_b",{lead:"DP3",lo:f1(p[2]),hi:f1(p[3])});
+ miniBand(document.getElementById("miniB"),p[2],p[3],true);}
+
+/* ── scope ── */
+const svg=document.getElementById("svgScope");let anim=null,cur=null;
+function tgt(){const p=sel();return(!p||!p.tr)?null:{lo:p.lo,hi:p.hi,d:p.d,ok:p.v==="ok"};}
+function draw(tg){
+ const W=900,H=240,L=54,R=54,ax=H-54,span=38,sc=(W-L-R)/(span*2),cx=L+span*sc,X=v=>cx+v*sc;
+ let s=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2733" stop-opacity=".7"/><stop offset="1" stop-color="#020c13" stop-opacity=".2"/></linearGradient>
+  <filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <rect width="${W}" height="${H}" fill="url(#bg)" rx="10"/>`;
+ for(let v=-35;v<=35;v+=5){const x=X(v),maj=v%10===0;
+  s+=`<line x1="${x}" y1="22" x2="${x}" y2="${ax}" stroke="rgba(150,178,189,${maj?.15:.07})"/>`;
+  if(maj)s+=`<text x="${x}" y="${ax+18}" fill="#6b8994" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">${v>0?"+"+v:v}</text>`;}
+ if(S.delta>0)s+=`<rect x="${X(-S.delta)}" y="22" width="${X(S.delta)-X(-S.delta)}" height="${ax-22}" fill="#a78bfa" opacity=".12"/>
+  <line x1="${X(-S.delta)}" y1="22" x2="${X(-S.delta)}" y2="${ax}" stroke="#a78bfa" stroke-dasharray="4 4" opacity=".6"/>
+  <line x1="${X(S.delta)}" y1="22" x2="${X(S.delta)}" y2="${ax}" stroke="#a78bfa" stroke-dasharray="4 4" opacity=".6"/>
+  <text x="${X(S.delta)+6}" y="36" fill="#a78bfa" font-size="10" font-family="ui-monospace,monospace">δ ${f1(S.delta)}</text>`;
+ if(S.ghost)C.filter(q=>q.tr&&key(q)!==S.sel).forEach((q,i)=>{const y=54+((i*17)%(ax-84)),c=q.v==="ok"?"#7dff4d":"#ffb020";
+  s+=`<line x1="${X(q.lo)}" y1="${y}" x2="${X(q.hi)}" y2="${y}" stroke="${c}" stroke-width="2.3" opacity=".17" stroke-linecap="round"/>`;});
+ s+=`<line x1="${cx}" y1="16" x2="${cx}" y2="${ax+6}" stroke="#f7f0e4" stroke-width="1.5" opacity=".85"/>
+  <text x="${cx}" y="${ax+35}" fill="#f7f0e4" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle" font-weight="700">0</text>`;
+ if(!tg)s+=`<text x="${cx}" y="${ax/2}" fill="#ff3d8b" font-size="16" font-family="system-ui" text-anchor="middle">${t("scope_missing")}</text>`;
+ else{const c=tg.ok?"#7dff4d":"#ffb020",y=ax/2+8,x1=X(tg.lo),x2=X(tg.hi),xd=X(tg.d);
+  s+=`<rect x="${Math.min(x1,x2)}" y="${y-15}" width="${Math.abs(x2-x1)}" height="30" rx="15" fill="${c}" opacity=".16"/>
+   <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="7" stroke-linecap="round" filter="url(#gl)" opacity=".92"/>
+   <line x1="${x1}" y1="${y-13}" x2="${x1}" y2="${y+13}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+   <line x1="${x2}" y1="${y-13}" x2="${x2}" y2="${y+13}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+   <g transform="translate(${xd},${y}) rotate(45)"><rect x="-7" y="-7" width="14" height="14" fill="${c}" stroke="#020c13" stroke-width="1.6"/></g>
+   <text x="${x1}" y="${y-24}" fill="${c}" font-size="12" font-family="ui-monospace,monospace" text-anchor="middle">${f1(tg.lo)}</text>
+   <text x="${x2}" y="${y-24}" fill="${c}" font-size="12" font-family="ui-monospace,monospace" text-anchor="middle">${f1(tg.hi)}</text>
+   <text x="${xd}" y="${y+36}" fill="#f7f0e4" font-size="14.5" font-family="ui-monospace,monospace" text-anchor="middle" font-weight="700">${sg(tg.d)}</text>`;}
+ s+=`<text x="${L}" y="15" fill="#4b6873" font-size="10" font-family="ui-monospace,monospace">${t("axis_low")}</text>
+  <text x="${W-R}" y="15" fill="#4b6873" font-size="10" font-family="ui-monospace,monospace" text-anchor="end">${t("axis_high")}</text>`;
+ svg.innerHTML=s;}
+function animScope(){const g=tgt();if(!g){cur=null;draw(null);return;}
+ if(!cur){cur={...g};draw(cur);return;}
+ const f={...cur},t0=performance.now();if(anim)cancelAnimationFrame(anim);
+ const step=now=>{const u=Math.min(1,(now-t0)/420),e=1-Math.pow(1-u,3);
+  cur={lo:f.lo+(g.lo-f.lo)*e,hi:f.hi+(g.hi-f.hi)*e,d:f.d+(g.d-f.d)*e,ok:g.ok};
+  draw(cur);if(u<1)anim=requestAnimationFrame(step);else{anim=null;cur={...g};draw(cur);}};
+ anim=requestAnimationFrame(step);}
+
+/* ── ledger ── */
+function miniSvg(p){if(!p.tr)return `<svg class="mini" viewBox="0 0 140 21" preserveAspectRatio="none"><line x1="4" y1="10.5" x2="136" y2="10.5" stroke="#8f2250" stroke-width="1.5" stroke-dasharray="3 4"/></svg>`;
+ const W=140,cx=W/2,sc=W/76,c=p.v==="ok"?"#7dff4d":"#ffb020",x1=cx+p.lo*sc,x2=cx+p.hi*sc;
+ return `<svg class="mini" viewBox="0 0 ${W} 21" preserveAspectRatio="none" aria-hidden="true">
+  <line x1="${cx}" y1="3" x2="${cx}" y2="18" stroke="#96b2bd" opacity=".5"/>
+  <rect x="${Math.min(x1,x2)}" y="6.5" width="${Math.max(2,Math.abs(x2-x1))}" height="8" rx="4" fill="${c}" opacity=".3"/>
+  <rect x="${Math.min(x1,x2)}" y="6.5" width="${Math.max(2,Math.abs(x2-x1))}" height="8" rx="4" fill="none" stroke="${c}"/>
+  <circle cx="${cx+p.d*sc}" cy="10.5" r="3" fill="${c}"/></svg>`;}
+const fill=(k,vars)=>{let s=t(k);for(const v in vars)s=s.split("{"+v+"}").join(vars[v]);return s;};
+function chip(p){if(p.v==="na")return `<span class="vd na">${t("chip_na")}<sub>${t("chip_na_sub")}</sub></span>`;
+ if(p.v==="ok")return `<span class="vd ok">${t("chip_ok")}<sub>${POL[p.lead].n} ${t("sub_pos")}</sub></span>`;
+ return `<span class="vd no">${t("chip_no")}<sub>${!p.meaning&&p.sep?t("sub_meaningless"):t("sub_inzero")}</sub></span>`;}
+function sentence(p){const cfg=SET[S.setting],ci=(100-S.alpha*100).toFixed(0);
+ if(!p.tr)return fill("sent_miss",{a:POL[p.a].n,b:POL[p.b].n});
+ const holm=S.holm?t("sent_holm"):"";
+ if(p.v==="ok")return fill("sent_ok",{k:S.k,n:S.n,setting:cfg.label,lead:POL[p.lead].n,d:f1(Math.abs(p.d)),ci,lo:f1(p.lo),hi:f1(p.hi),holm});
+ return fill("sent_no",{k:S.k,n:S.n,setting:cfg.label,a:POL[p.a].n,b:POL[p.b].n,d:f1(Math.abs(p.d)),ci,lo:f1(p.lo),hi:f1(p.hi)});}
+function detail(p){
+ if(!p.tr)return `<div class="detail"><div class="di"><div class="db" style="grid-column:1/-1"><h4>${t("d_status")}</h4>
+  <div class="sent">${sentence(p)}</div></div></div></div>`;
+ const paired=S.caliber==="paired",tot=(p.vt||0)+(p.vs||0),pt=tot>0?p.vt/tot*100:0,ps=100-pt;
+ const vb=paired?`<div class="vbar"><div class="tv" style="width:${pt}%">${pt>16?t("between")+" "+pt.toFixed(0)+"%":""}</div>
+  <div class="sv" style="width:${ps}%">${ps>16?t("sampling")+" "+ps.toFixed(0)+"%":""}</div></div>
+  <div class="vleg"><div><i style="background:var(--vi)"></i><span><b style="color:var(--warm)">${t("between")} ${f1(p.vt)}</b> — ${t("between_note")}</span></div>
+  <div><i style="background:var(--cy)"></i><span><b style="color:var(--warm)">${t("sampling")} ${f1(p.vs)}</b> — ${t("sampling_note")}</span></div></div>`
+  :`<div class="sent">${fill("means_only_note",{deff:f1(p.deff)})}</div>`;
+ const rows=[[t("row_diff"),sg(p.d)+" "+t("pts"),"hi"],[t("row_hw"),"±"+f1(p.hw)+" "+t("pts"),p.v==="ok"?"g":"a"],
+  [t("row_interval"),f1(p.lo)+" … "+f1(p.hi),""],[t("row_p"),p.p<1e-4?"<0.0001":f2(p.p),""]];
+ if(S.holm)rows.push([t("row_holm_thr"),p.thr!=null?p.thr.toFixed(4):"—",p.pass?"g":"a"]);
+ if(paired){rows.push([t("row_floor"),"±"+f1(p.floor)+" "+t("pts"),"m"]);rows.push([t("row_need"),isFinite(p.need)?nf(p.need):t("unreachable"),""]);}
+ else rows.push([t("row_deff"),f1(p.deff),"m"]);
+ rows.push([t("row_method"),p.method,""]);
+ return `<div class="detail"><div class="di"><div class="db"><h4>${t("d_variance")}</h4>${vb}</div>
+  <div class="db"><h4>${t("d_readout")}</h4><dl class="kv">${rows.map(([k,v,c])=>`<dt>${k}</dt><dd class="${c}">${v}</dd>`).join("")}</dl>
+  <div class="sent">${sentence(p)}</div></div></div></div>`;}
+function sortList(l){const a=[...l];
+ if(S.sort==="gap")a.sort((x,y)=>Math.abs(y.d||0)-Math.abs(x.d||0));
+ else if(S.sort==="tight"){const r=p=>p.v==="no"?0:p.v==="na"?1:2;a.sort((x,y)=>r(x)-r(y)||Math.abs(x.d||0)-Math.abs(y.d||0));}
+ else a.sort((x,y)=>POL[x.a].n.localeCompare(POL[y.a].n)||POL[x.b].n.localeCompare(POL[y.b].n));
+ return a;}
+function renderRows(){
+ const host=document.getElementById("rows");let list=sortList(C);
+ if(S.filter!=="all")list=list.filter(p=>p.v===S.filter);
+ const ok=C.filter(p=>p.v==="ok").length,no=C.filter(p=>p.v==="no").length,na=C.filter(p=>p.v==="na").length;
+ const naStr=na?" · "+fill("pill_na",{n:na}):"";
+ document.getElementById("lCount").textContent=fill("count_tpl",{n:list.length,ok,no,na:naStr});
+ if(!list.length){host.innerHTML=`<div class="empty">${t("empty")}</div>`;return;}
+ host.innerHTML=list.map((p,i)=>{const on=key(p)===S.sel;
+  return `<div class="row${on?" sel":""}" data-k="${key(p)}"><button class="rb" aria-expanded="${on}">
+   <span class="rk">${String(i+1).padStart(2,"0")}</span>
+   <span class="pair"><i class="d" style="background:${POL[p.a].c}"></i><span class="nm">${POL[p.a].n}</span>
+   <span class="vs">${t("pair_unit")}</span><i class="d" style="background:${POL[p.b].c}"></i><span class="nm">${POL[p.b].n}</span></span>
+   <span class="df" style="color:${p.tr?(p.v==="ok"?"var(--gr)":"var(--am)"):"var(--mg)"}">${p.d!=null?sg(p.d):"—"}</span>
+   ${miniSvg(p)}${chip(p)}</button>${detail(p)}</div>`;}).join("");
+ host.querySelectorAll(".rb").forEach(b=>b.addEventListener("click",()=>{S.sel=b.parentElement.dataset.k;renderRows();animScope();head();sync();}));}
+function head(){const p=sel();
+ document.getElementById("scPair").textContent=p?`${POL[p.a].n} − ${POL[p.b].n}`:"—";
+ const ok=C.filter(x=>x.v==="ok").length,no=C.filter(x=>x.v==="no").length,na=C.filter(x=>x.v==="na").length;
+ document.getElementById("scPills").innerHTML=`<span class="pill g">${fill("pill_ok",{n:ok})}</span><span class="pill a">${fill("pill_no",{n:no})}</span>`+(na?`<span class="pill m">${fill("pill_na",{n:na})}</span>`:"");}
+
+/* ── prices ── */
+function curve(sd,d,fl,kn){const W=300,H=70,L=6,R=6,km=Math.min(Math.max(kn*1.35,120),1400),pts=[];
+ for(let i=0;i<=60;i++){const k=5+(km-5)*i/60;pts.push([k,tQ(.975,Math.max(1,k-1))*sd/Math.sqrt(k)]);}
+ const hm=Math.max(...pts.map(p=>p[1]))*1.06,X=k=>L+(k-5)/(km-5)*(W-L-R),Y=h=>H-14-(h/hm)*(H-24);
+ const path=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" "),ad=Math.abs(d);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("curve_aria")}">
+  <line x1="${L}" y1="${Y(ad)}" x2="${W-R}" y2="${Y(ad)}" stroke="#7dff4d" stroke-width="1.2" stroke-dasharray="4 3" opacity=".8"/>
+  <text x="${W-R}" y="${Y(ad)-5}" fill="#7dff4d" font-size="9" font-family="ui-monospace,monospace" text-anchor="end">${fill("curve_diff",{ad:f1(ad)})}</text>
+  <line x1="${L}" y1="${Y(fl)}" x2="${W-R}" y2="${Y(fl)}" stroke="#a78bfa" stroke-dasharray="2 4" opacity=".65"/>
+  <path d="${path}" fill="none" stroke="#ffb020" stroke-width="2.2" stroke-linecap="round"/>
+  ${isFinite(kn)&&kn<=km?`<circle cx="${X(kn)}" cy="${Y(ad)}" r="4" fill="#7dff4d" stroke="#020c13" stroke-width="1.4"/>
+  <text x="${X(kn)}" y="${H-2}" fill="#96b2bd" font-size="9" font-family="ui-monospace,monospace" text-anchor="middle">${fill("curve_tasks",{kn:nf(kn)})}</text>`:""}
+  <text x="${L}" y="${H-2}" fill="#4b6873" font-size="9" font-family="ui-monospace,monospace">5</text></svg>`;}
+function renderPrices(){const extrap=S.alpha!==.05||S.n!==100||S.k!==50||S.holm||S.delta!==0;
+ document.getElementById("prices").innerHTML=PRICES.map(p=>{
+ const cfg=SET[p.s],sd=sdCI(p.lo,p.hi),pa=cfg.means[p.a]/100,pb=cfg.means[p.b]/100,
+  bin=(pa*(1-pa)+pb*(1-pb))/BASE.n*1e4,vt=Math.max(sd*sd-bin,sd*sd*.04),
+  fl=tQ(.975,BASE.k-1)*Math.sqrt(vt/BASE.k),need=needTasks(p.d,sd,.05);
+ return `<div class="price"><div class="hd"><i class="d" style="background:${POL[p.a].c}"></i>${POL[p.a].n}
+  <span style="color:var(--dim);font-family:var(--mono);font-size:10.5px;font-weight:400">${t("pair_unit")}</span>
+  <i class="d" style="background:${POL[p.b].c}"></i>${POL[p.b].n}</div>
+  <div class="s2">${fill("price_s2",{setting:cfg.label,d:f1(Math.abs(p.d)),lo:f1(p.lo),hi:f1(p.hi)})}</div>
+  <div class="need">${nf(p.k)}<small>${t("price_per_task")}</small></div>
+  <div class="runs">${fill("price_runs",{runs:nf(p.runs)})}</div>
+  ${curve(sd,p.d,p.fl,p.k)}
+  <div class="fl">${fill("price_floor",{fl:f1(p.fl)})}<br>
+  ${extrap
+   ? `<span style="color:var(--cool2);font-size:11px">${fill("price_extrap",{fl:f1(fl),need:nf(need)})}</span>`
+   : `<span style="color:var(--cool2);font-size:11px">${t("price_default_note")}</span>`}</div></div>`;}).join("");}
+
+/* ── exports ── */
+function csv(){const h=["setting","caliber","confidence","tasks","rollouts_per_task","delta_pp","holm","policy_a","policy_b","diff_pp","ci_lo","ci_hi","p_value","result","has_counts","method"],L=[h.join(",")];
+ sortList(C).forEach(p=>L.push([S.setting,S.caliber,(1-S.alpha).toFixed(2),S.k,S.n,S.delta,S.holm,POL[p.a].n,POL[p.b].n,
+  p.d!=null?p.d.toFixed(2):"",p.tr?p.lo.toFixed(2):"",p.tr?p.hi.toFixed(2):"",p.tr?p.p.toExponential(3):"",p.v,p.tr,p.tr?p.method:""].join(",")));
+ return "\uFEFF"+L.join("\n");}
+function figure(){
+ const list=C.filter(p=>p.tr).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+ const W=960,rh=30,top=170,H=top+list.length*rh+130,L=200,R=104,span=38,sc=(W-L-R)/(span*2),cx=L+span*sc,X=v=>cx+v*sc;
+ const cfg=SET[S.setting],r=resolution();
+ const cal=()=>S.caliber==="paired"?t("cal_paired"):t("cal_means"),holmS=S.holm?t("sent_holm"):"";
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+ <defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04141d"/><stop offset="1" stop-color="#020c13"/></linearGradient>
+ <linearGradient id="tt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22e0ff"/><stop offset=".5" stop-color="#7dff4d"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#fb)"/><rect width="${W}" height="3" fill="url(#tt)"/>
+ <text x="40" y="50" fill="#f7f0e4" font-size="26" font-weight="800">${t("fig_title")}</text>
+ <text x="40" y="78" fill="#96b2bd" font-size="13">${fill("fig_sub",{setting:cfg.label,k:S.k,n:S.n,ci:(100-S.alpha*100).toFixed(0),caliber:cal(),holm:holmS})}</text>
+ <text x="40" y="102" fill="#6b8994" font-size="12">${fill("fig_meta",{n:list.length,ok:list.filter(p=>p.v==="ok").length,no:list.filter(p=>p.v==="no").length,r:r==null?"—":f1(r)})}</text>
+ <line x1="40" y1="122" x2="${W-40}" y2="122" stroke="#154553"/>
+ <text x="40" y="148" fill="#7dff4d" font-size="12" font-weight="700">${t("fig_legend_ok")}</text>
+ <text x="230" y="148" fill="#ffb020" font-size="12" font-weight="700">${t("fig_legend_no")}</text>
+ <text x="${W-40}" y="148" fill="#6b8994" font-size="11.5" text-anchor="end">${t("fig_unit")}</text>`;
+ for(let v=-35;v<=35;v+=5){const x=X(v),maj=v%10===0;
+  s+=`<line x1="${x}" y1="${top-14}" x2="${x}" y2="${top+list.length*rh}" stroke="${maj?"#154553":"#0f3441"}" opacity="${maj?.9:.55}"/>`;
+  if(maj)s+=`<text x="${x}" y="${top+list.length*rh+19}" fill="#6b8994" font-size="10.5" font-family="ui-monospace,monospace" text-anchor="middle">${v>0?"+"+v:v}</text>`;}
+ s+=`<line x1="${cx}" y1="${top-18}" x2="${cx}" y2="${top+list.length*rh+4}" stroke="#f7f0e4" stroke-width="1.4" opacity=".8"/>`;
+ list.forEach((p,i)=>{const y=top+i*rh+rh/2,c=p.v==="ok"?"#7dff4d":"#ffb020",x1=X(p.lo),x2=X(p.hi);
+  s+=`<text x="40" y="${y+4}" fill="#f7f0e4" font-size="13" font-weight="650">${POL[p.a].n}</text>
+   <text x="88" y="${y+4}" fill="#4b6873" font-size="10.5">${t("pair_unit")}</text>
+   <text x="108" y="${y+4}" fill="#f7f0e4" font-size="13" font-weight="650">${POL[p.b].n}</text>
+   <rect x="${Math.min(x1,x2)}" y="${y-7}" width="${Math.abs(x2-x1)}" height="14" rx="7" fill="${c}" opacity=".22"/>
+   <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>
+   <line x1="${x1}" y1="${y-6}" x2="${x1}" y2="${y+6}" stroke="${c}" stroke-width="1.8"/>
+   <line x1="${x2}" y1="${y-6}" x2="${x2}" y2="${y+6}" stroke="${c}" stroke-width="1.8"/>
+   <circle cx="${X(p.d)}" cy="${y}" r="4" fill="${c}" stroke="#020c13" stroke-width="1.2"/>
+   <text x="${W-40}" y="${y+4}" fill="${c}" font-size="12.5" font-family="ui-monospace,monospace" text-anchor="end" font-weight="700">${sg(p.d)}</text>`;});
+ const fy=top+list.length*rh+48;
+ s+=`<line x1="40" y1="${fy-16}" x2="${W-40}" y2="${fy-16}" stroke="#154553"/>
+  <text x="40" y="${fy+6}" fill="#ded3c2" font-size="12">${t("fig_caption")}</text>
+  <text x="40" y="${fy+30}" fill="#6b8994" font-size="11">${t("fig_prov")}</text>
+  <text x="40" y="${fy+52}" fill="#4b6873" font-size="10.5" font-family="ui-monospace,monospace">per-task sha256 ${HASH.slice(0,16)}… · robotwin_pairs.py</text></svg>`;
+ return s;}
+
+/* ── sync ── */
+function sync(){
+ document.getElementById("nb").textContent=`${S.caliber==="paired"?t("nb_paired"):t("nb_means")} · ${(100-S.alpha*100).toFixed(0)}% · ${S.k}×${S.n}${S.holm?" · Holm":""}`;
+ document.getElementById("rhoHint").textContent=fill("rho_hint",{rho:SET[S.setting].rho.toFixed(3),src:SET[S.setting].src});
+ document.getElementById("hHint").textContent=S.holm?fill("holm_on",{n:C.filter(p=>p.tr).length}):t("holm_off");}
+function all(){evaluate();renderBars();renderRos();renderRows();head();animScope();sync();}
+
+/* ── controls ── */
+function seg(id,prop){document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ [...b.parentElement.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ S[prop]=b.dataset.s||b.dataset.c;if(prop==="setting")S.sel=null;all();});}
+seg("segSet","setting");seg("segCal","caliber");
+const cA=document.getElementById("cA");
+cA.addEventListener("change",()=>{S.alpha=parseFloat(cA.value);document.getElementById("vA").textContent=(100-S.alpha*100).toFixed(0)+"%";all();});
+function rng(id,prop,fmt){const el=document.getElementById(id);
+ el.addEventListener("input",()=>{S[prop]=parseFloat(el.value);document.getElementById("v"+id.slice(1)).textContent=fmt(S[prop]);all();});}
+rng("cN","n",v=>String(v));rng("cK","k",v=>String(v));rng("cD","delta",v=>f1(v)+" "+t("pts"));
+document.getElementById("cH").addEventListener("change",e=>{S.holm=e.target.checked;all();});
+document.getElementById("cG").addEventListener("change",e=>{S.ghost=e.target.checked;draw(cur);});
+document.getElementById("cS").addEventListener("change",e=>{S.sort=e.target.value;renderRows();});
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+ [...b.parentElement.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");S.filter=b.dataset.v;renderRows();});
+document.getElementById("bReset").addEventListener("click",()=>{
+ Object.assign(S,{setting:"easy",caliber:"paired",alpha:.05,n:100,k:50,delta:0,holm:false,ghost:true,sort:"gap",filter:"all",sel:"Pi0|DP3"});
+ document.querySelectorAll("#segSet button").forEach(b=>b.classList.toggle("on",b.dataset.s==="easy"));
+ document.querySelectorAll("#segCal button").forEach(b=>b.classList.toggle("on",b.dataset.c==="paired"));
+ cA.value="0.05";document.getElementById("vA").textContent="95%";
+ document.getElementById("cN").value=100;document.getElementById("vN").textContent="100";
+ document.getElementById("cK").value=50;document.getElementById("vK").textContent="50";
+ document.getElementById("cD").value=0;document.getElementById("vD").textContent="0.0 "+t("pts");
+ document.getElementById("cH").checked=false;document.getElementById("cG").checked=true;document.getElementById("cS").value="gap";
+ document.querySelectorAll("#chips .chip").forEach(b=>b.classList.toggle("on",b.dataset.v==="all"));
+ cur=null;all();toast(t("toast_reset"));});
+document.getElementById("bRand").addEventListener("click",()=>{
+ const pool=C.filter(p=>p.tr&&key(p)!==S.sel);if(!pool.length){toast(t("toast_none_other"),true);return;}
+ const p=pool[Math.floor(Math.random()*pool.length)];S.sel=key(p);S.filter="all";
+ document.querySelectorAll("#chips .chip").forEach(b=>b.classList.toggle("on",b.dataset.v==="all"));
+ renderRows();animScope();head();
+ const el=document.querySelector(`.row[data-k="${S.sel}"]`);if(el)el.scrollIntoView({block:"center",behavior:"smooth"});
+ toast(fill("rand_pick",{a:POL[p.a].n,b:POL[p.b].n}));});
+document.getElementById("bCsv").addEventListener("click",()=>{dl(`resolution_${S.setting}_${S.caliber}_${S.k}x${S.n}.csv`,csv(),"text/csv;charset=utf-8");toast(fill("toast_export_rows",{n:C.length}));});
+document.getElementById("bFig").addEventListener("click",()=>{dl(`resolution-figure_${S.setting}_${S.k}x${S.n}.svg`,figure(),"image/svg+xml;charset=utf-8");toast(t("toast_fig"));});
+document.getElementById("bCopy").addEventListener("click",async()=>{const p=sel();if(!p){toast(t("toast_no_sel"),true);return;}
+ const ok=await copy(sentence(p));toast(ok?t("toast_copied"):t("toast_copy_fail"),!ok);});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,select,textarea"))return;
+ if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+ const rows=[...document.querySelectorAll(".row")];if(!rows.length)return;
+ const i=rows.findIndex(r=>r.dataset.k===S.sel),j=e.key==="ArrowDown"?Math.min(rows.length-1,i+1):Math.max(0,i-1);
+ if(j<0||j===i)return;e.preventDefault();S.sel=rows[j].dataset.k;
+ renderRows();animScope();head();
+ const el=document.querySelector(`.row[data-k="${S.sel}"]`);if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});});
+
+/* ── nav / reveal ── */
+const secs=[...document.querySelectorAll("section[id]")],links=[...document.querySelectorAll("#nl a")];
+function navSync(){const y=window.scrollY+60+40;let act=null;secs.forEach(s=>{if(s.offsetTop<=y)act=s.id;});
+ links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+act));}
+let raf=null;window.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{navSync();raf=null;});},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{threshold:.1,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,6)*55)+"ms";io.observe(el);});
+const hero=document.querySelector(".hero");
+window.addEventListener("scroll",()=>{const y=window.scrollY;if(y<800&&hero)hero.style.transform=`translateY(${y*.06}px)`;},{passive:true});
+window.addEventListener("resize",()=>draw(cur),{passive:true});
+
+/* ── boot ── */
+const DATA_HASH="830f32bcd645a80cca0959832ad994e4be29d81acf16d290868f326cb70c5628";
+(async function(){
+ applyLang();
+ renderContrast();renderPrices();
+ HASH=DATA_HASH;
+ document.getElementById("fmHash").textContent="per-task sha256 "+HASH.slice(0,16)+"…";
+ all();navSync();
+})();
+</script>
+</body>
+</html>
