@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
-<rect width="960" height="560" fill="#04141d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui,-apple-system,'PingFang SC',sans-serif">
+<rect width="960" height="600" fill="#04141d"/>
 <rect width="960" height="3" fill="url(#t)"/>
 <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22e0ff"/><stop offset=".5" stop-color="#7dff4d"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
 <text x="40" y="52" fill="#f7f0e4" font-size="26" font-weight="800">RoboTwin 2.0 · 同一差值，两种口径</text>
@@ -11,7 +11,10 @@
 <text x="40" y="274" fill="#f7f0e4" font-size="15" font-weight="700">口径 B · 50 任务逐格配对</text><rect x="322.2" y="264" width="121.5" height="32" rx="16" fill="#7dff4d" opacity=".20"/><line x1="322.2" y1="280" x2="443.8" y2="280" stroke="#7dff4d" stroke-width="8" stroke-linecap="round"/><line x1="322.2" y1="268" x2="322.2" y2="292" stroke="#7dff4d" stroke-width="2.4"/><line x1="443.8" y1="268" x2="443.8" y2="292" stroke="#7dff4d" stroke-width="2.4"/><circle cx="383.0" cy="280" r="5" fill="#7dff4d" stroke="#020c13" stroke-width="1.4"/><text x="884" y="284" fill="#7dff4d" font-size="13" font-family="ui-monospace,monospace" font-weight="700">已分开</text><text x="40" y="314" fill="#96b2bd" font-size="11.5">±4.2 点 · [-13.0, -4.6]</text>
 <line x1="40" y1="392" x2="920" y2="392" stroke="#154553"/>
 <text x="40" y="422" fill="#ded3c2" font-size="12.5">口径 A 把簇内 ICC(1) ρ=0.370 乘入二项标准误（deff=37.6）；口径 B 消去任务难度项，任务配对 t 区间 df=49。</text>
-<text x="40" y="446" fill="#ded3c2" font-size="12.5">全网格 20 对：17 已分开 / 3 不可分辨，20 对一个 Holm 族校正后 14 对存活。</text>
-<text x="40" y="492" fill="#6b8994" font-size="11">来源：RoboTwin 2.0 附录 K 表 10，arXiv:2506.18088v2，2026-12-26 取回 · 定级 A- · aggregate-exact</text>
-<text x="40" y="516" fill="#4b6873" font-size="10.5" font-family="ui-monospace,monospace">per-task sha256 830f32bcd645a80c… · robotwin_pairs.py</text>
+<text x="40" y="446" fill="#ded3c2" font-size="12.5">全网格 20 对：17 已分开 / 3 不可分辨；14 对经一个 Holm 族校正后存活。</text>
+<text x="40" y="488" fill="#ded3c2" font-size="12.5">定级 A- · aggregate-exact（源：有逐任务计数，无逐次记录与时间戳）。</text>
+<text x="40" y="510" fill="#ded3c2" font-size="12.5">转录：均值在 0.04 点内；DP3 Hard 248 与表 10 逐格相符。</text>
+<text x="40" y="528" fill="#ded3c2" font-size="12.5">已弃用的 249 副本（比源多 1）：Place Bread Skillet，DP3 Hard（源 0／副本 1）；±1 结论不变。</text>
+<text x="40" y="552" fill="#6b8994" font-size="11">来源：RoboTwin 2.0 附录 K 表 10，arXiv:2506.18088v2，2026-12-26 取回 · ρ=0.370 录自附录 K</text>
+<text x="40" y="574" fill="#4b6873" font-size="10.5" font-family="ui-monospace,monospace">per-task sha256 830f32bcd645a80c… · robotwin_figure.py</text>
 </svg>

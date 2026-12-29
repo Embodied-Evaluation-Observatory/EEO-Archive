@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """RoboTwin 2.0 policy-pair readout: paired t intervals from per-task counts.
 
-Reads the transcribed per-task table `readings/data/robotwin-pairs-per-task.csv`
-(appendix K table 10, arXiv:2506.18088v2) and regenerates:
+Reads the transcribed per-task table `robotwin-pairs-per-task.csv`
+(appendix K table 10, arXiv:2506.18088v2) and regenerates, in this directory:
 
-  * `readings/data/robotwin-pairs.csv` — one row per policy pair, both settings
-  * `readings/robotwin-2.0-separation.md` — the citable reading
+  * `robotwin-pairs.csv` — one row per policy pair, both settings
+  * `robotwin-2.0-separation.md` — the citable reading
+  * `robotwin-2.0-console.html` — the interactive console
 
 The reading is the source; the interactive console and the exported figure are
 rendered artifacts built from the same two tables. A pair's readout is its
@@ -14,9 +15,9 @@ zero, unresolved when it contains zero. Holm is applied once to the joint
 family of all 20 pairs.
 
 Usage:
-    python3 tools/robotwin_pairs.py            # print the pair CSV to stdout
-    python3 tools/robotwin_pairs.py --write    # rewrite the CSV and the reading
-    python3 tools/robotwin_pairs.py --check   # exit 1 unless both match the tree
+    python3 robotwin_pairs.py            # print the pair CSV to stdout
+    python3 robotwin_pairs.py --write    # rewrite the CSV and the reading
+    python3 robotwin_pairs.py --check   # exit 1 unless both match the tree
 """
 from __future__ import annotations
 
@@ -277,8 +278,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "prov_title": "Provenance", "pr_data": "Data", "pr_trans": "Transcription check", "pr_level": "Level",
         "pr_scope": "Scope", "pr_script": "Script",
         "pr_data_v": "<b>RoboTwin 2.0 appendix K table 10</b>, arXiv:2506.18088v2, retrieved 2026-12-26. Appendix K is policy×setting; appendix L is embodiment×pipeline.",
-        "pr_trans_v": "Matches the printed means to a <b>max 0.04 points</b> deviation. At 1% resolution and n=100 the transcription is lossless: k% is k successes in 100 rollouts.",
-        "pr_level_v": "<span class=\"rung\">A- · aggregate-exact</span> per-task counts present; no per-rollout records or timestamps, so ρ is estimable but the clock cannot be audited.",
+        "pr_trans_v": "Means match the printed values to a <b>max 0.04 points</b>; this is a best match against rounded means, not an exact count — at 1% resolution and n=100 a cell's rollout count cannot be recovered exactly. The DP3 Hard layer totals 248 in this transcribed table (sum of printed percentages, mean 4.96; the paper average row prints 5.0), matching appendix K table 10 cell by cell; all five policies × both settings check 0 mismatches. A second local transcription copy recorded 249 (mean 4.98), one above the source; unsupported by the primary source and discarded from this exhibit. Back-solving the console bin (mean_t p(1-p)) narrows the discrepancy to one cell: the copy records 1 where the primary table records 0 — Place Bread Skillet, DP3 Hard (randomized). ±1 sensitivity, the effect bound of that confirmed erroneous copy: the four DP3-Hard pairs' Δ each shift 0.02; the tightest ACT–DP3 upper endpoint stays below zero in both readings; all four remain separated, the Holm family still yields 14 survivors, and the 17/3/14 split and every readout are unchanged.",
+        "pr_level_v": "<span class=\"rung\">A- · aggregate-exact</span> rung condition on the source: per-task counts are present; per-rollout records and timestamps are not, so ρ is estimable but the clock cannot be audited. This rung describes what the source artifact carries, not the transcription's quality.",
         "pr_scope_v": "Appendix K table 10 full grid: <b>5 policies × 2 settings × 50 tasks</b>; all 20 intervals come from per-task counts.",
         "est_h_estimator": "Estimator", "est_h_value": "Value", "est_h_source": "Source", "est_h_deff": "Feeds deff",
         "est_embodiment": "Cluster ICC(1), embodiment", "est_other": "another estimand",
@@ -331,7 +332,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "price_s2": "{setting} · Δ {d} pts · interval [{lo}, {hi}]",
         "fig_meta": "Transcribed {n} pairs · separated {ok} · unresolved {no} · median half-width {r} pts",
         "fig_legend_ok": "■ Separated: interval excludes 0", "fig_legend_no": "■ Unresolved: interval contains 0",
-        "fig_prov": "RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, retrieved 2026-12-26. Max transcription deviation 0.04 pts. ERS A- (aggregate-exact).",
+        "fig_prov": "RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, retrieved 2026-12-26. Level A- · aggregate-exact (source carries per-task counts; no per-rollout records or timestamps). Transcription: means within 0.04 pts; DP3 Hard totals 248 (printed-percentage sum, mean 4.96), matching table 10 cell by cell. The unsupported 249 copy (one above the source, discarded from this exhibit) differs at one cell — Place Bread Skillet, DP3 Hard, 0 in the source, 1 in the copy; ±1 shifts the four DP3-Hard pairs' Δ by 0.02, conclusions unchanged.",
         "opt_c90": "90% — narrower", "opt_c95": "95% — public readout", "opt_c99": "99% — wider",
         "holm_on": "On: {n} pairs tighten level by level, threshold α/(m−i).",
         "holm_off": "Off: each pair judged at α alone.",
@@ -386,8 +387,8 @@ STRINGS: dict[str, dict[str, str]] = {
         "prov_title": "出处", "pr_data": "数据", "pr_trans": "转录核对", "pr_level": "定级",
         "pr_scope": "转录范围", "pr_script": "脚本",
         "pr_data_v": "<b>RoboTwin 2.0 附录 K 表 10</b>，arXiv:2506.18088v2，2026-12-26 取回。附录 K 为策略×场景，附录 L 为 embodiment×pipeline。",
-        "pr_trans_v": "与印刷均值核对，<b>最大偏差 0.04 点</b>。1% 分辨率、n=100 时转录无损：k% 即 100 次中 k 次成功。",
-        "pr_level_v": "<span class=\"rung\">A- · aggregate-exact</span> 有逐任务计数，无逐次记录与时间戳，ρ 可算准、时钟不可核。",
+        "pr_trans_v": "均值与印刷值相符，<b>最大偏差 0.04 点</b>；这是对取整均值的最佳匹配，并非精确计数——1% 分辨率、n=100 下单元格试次数无法精确反推。DP3 Hard 一层本转录表合计 248（印刷百分比之和，均值 4.96，论文平均行印 5.0），与附录 K 表 10 逐格相符；五策略 × 两场景 0 处不符。另一份本地转录副本记为 249（均值 4.98），比源多 1；未被一手源支持，已弃用、不进入本展品。由控制台 bin（mean_t p(1-p)）反解，分歧缩到唯一一格：副本记 1、一手表记 0——Place Bread Skillet，DP3 Hard（随机场景）。±1 敏感性（该已确认错误副本的影响界）：四个 DP3-Hard 对的 Δ 各移 0.02；最紧的 ACT–DP3 上端在两种读数下都仍小于 0；四对全部仍分开，Holm 一族仍存活 14 对，17/3/14 与全部读数不变。",
+        "pr_level_v": "<span class=\"rung\">A- · aggregate-exact</span> 为源制品定级条件：有逐任务计数，无逐次记录与时间戳，ρ 可算准、时钟不可核。该 rung 描述源制品携带了什么，不代表转录质量。",
         "pr_scope_v": "附录 K 表 10 全网格：<b>5 策略 × 2 场景 × 50 任务</b>，20 对区间全部由逐任务计数算出。",
         "est_h_estimator": "估计量", "est_h_value": "值", "est_h_source": "出处", "est_h_deff": "入 deff",
         "est_embodiment": "簇内 ICC(1) embodiment", "est_other": "另一估计量",
@@ -440,7 +441,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "price_s2": "{setting} · 差值 {d} 点 · 区间 [{lo} … {hi}]",
         "fig_meta": "已转录 {n} 对 · 已分开 {ok} · 不可分辨 {no} · 半宽中位数 {r} 点",
         "fig_legend_ok": "■ 已分开：区间不含 0", "fig_legend_no": "■ 不可分辨：区间含 0",
-        "fig_prov": "RoboTwin 2.0 附录 K 表 10，arXiv:2506.18088v2，2026-12-26 取回。转录与印刷均值最大偏差 0.04 点。ERS A-（aggregate-exact）。",
+        "fig_prov": "RoboTwin 2.0 附录 K 表 10，arXiv:2506.18088v2，2026-12-26 取回。定级 A- · aggregate-exact（源有逐任务计数，无逐次记录与时间戳）。转录：均值相符在 0.04 点内；DP3 Hard 合计 248（印刷百分比之和，均值 4.96），与表 10 逐格相符。未被支持、已弃用的 249 副本（比源多 1）仅差一格——Place Bread Skillet，DP3 Hard，源为 0、副本为 1；±1 使四对 DP3-Hard 的 Δ 各移 0.02，结论不变。",
         "opt_c90": "90% — 区间更窄", "opt_c95": "95% — 公开读数所用", "opt_c99": "99% — 区间更宽",
         "holm_on": "开启：{n} 对逐级收紧，阈值 α/(m−i)。",
         "holm_off": "关闭：按每对 α 单独判。",
@@ -497,15 +498,30 @@ def render_reading(data, out) -> str:
     add("- Source: RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, "
         "retrieved 2026-12-26. Appendix K is policy x setting; appendix L is "
         "embodiment x pipeline.")
-    add(f"- Transcription check: per-task counts match the printed means to "
-        "0.04 points; at 1% resolution and n=100 a k% cell is k successes "
-        "in 100 rollouts, so the transcription is lossless.")
-    add("- Level: A- · aggregate-exact. Per-task counts are present; per-rollout "
-        "records and timestamps are not, so the cluster ICC is estimable and "
-        "the clock cannot be audited.")
-    add(f"- Per-task table: `readings/data/robotwin-pairs-per-task.csv`; "
-        f"pair table: `readings/data/robotwin-pairs.csv`; generator: "
-        f"`tools/robotwin_pairs.py`.")
+    add("- Transcription fidelity: per-task means match the printed values to "
+        "0.04 points; this is a best match against rounded means, not an exact "
+        "count — at 1% resolution and n=100 a cell's rollout count cannot be "
+        "recovered exactly. The DP3 Hard layer totals 248 in this transcribed "
+        "table (sum of the printed percentages, mean 4.96; the paper's "
+        "average row prints 5.0), matching appendix K table 10 cell by cell; "
+        "all five policies × both settings check 0 mismatches. A second local "
+        "transcription copy recorded 249 (mean 4.98), one above the source; "
+        "it is unsupported by the primary source and discarded from this "
+        "exhibit. Back-solving the console bin (mean_t p(1-p)) narrows "
+        "the discrepancy to one cell: the copy records 1 where the primary "
+        "table records 0 — Place Bread Skillet, DP3 Hard (randomized). ±1 "
+        "sensitivity, the effect bound of that confirmed erroneous copy: the "
+        "four DP3-Hard pairs' Δ each shift 0.02; the tightest "
+        "ACT–DP3 upper endpoint stays below zero in both readings; all four "
+        "remain separated, the Holm family still yields 14 survivors, and the "
+        "17/3/14 split and every readout are unchanged.")
+    add("- Level: A- · aggregate-exact, rung condition on the source. Per-task "
+        "counts are present; per-rollout records and timestamps are not, so the "
+        "cluster ICC is estimable and the clock cannot be audited. This rung "
+        "describes what the source artifact carries, not the transcription's "
+        "quality.")
+    add("- Per-task table: `robotwin-pairs-per-task.csv`; pair table: "
+        "`robotwin-pairs.csv`; generator: `robotwin_pairs.py`.")
     add("")
 
     for setting, m in (("Easy", easy_m), ("Hard", hard_m)):
