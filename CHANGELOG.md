@@ -2,6 +2,12 @@
 
 Schema identifiers are the `schema_version` written into `public/<release>/quality_flags.json`.
 
+## 2026-12-29 — backfill: analysis package version DOI pinned beside the cited embodiment row
+
+- The cited embodiment ICC(1) row (ρ̂ 0.458, [0.37, 0.52]) now carries the persistent Zenodo deposit of `EEO-PhAIL-analysis` beside the commit and the two cross-repo file hashes: version DOI `10.5281/zenodo.25756728` (concept `10.5281/zenodo.25756727`), anchored to commit `b3922fc4be5d0ce25385a3bb3ee05f796aaf6988`.
+- The DOI covers commit `b3922fc` only (the arXiv v1 citation commit); commits after it are not in that deposit. The two pinned file hashes are unchanged: `results/robotwin_summary.csv` `58d15563…8a3678`, `results/robotwin_task_icc.csv` `c7f8b4df…49b4786`.
+- The generator's cited source string now includes the version/concept DOI; `--check` still binds both hashes to the console payload and the en/zh string parity holds. No readout number changes: Easy ρ̂ 0.370, deff 37.6, ±12.0, 17/3/14 unchanged.
+
 ## 2026-12-29 — errata: RoboTwin 2.0 exhibit ρ/deff rounding, interval span and cited hashes
 
 - Rounding self-consistency: the two-caliber deff and half-widths are evaluated on the printed 3 dp ρ̂ (not the unrounded estimate), so a reader recomputing deff = 1+(n−1)ρ from the printed ρ gets the printed deff. The Easy upper row now prints deff 44.6 at ρ̂ 0.440 (the prior 44.5 came from the unrounded 0.4397 and did not match the printed ρ); point deff 37.6 and ±12.0 are unchanged.
