@@ -60,6 +60,8 @@ BOOT_SEED = 20261207
 # not recomputed locally. The cited file is pinned by commit and by sha256 so
 # the cross-repo address is checkable, not merely traceable (ERS-3).
 ANALYSIS_REPO = "EEO-PhAIL-analysis@b3922fc"
+ANALYSIS_VERSION_DOI = "10.5281/zenodo.25756728"
+ANALYSIS_CONCEPT_DOI = "10.5281/zenodo.25756727"
 EMBODIMENT_RHO = 0.458
 EMBODIMENT_CI = "[0.37, 0.52]"
 EMBODIMENT_SUMMARY_SHA = "58d15563d81a8ba7b19424184d87645766a019211cb28506b0310a052a8a3678"
@@ -68,7 +70,10 @@ EMBODIMENT_SRC = (
     "ICC(1) for appendix L, cited from results/robotwin_summary.csv "
     f"(rho_l, rho_l_lo, rho_l_hi) in {ANALYSIS_REPO}; file sha256 "
     f"{EMBODIMENT_SUMMARY_SHA}. Cross-check results/robotwin_task_icc.csv, "
-    f"pooled L row; sha256 {EMBODIMENT_TASKICC_SHA}"
+    f"pooled L row; sha256 {EMBODIMENT_TASKICC_SHA}. "
+    f"Persistent deposit: version DOI {ANALYSIS_VERSION_DOI} "
+    f"(concept {ANALYSIS_CONCEPT_DOI}), anchored to {ANALYSIS_REPO}; "
+    "the DOI covers commit b3922fc only."
 )
 SETTING_LABEL = {"Easy": "Easy (clean)", "Hard": "Hard (randomized)"}
 PAIRS = [("RDT", "Pi0"), ("RDT", "ACT"), ("RDT", "DP"), ("RDT", "DP3"),

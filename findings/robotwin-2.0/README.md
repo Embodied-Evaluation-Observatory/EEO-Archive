@@ -37,6 +37,11 @@ the Archive, so the version DOI of the standard pins the clauses rather than thi
   pairs' Δ by 0.02; all four stay separated, the Holm family still yields 14 survivors, and
   the 17/3/14 split and every readout are unchanged.
 - Per-task CSV sha256: recorded in `robotwin-2.0-separation.md` and in the figure footer.
+- Cross-repo embodiment source: the cited `results/robotwin_summary.csv` and
+  `results/robotwin_task_icc.csv` rows are pinned to `EEO-PhAIL-analysis@b3922fc`,
+  persisted on Zenodo as version DOI `10.5281/zenodo.25756728` (concept
+  `10.5281/zenodo.25756727`). The DOI covers commit `b3922fc` only; later commits
+  are not in that deposit.
 
 ## Headline
 
