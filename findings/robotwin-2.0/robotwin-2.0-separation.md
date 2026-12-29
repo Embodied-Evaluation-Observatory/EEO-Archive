@@ -5,9 +5,9 @@ Five policies, 50 tasks, 100 rollouts per task, two settings. Every pair is read
 ## Provenance
 
 - Source: RoboTwin 2.0 appendix K table 10, arXiv:2506.18088v2, retrieved 2026-12-26. Appendix K is policy x setting; appendix L is embodiment x pipeline.
-- Transcription check: per-task counts match the printed means to 0.04 points; at 1% resolution and n=100 a k% cell is k successes in 100 rollouts, so the transcription is lossless.
-- Level: A- · aggregate-exact. Per-task counts are present; per-rollout records and timestamps are not, so the cluster ICC is estimable and the clock cannot be audited.
-- Per-task table: `readings/data/robotwin-pairs-per-task.csv`; pair table: `readings/data/robotwin-pairs.csv`; generator: `tools/robotwin_pairs.py`.
+- Transcription fidelity: per-task means match the printed values to 0.04 points; this is a best match against rounded means, not an exact count — at 1% resolution and n=100 a cell's rollout count cannot be recovered exactly. The DP3 Hard layer totals 248 in this transcribed table (sum of the printed percentages, mean 4.96; the paper's average row prints 5.0), matching appendix K table 10 cell by cell; all five policies × both settings check 0 mismatches. A second local transcription copy recorded 249 (mean 4.98), one above the source; it is unsupported by the primary source and discarded from this exhibit. Back-solving the console bin (mean_t p(1-p)) narrows the discrepancy to one cell: the copy records 1 where the primary table records 0 — Place Bread Skillet, DP3 Hard (randomized). ±1 sensitivity, the effect bound of that confirmed erroneous copy: the four DP3-Hard pairs' Δ each shift 0.02; the tightest ACT–DP3 upper endpoint stays below zero in both readings; all four remain separated, the Holm family still yields 14 survivors, and the 17/3/14 split and every readout are unchanged.
+- Level: A- · aggregate-exact, rung condition on the source. Per-task counts are present; per-rollout records and timestamps are not, so the cluster ICC is estimable and the clock cannot be audited. This rung describes what the source artifact carries, not the transcription's quality.
+- Per-task table: `robotwin-pairs-per-task.csv`; pair table: `robotwin-pairs.csv`; generator: `robotwin_pairs.py`.
 
 ## Easy (clean) — printed means
 
