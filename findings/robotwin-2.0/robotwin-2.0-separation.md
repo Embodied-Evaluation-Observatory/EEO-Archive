@@ -53,12 +53,16 @@ The Pi0 46.4 versus DP3 55.2 contrast (Easy) shows why the caliber matters. The 
 
 | Caliber | Inputs | Half-width | Interval | Reads |
 |---|---|---|---|---|
-| Means-only (non-paired) | two means, ρ = 0.370, deff = 37.6 | ±12.0 | [-20.8, +3.2] | unresolved |
+| Means-only (non-paired), ρ̂ at 95% lower | two means, ρ̂ = 0.290, deff = 29.7 | ±10.6 | [-19.5, +1.8] | still unresolved |
+| Means-only (non-paired), point ρ̂ | two means, ρ̂ = 0.370, deff = 37.6 | ±12.0 | [-20.8, +3.2] | unresolved |
+| Means-only, ρ̂ at 95% upper | two means, ρ̂ = 0.440, deff = 44.6 | ±13.0 | [-21.9, +4.2] | still unresolved |
 | Paired, 50 task cells | per-task differences | ±4.2 | [-13.0, -4.6] | separated |
 
-This is an equal-cluster design: every task carries the same m₀ = n = 100 rollouts, so the design effect deff = 1+(n−1)ρ holds exactly rather than as an unequal-cluster approximation.
+The means-only half-width widens with ρ̂, so the upper end of the ρ interval is the safest (widest) side and the lower end is the narrowest. Across the whole Easy bootstrap 95% ρ interval (0.290–0.440), the means-only half-width runs from ±10.6 to ±13.0; at every ρ in that range it stays unresolved. The paired ±4.2 separates and does not move with ρ. The means-only interval needs only two averages and cannot recover the task-level pairing; the paired interval needs the per-task table.
 
-The means-only interval needs only two averages and cannot recover the task-level pairing; the paired interval needs the per-task table.
+Means-only could separate Δ=8.8 only if deff ≤ 20.32, i.e. ρ̂ ≤ 0.195 (s = p₁(1−p₁)+p₂(1−p₂) = 0.496, N = 5,000). The 95% lower ρ̂ 0.290 sits 0.095 above that bound; even at the narrowest side the means-only half-width ±10.6 is 1.84 pts wider than the 8.8 gap.
+
+This is an equal-cluster design: every task carries the same m₀ = n = 100 rollouts, so the design effect deff = 1+(n−1)ρ holds exactly rather than as an unequal-cluster approximation.
 
 ## Unresolved pairs: required task count
 
@@ -74,12 +78,16 @@ The floor removes the binomial sampling term as the per-task average mean_t[p_t(
 
 ## Estimands kept apart
 
-| Estimator | Value | Source | Feeds deff |
-|---|---|---|---|
-| Cluster ICC(1), pooled | 0.336 | appendix K | yes |
-| Cluster ICC(1), Easy | 0.370 | appendix K | yes |
-| Cluster ICC(1), Hard | 0.219 | appendix K | yes |
-| Cluster ICC(1), embodiment | 0.458 | appendix L | no (other stratum reading) |
-| Task-rate reliability | 0.92–0.98 | other estimand | no |
+| Estimator | ρ̂ | 95% CI | Verification | Source | Feeds deff |
+|---|---|---|---|---|---|
+| Cluster ICC(1), pooled | 0.336 | [0.26, 0.40] | verified | ICC(1) computed from appendix K table 10 (this generator) | yes |
+| Cluster ICC(1), Easy | 0.370 | [0.29, 0.44] | verified | ICC(1) computed from appendix K table 10 (this generator) | yes |
+| Cluster ICC(1), Hard | 0.219 | [0.14, 0.27] | verified | ICC(1) computed from appendix K table 10 (this generator) | yes |
+| Cluster ICC(1), embodiment | 0.458 | [0.37, 0.52] | cited | ICC(1) for appendix L, cited from results/robotwin_summary.csv (rho_l, rho_l_lo, rho_l_hi) in EEO-PhAIL-analysis@b3922fc; file sha256 58d15563d81a8ba7b19424184d87645766a019211cb28506b0310a052a8a3678. Cross-check results/robotwin_task_icc.csv, pooled L row; sha256 c7f8b4df3b6361c5f1a8f279ff8c8401b807bebdb79182ad7feedac8149b4786 | no (other stratum reading) |
+| Task-rate reliability | 0.92–0.98 | — | — | other estimand | no |
+
+All policy ICC(1) values are the ANOVA variance-ratio estimator of the one-way equal-n form (task as cluster; MSB = n·Var(p_j), MSW = n/(n−1)·mean[p_j(1−p_j)]), pooled over policy strata by summing mean squares; not a Fisher-z average of per-stratum correlations. The K-side intervals are task-level bootstrap intervals (B = 2,000, seed 20261207) this generator recomputes from the transcribed appendix K table; the embodiment interval and ρ are cited cross-repo because appendix L's per-task table is not held here. Appendix K table 10 prints per-task success rates only; it does not print an ICC.
+
+Bootstrap shape check: the Hard stratum has a mild left skew — point 0.219, lower tail 0.074, upper tail 0.056, with no resample below 0 (minimum 0.089). This is the data's own shape, not the right skew a zero-boundary ICC would show; the interval sits well clear of 0. The deff and half-widths in the two-caliber table are evaluated on the printed 3 dp ρ̂, not the unrounded estimate.
 
 Appendix L scores expert-code data generation, not policy success; the two grids have different variance sources, so by the domain-transfer rule the embodiment ICC, like the task-rate reliability, does not enter the policy deff. deff = 1+(J−1)ρ accepts only the unit-level ICC(1) of policy success, whose denominator is the binomial variance; the other two use a different stratum's variance and the sampling variance of the cell means, respectively.

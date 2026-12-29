@@ -14,7 +14,7 @@ the Archive, so the version DOI of the standard pins the clauses rather than thi
 | `robotwin-2.0-separation.md` |正本 reading: provenance, two-caliber contrast, 20-pair table, unresolved pairs, estimands |
 | `robotwin-pairs.csv` | derived 20-pair table (setting, pair, Δ, interval, p, separated, Holm, tasks to separate) |
 | `robotwin-pairs-per-task.csv` | 500 transcribed per-task rows (5 policies × 2 settings × 50 tasks, n=100) |
-| `robotwin_pairs.py` | generator: `--write` regenerates the two tables, the reading and the console; `--check` verifies the tables, reading, console DATA and the en/zh string table against the script |
+| `robotwin_pairs.py` | generator: `--write` regenerates the two tables, the reading and the console; `--check` verifies the tables, reading, console DATA and the en/zh string table against the script, binds the per-task CSV bytes by sha256, pins the two cross-repo embodiment files by sha256, and re-derives the ICC(1) (relative 1e-10 tolerance) and pair statistics on an independent path |
 | `robotwin_figure.py` | regenerates the standalone two-caliber SVGs (English primary, Chinese variant) from the two sibling tables |
 | `robotwin-2.0-console.html` | interactive console, rendered from the same CSV and one zh/en string table; English default, Chinese via the toggle |
 | `robotwin-two-calibers.svg` / `.png` (en), `robotwin-two-calibers-zh.svg` / `.png` (zh) | standalone two-caliber figures, self-contained: level condition, transcription fidelity, retrieval date and data hash inside the image |
@@ -60,8 +60,10 @@ subtracts is the per-task average mean_t[p_t(1-p_t)], not the mean-rate product 
 python3 robotwin_pairs.py --check
 ```
 
-reads the per-task CSV and confirms the pair CSV and the reading match the script.
-`--write` regenerates them. The generator is standard-library only.
+reads the per-task CSV and confirms the pair CSV and the reading match the
+script. `--write` regenerates them. The paired-t and ICC statistics use the
+Python standard library; the task-level bootstrap (B = 2,000, seed 20261207)
+uses numpy.
 
 ```
 python3 robotwin_figure.py
