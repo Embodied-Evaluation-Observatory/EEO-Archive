@@ -1,0 +1,69 @@
+{
+  "reading_id": "eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1",
+  "schema": "eeo-dsr/readings/0.1",
+  "retrieved": "2026-12-30",
+  "board": "RoboColiseum Season II (arXiv:2611.27042v2)",
+  "status": "research_readout",
+  "nees_record": "not_issued",
+  "nominal_95_claim": "not_permitted",
+  "signable": false,
+  "readings": {
+    "ITR": {
+      "state": "bounded",
+      "outcome_basis": "continuous progress+completion score; budget inverted on the binary p=0.5 worst case",
+      "axis": "four-track cluster mean (not a task/episode axis)",
+      "icc": "not disclosed; envelope 0.00 / 0.05 / 0.10",
+      "interval_method": "not published",
+      "measured_coverage": null,
+      "simulation": null,
+      "size_table": "public aggregate only; no per-rollout table",
+      "rows": 10,
+      "separation_criteria": {
+        "marginal_overlap_screen": "descriptive only; two track-cluster marginal intervals overlap or not. Not a significance test.",
+        "paired_difference_test": "matched-track d_i, t(df=3) 95% interval; separable when interval excludes 0. This is the criterion a separation claim rests on.",
+        "pairs_total": 55,
+        "marginal_non_overlap": 9,
+        "paired_separable": 12
+      }
+    },
+    "NEES": {
+      "state": "not_estimable",
+      "reason": "D2/D5a detectors not implemented and episode/cluster variance unavailable in public aggregates"
+    },
+    "ICR": {
+      "state": "not_estimable",
+      "reason": "feature-dispersion reading not built; no feature-level records disclosed"
+    }
+  },
+  "row_universe": "14 public aggregate entries (11 Agent, 3 VLA), assembled from two snapshots; reference batch scores via press report",
+  "cohort_note": "Eight Agent and three VLA entries are from paperA Table III/IV; three Agent entries (HexaShell, Xiaomi-R1, Xiaomi-R0) are from paperB Tab.2. They are different batches/conditions and must not be read as one controlled cohort ranking.",
+  "sources": [
+    {
+      "label": "arXiv:2611.27042v2",
+      "where": "Table III (Agent) / Table IV (VLA), Eq.7–10",
+      "url": "https://arxiv.org/abs/2611.27042",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "label": "arXiv:2610.23479v4",
+      "where": "Tab.2 (HexaShell-submitted entries; 1,200 episodes / 50 tasks reported for that submission's own design)",
+      "url": "https://arxiv.org/abs/2610.23479",
+      "retrieved": "2026-12-30"
+    },
+    {
+      "label": "robocoliseum.ai Season II leaderboard",
+      "where": "public snapshot; scores only, no per-entry episode/denominator exposed",
+      "url": "https://robocoliseum.ai/robocoliseum/leaderboard",
+      "retrieved": "2026-12-30"
+    },
+    "OpenAI Voyager reference batch, press relay 2026-12-21/22"
+  ],
+  "reissue_trigger": "Per-task or per-rollout records (task id, seed/layout, outcome, scoring rule), ICC, and a repeated-evaluation design are disclosed; this reading is then recomputed and re-issued under a new version token, not withdrawn and rewritten as a new note.",
+  "supersedes": null,
+  "caveats": [
+    "Agent and VLA are ranked separately; no cross-category causal comparison.",
+    "The 58.4 reference entry has no track scores and no published denominator; its Neff, interval and budget cannot be computed from public data.",
+    "Required episodes are per system; a paired comparison totals twice that.",
+    "The Agent m=24 (1,200/50) capacity is the paperB submission's own design; other Agent denominators are undisclosed, so the Agent budgets are an illustrative order-of-magnitude on that capacity."
+  ]
+}
