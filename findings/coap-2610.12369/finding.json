@@ -1,0 +1,19 @@
+{
+  "finding_id": "coap-2610.12369",
+  "object": "Hu, Hu, Hong, Chen, Liu, *Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement*, arXiv:2610.12369v1",
+  "board": "RoboDojo",
+  "level": "L1",
+  "ers_target": null,
+  "ers_verdict": null,
+  "reading_id": null,
+  "signable": null,
+  "retrieved": "2026-11-20",
+  "note": "audits/2026-11-20-coap-2610.12369.md",
+  "dashboard": null,
+  "readout_bundle": null,
+  "boundary": "Aggregate-level check only; nothing confirms that 70.24 came from the 6,300 episodes the paper describes.",
+  "summary": "24 of 24 rows reproduce; the headline is a macro mean over five domains (70.24 against 68.87 task-weighted), and the aggregates imply roughly ±11 pp. No per-task or per-episode records were released, so L2 and L3 are out of reach.",
+  "sources": [
+    {"label": "arXiv:2610.12369v1", "url": "https://arxiv.org/abs/2610.12369", "retrieved": "2026-11-20"}
+  ]
+}

@@ -54,6 +54,9 @@ reader can recompute every number we quote.
 | `audits/public-data/2026-11-21/README.md` | twelve public company releases checked for a usable per-attempt label, and what DROID supports |
 | `governance/POSITIONING-CLIENT-zh.md` | the four modules, the two cross-cutting axes, the three entry points, and what is not offered |
 | `governance/PEV_RECEIPT.md` | the record and matrix definitions, with JSON Schemas, validator and passing examples under `governance/schema/` |
+| `audits/EXTERNAL_AUDITS.md` | index of third-party benchmark audits, rebuilt from `findings/*/finding.json` by `tools/build_audit_index.py` |
+| `findings/robotwin-2.0/` | RoboTwin 2.0 resolution console and paired-separation reading; per-task transcribed table, two-caliber contrast, tasks to separate |
+| `findings/robocoliseum-s2/` | RoboColiseum Season II archived readout: paired-difference intervals, episode-budget inversion, ERS Rung C skeleton; reproduced from `fixtures.py` |
 
 ## Check it
 

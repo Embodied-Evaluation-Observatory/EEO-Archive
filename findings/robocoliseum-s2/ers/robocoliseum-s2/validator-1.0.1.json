@@ -1,0 +1,170 @@
+{
+  "report": "../deliver/robocoliseum/ers/robocoliseum-s2/report.json",
+  "benchmark": "RoboColiseum Season II (arXiv:2611.27042v2)",
+  "rung": "C",
+  "conformance_target": "benchmark_report",
+  "verdict": "REJECTED",
+  "clause_states": {
+    "ERS-1": [
+      "pass"
+    ],
+    "ERS-2": [
+      "pass"
+    ],
+    "ERS-3": [
+      "missing"
+    ],
+    "ERS-4": [
+      "pass"
+    ],
+    "ERS-5": [
+      "incomplete",
+      "missing"
+    ],
+    "ERS-6": [
+      "vacuous"
+    ],
+    "ERS-7": [
+      "vacuous"
+    ],
+    "ERS-8": [
+      "pass"
+    ],
+    "ERS-9": [
+      "pass"
+    ],
+    "ERS-11": [
+      "vacuous"
+    ],
+    "ERS-12": [
+      "vacuous"
+    ],
+    "ERS-13": [
+      "vacuous"
+    ],
+    "ERS-10": [
+      "pass"
+    ]
+  },
+  "blocking_clauses": [
+    "ERS-3",
+    "ERS-5"
+  ],
+  "counts": {
+    "pass": 9,
+    "attested": 0,
+    "warning": 0,
+    "blocking": 4,
+    "vacuous": 5
+  },
+  "findings": [
+    {
+      "clause": "ERS-1",
+      "rule": "R-1.0",
+      "status": "pass",
+      "message": "conformance report matches the schema"
+    },
+    {
+      "clause": "ERS-1",
+      "rule": "R-1.1",
+      "status": "pass",
+      "message": "triple complete"
+    },
+    {
+      "clause": "ERS-1",
+      "rule": "R-1.3",
+      "status": "pass",
+      "message": "no cluster table; nothing per-cell is claimed"
+    },
+    {
+      "clause": "ERS-2",
+      "rule": "R-2.1",
+      "status": "pass",
+      "message": "floor interval printed as [k, N] = [50, 1200]"
+    },
+    {
+      "clause": "ERS-3",
+      "rule": "R-3.2",
+      "status": "missing",
+      "message": "no ERS-3 attestation: a pre-registration cannot be inferred from data"
+    },
+    {
+      "clause": "ERS-4",
+      "rule": "R-4.8",
+      "status": "pass",
+      "message": "Rung C artifact set present (k = 50, N = 1200)"
+    },
+    {
+      "clause": "ERS-5",
+      "rule": "R-5.1",
+      "status": "incomplete",
+      "message": "recompute fields missing: commit, seeds, scripts"
+    },
+    {
+      "clause": "ERS-5",
+      "rule": "R-5.2",
+      "status": "incomplete",
+      "message": "no numeric tolerance: 'approximately' is not a tolerance"
+    },
+    {
+      "clause": "ERS-5",
+      "rule": "R-5.3",
+      "status": "missing",
+      "message": "no ERS-5 attestation: reproduction is attested, not verified here"
+    },
+    {
+      "clause": "ERS-6",
+      "rule": "R-6.0",
+      "status": "vacuous",
+      "message": "no p-values and no claims_tests at Rung C: ERS-6 had nothing to check"
+    },
+    {
+      "clause": "ERS-7",
+      "rule": "R-7.0",
+      "status": "vacuous",
+      "message": "no annotation block at Rung C: ERS-7 had nothing to check"
+    },
+    {
+      "clause": "ERS-8",
+      "rule": "R-8.2",
+      "status": "pass",
+      "message": "degenerate rule printed with an exclusion declaration"
+    },
+    {
+      "clause": "ERS-9",
+      "rule": "R-9.3",
+      "status": "pass",
+      "message": "budget on rho_hi with rho_hi = 0.1 and a source"
+    },
+    {
+      "clause": "ERS-9",
+      "rule": "R-9.0",
+      "status": "pass",
+      "message": "rung C declared with estimator 'four-track cluster mean; per-cell rho is not identifiable at Rung C'"
+    },
+    {
+      "clause": "ERS-11",
+      "rule": "R-11.0",
+      "status": "vacuous",
+      "message": "no judges declared: no automated judgement, so no calibration is owed"
+    },
+    {
+      "clause": "ERS-12",
+      "rule": "R-12.0",
+      "status": "vacuous",
+      "message": "no planner declared: a release that does not plan owes no search accounting"
+    },
+    {
+      "clause": "ERS-13",
+      "rule": "R-13.0",
+      "status": "vacuous",
+      "message": "no stability block declared: no seed dispersion is claimed"
+    },
+    {
+      "clause": "ERS-10",
+      "rule": "R-10.0",
+      "status": "pass",
+      "message": "every key is declared and the target is recognised"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "finding_id": "robocoliseum-s2",
+  "object": "RoboColiseum Season II (arXiv:2611.27042v2, with the OpenAI Voyager reference batch)",
+  "board": "RoboColiseum Season II",
+  "level": "L1",
+  "ers_target": "Rung C (skeleton, synthesized)",
+  "ers_verdict": "REJECTED (missing evidence; blocking ERS-3, ERS-5; not a benchmark failure)",
+  "reading_id": "eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1",
+  "signable": false,
+  "retrieved": "2026-12-30",
+  "note": "audits/2026-12-30-robocoliseum-s2-2611.27042.md",
+  "dashboard": "findings/robocoliseum-s2/dashboard-robocoliseum-s2.html",
+  "readout_bundle": "findings/robocoliseum-s2/",
+  "boundary": "EEO does not rule on any ranking error; this audit translates the organizers' own admitted missing per-case denominators and independent-repeat uncertainty into a recomputable episode budget, so readers can see how much statistical information the top gap carries within the public information boundary.",
+  "summary": "On public aggregates, the ten adjacent top-ranked RoboColiseum II pairs each include 0 in their paired-difference 95% interval; separating the 4.32-pt reference gap requires 1,030 (ICC=0) to 3,397 (ICC=0.10) episodes per system, and the inherited 1,200-episode capacity only marginally covers ICC≈0.",
+  "sources": [
+    {"label": "arXiv:2611.27042v2", "url": "https://arxiv.org/abs/2611.27042", "retrieved": "2026-12-30"},
+    {"label": "arXiv:2610.23479v4", "url": "https://arxiv.org/abs/2610.23479", "retrieved": "2026-12-30"},
+    {"label": "robocoliseum.ai Season II leaderboard", "url": "https://robocoliseum.ai/robocoliseum/leaderboard", "retrieved": "2026-12-30"}
+  ]
+}
