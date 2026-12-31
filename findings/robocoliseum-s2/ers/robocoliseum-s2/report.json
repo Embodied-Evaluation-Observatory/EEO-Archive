@@ -1,13 +1,13 @@
 {
   "ers_version": "1.0.1",
-  "standard_version_cited": "EEO-ERS 1.0.1 (released 2026-12-26); validated 2026-12-30",
+  "standard_version_cited": "EEO-ERS 1.0.1 (released 2026-12-26); validated 2026-12-31",
   "conformance_target": "benchmark_report",
   "report": {
     "benchmark": "RoboColiseum Season II (arXiv:2611.27042v2)",
     "url": "https://arxiv.org/abs/2611.27042",
     "release": {
       "id": "2611.27042v2",
-      "date": "2026-12-30"
+      "date": "2026-12-31"
     }
   },
   "triple": {
@@ -56,7 +56,7 @@
     "threshold": "not separately preregistered in the public aggregate",
     "analysis_plan": "no repeated-evaluation design disclosed",
     "exclusions": "not disclosed before the run",
-    "cohort_rule": "14 public aggregate entries; Agent and VLA ranked separately"
+    "cohort_rule": "19 unique systems across two source queues (14 Agent, 5 VLA; 23 source rows with 4 cross-batch duplicates — Fable, Astra, Opus, π0.5 — counted once); Agent and VLA ranked separately; adjacency evaluated per queue and within one category; cohort-B VLA rows have undisclosed denominators and no budget; cohort-A VLA rows use the disclosed N=255, k=50, m≈5.1 design"
   },
   "type1": [],
   "claims_tests": [],

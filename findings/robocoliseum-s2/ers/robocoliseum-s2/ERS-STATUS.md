@@ -4,10 +4,10 @@ Audit level EEO L1 · synthesized ERS Rung C skeleton · validator recorded belo
 
 ## Validator and version (ERS-10)
 
-- Report skeleton: `report.json` (k=50 tasks, N=1,200 Agent episodes as the Paper B
-  submission's own design; budget basis ρ_hi=0.10).
+- Report skeleton: `report.json` (k=50 tasks, N=1,200 Agent episodes = the organizer-run
+  count for the Paper B submission per §4.2; budget basis ρ_hi=0.10).
 - **Official verdict: EEO-ERS 1.0.1** (released 2026-12-26), its standard-bundled
-  validator `tools/validate.py` (`schema/ers-report.schema.json`), run 2026-12-30.
+  validator `tools/validate.py` (`schema/ers-report.schema.json`), run 2026-12-31 (rc2).
   Machine output: `validator-1.0.1.json` (verdict REJECTED, exit code 1).
 - Draft checkpoints 0.9.1-draft and 0.11.0-draft were run earlier and returned the
   same blocking clauses (ERS-3, ERS-5); they are retained here as history only. The

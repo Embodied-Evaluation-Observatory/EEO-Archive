@@ -1,8 +1,8 @@
 {
-  "reading_id": "eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1",
+  "reading_id": "eeo-dsr/findings/robocoliseum-s2/0.1.0-rc2",
   "schema": "eeo-dsr/readings/0.1",
   "retrieved": "2026-12-30",
-  "board": "RoboColiseum Season II (arXiv:2611.27042v2)",
+  "board": "RoboColiseum Season II",
   "status": "research_readout",
   "nees_record": "not_issued",
   "nominal_95_claim": "not_permitted",
@@ -17,13 +17,51 @@
       "measured_coverage": null,
       "simulation": null,
       "size_table": "public aggregate only; no per-rollout table",
-      "rows": 10,
+      "rows": 19,
       "separation_criteria": {
         "marginal_overlap_screen": "descriptive only; two track-cluster marginal intervals overlap or not. Not a significance test.",
         "paired_difference_test": "matched-track d_i, t(df=3) 95% interval; separable when interval excludes 0. This is the criterion a separation claim rests on.",
-        "pairs_total": 55,
-        "marginal_non_overlap": 9,
-        "paired_separable": 12
+        "pairs_total": 91,
+        "marginal_non_overlap": 15,
+        "paired_separable": 35,
+        "vla_pairs_total": 10,
+        "vla_marginal_non_overlap": 0,
+        "vla_paired_separable": 0,
+        "universe": "23 source rows; 4 cross-batch duplicates (3 Agent + π0.5) counted once; 19 unique systems (14 Agent, 5 VLA)."
+      },
+      "cohorts": {
+        "A": {
+          "agent": {
+            "entries": 8,
+            "pairs_total": 28,
+            "marginal_non_overlap": 0,
+            "paired_sep": 3,
+            "adjacent": 7
+          },
+          "vla": {
+            "entries": 3,
+            "pairs_total": 3,
+            "marginal_non_overlap": 0,
+            "paired_sep": 0,
+            "adjacent": 2
+          }
+        },
+        "B": {
+          "agent": {
+            "entries": 9,
+            "pairs_total": 36,
+            "marginal_non_overlap": 3,
+            "paired_sep": 14,
+            "adjacent": 8
+          },
+          "vla": {
+            "entries": 3,
+            "pairs_total": 3,
+            "marginal_non_overlap": 0,
+            "paired_sep": 0,
+            "adjacent": 2
+          }
+        }
       }
     },
     "NEES": {
@@ -35,8 +73,8 @@
       "reason": "feature-dispersion reading not built; no feature-level records disclosed"
     }
   },
-  "row_universe": "14 public aggregate entries (11 Agent, 3 VLA), assembled from two snapshots; reference batch scores via press report",
-  "cohort_note": "Eight Agent and three VLA entries are from paperA Table III/IV; three Agent entries (HexaShell, Xiaomi-R1, Xiaomi-R0) are from paperB Tab.2. They are different batches/conditions and must not be read as one controlled cohort ranking.",
+  "row_universe": "19 unique systems (14 Agent, 5 VLA) across the two reported queues; 23 source rows with 4 cross-batch duplicates (3 Agent + π0.5) counted once in the descriptive merged universe; reference batch scores via press report",
+  "cohort_note": "RoboColiseum has two leaderboard categories, Agent and VLA (the Season II 'policy'/WAM board is the VLA board, not a third category). Adjacency and pairs are computed within each source queue and category: cohort A = paperA Table III/IV (8 Agent, 3 VLA), cohort B = paperB Table 2 (9 Agent, 3 VLA). Pairs and adjacency are never formed across Agent/VLA or across the two queues. The two papers are different batches/conditions and are not read as one controlled cohort ranking. Cohort-B VLA rows have undisclosed denominators and carry no budget; cohort-A VLA rows use the disclosed Paper A design N=255, m≈5.1. The 58.4 reference entry has no track scores and no published denominator.",
   "sources": [
     {
       "label": "arXiv:2611.27042v2",
@@ -46,9 +84,15 @@
     },
     {
       "label": "arXiv:2610.23479v4",
-      "where": "Tab.2 (HexaShell-submitted entries; 1,200 episodes / 50 tasks reported for that submission's own design)",
+      "where": "Tab.2 (RoboColiseum Season II rows reported by the HexaShell paper; §4.2: organizers ran and scored that submission on 1,200 episodes of the 50 tasks; VLM-named entries are the organizers' baseline agent [47] with that VLM)",
       "url": "https://arxiv.org/abs/2610.23479",
       "retrieved": "2026-12-30"
+    },
+    {
+      "label": "lose4578/Auriga repository",
+      "where": "eval UUID 984582cd-7504-4292-b762-01ea949aa6d9, revision 59e0cb84ab43b41914242d311d1ab85e903553f5; four-track 4dp values are the first-hand primary",
+      "url": "https://github.com/lose4578/Auriga",
+      "retrieved": "2026-12-31"
     },
     {
       "label": "robocoliseum.ai Season II leaderboard",
@@ -59,11 +103,16 @@
     "OpenAI Voyager reference batch, press relay 2026-12-21/22"
   ],
   "reissue_trigger": "Per-task or per-rollout records (task id, seed/layout, outcome, scoring rule), ICC, and a repeated-evaluation design are disclosed; this reading is then recomputed and re-issued under a new version token, not withdrawn and rewritten as a new note.",
-  "supersedes": null,
+  "supersedes": "eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1",
   "caveats": [
-    "Agent and VLA are ranked separately; no cross-category causal comparison.",
+    "Agent and VLA are ranked in separate leaderboards; no cross-category causal comparison.",
+    "The cohort-B VLA rows (Xiaomi R1/R0, π0.5) have undisclosed denominators; no episode budget is computed for them.",
+    "The descriptive merged universe dedupes the four cross-batch overlaps (Fable, Astra, Opus, π0.5) by id; overlap systems carry their cohort-A values, and the cohort-B duplicate row is retained for the B-internal analysis. Merged-universe pairs are descriptive only and carry no cross-queue adjacency claim.",
     "The 58.4 reference entry has no track scores and no published denominator; its Neff, interval and budget cannot be computed from public data.",
     "Required episodes are per system; a paired comparison totals twice that.",
-    "The Agent m=24 (1,200/50) capacity is the paperB submission's own design; other Agent denominators are undisclosed, so the Agent budgets are an illustrative order-of-magnitude on that capacity."
+    "The Agent m=24 (1,200/50) capacity is the organizer-run episode count for the paperB submission; other Agent denominators are undisclosed, so the Agent budgets are an illustrative order-of-magnitude on that capacity.",
+    "The cohort-A VLA budget uses the Paper A disclosed design N=255, 50 tasks, m≈5.1; the cohort-B VLA design is undisclosed.",
+    "Auriga's per-task episode count is undisclosed; its adjacent budget inherits the m=24 assumption.",
+    "Endpoints are computed from the warehouse 4dp board values; the Paper B 1dp/2dp values are a cross-check only."
   ]
 }

@@ -24,7 +24,8 @@ Please release, with the paper or in a repository:
    reader reproduce the track aggregates and measure between-task variance directly.
 2. **Per-entry denominators**: episode counts and task counts for each Agent entry. The paper
    prints only the VLA design (N=255, 50 tasks); the Agent 1,200 episodes / 50 tasks figure
-   describes one submission's own design (arXiv:2610.23479v4), not the Agent board as a whole.
+   is the organizer-run episode count for the Paper B submission (arXiv:2610.23479v4 §4.2),
+   not that submission's own design, and not the Agent board as a whole.
 3. **Repeated-evaluation design and uncertainty**: whether systems were run more than once,
    the independent-repeat uncertainty, and the task-cluster ICC (or the per-task scores from
    which it can be estimated). The public aggregates do not disclose a task-cluster ICC.

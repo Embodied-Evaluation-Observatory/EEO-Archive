@@ -36,7 +36,7 @@ def main():
         for b in agents[i + 1:]:
             flag = "OVERLAP" if a["lo"] <= b["hi"] and b["lo"] <= a["hi"] else "separate"
             print(f"{a['label']:28} vs {b['label']:28} {flag}")
-    print(f"\nAgent 边际重叠对：{ov['overlap']}/{ov['pairs']}；边际不重叠 {comp['hero']['marginal_sep']}")
+    print(f"\nAgent 边际重叠对：{ov['overlap']}/{ov['pairs']}；边际不重叠 {comp['hero']['marginal_non_overlap']}")
     print(f"\n== 2b. 配对差值 t(df=3) 95% 区间（分离判据） ==")
     for p in comp["pairs"]:
         if p["pair_sep"]:
@@ -50,15 +50,23 @@ def main():
         for r in blk["rows"]:
             print(f"{r['icc']:>5} {r['deff']:6.2f} {r['min_gap']:16.2f}")
 
-    print("\n== 4. 参考对 4.32 分（58.4 vs 54.1）所需每系统回合数 ==")
+    print("\n== 4. 参考对 4.32 分（58.4 vs 54.1，均为 Agent）所需每系统回合数 ==")
     for r in budget432():
-        print(f"  ICC={r['icc']}  Agent m=24: {r['agent']:6d}   VLA m≈5.1: {r['vla']:6d}")
+        print(f"  ICC={r['icc']}  Agent m=24: {r['agent']:6d}")
 
-    print("\n== 5. 官方 Agent 相邻名次对：分开所需每系统回合数（m=24, 50 任务） ==")
-    print(f"{'较高分':26} {'较低分':26} {'差':>6} {'Neff*/组':>9} {'N@ICC0':>8} {'N@.05':>8} {'N@.10':>8}")
+    print("\n== 5. 队列内相邻名次对：分开所需每系统回合数 ==")
+    print(f"{'较高分':26} {'较低分':26} {'类别':6} {'差':>6} {'Neff*/组':>9} {'N@ICC0':>8} {'N@.05':>8} {'N@.10':>8}")
     for r in adjacent_rows():
-        print(f"{r['a']:26} {r['b']:26} {r['gap']:6.2f} {r['neff']:9.1f} "
-              f"{r['n0']:8d} {r['n05']:8d} {r['n10']:8d}")
+        if not r["has_budget"]:
+            print(f"{r['a']:26} {r['b']:26} {r['category']:6} [VLA on cohort B; denominator undisclosed, no budget] "
+                  f"CI[{r['pair_lo']:.2f},{r['pair_hi']:.2f}]")
+        elif r["resolution_limited"]:
+            bl = r["budget_low"]
+            print(f"{r['a']:26} {r['b']:26} {r['category']:6} {'—':>6} {'—':>9} "
+                  f"≥{bl['n0']:7d} ≥{bl['n05']:7d} ≥{bl['n10']:7d}  [resolution-limited]")
+        else:
+            print(f"{r['a']:26} {r['b']:26} {r['category']:6} {r['gap']:6.2f} {r['neff']:9.1f} "
+                  f"{r['n0']:8d} {r['n05']:8d} {r['n10']:8d}")
 
     print("\n说明：")
     print("- 赛道聚类区间把 4 个赛道当独立簇；回合级方差在公开聚合数据上不可估。")
