@@ -20,7 +20,7 @@ episode-budget inversion out — can be copied to audit another benchmark.
 | `dashboard_gen.py` | Generates the rc2 exhibit page at the versioned path `dashboard-robocoliseum-s2-0.1.0-rc2.html`; `--write` writes that HTML, `--check` verifies embedded `DATA` matches the recomputation and en/zh key parity. The rc1 exhibit `dashboard-robocoliseum-s2.html` is a frozen release snapshot (sha256 recorded in `finding.json` `versions[]`) and is never overwritten by regeneration. |
 | `readings/robocoliseum-s2/` | DSR readout: `reading.json` metadata, `itr_robocoliseum_s2.csv` budget rows, `adjacent-table.md`, `ITR-READOUT.md`, `build_readings.py`. |
 | `ers/robocoliseum-s2/` | Synthesized ERS Rung C skeleton `report.json`, the 1.0.1 machine verdict `validator-1.0.1.json`, and `ERS-STATUS.md`. |
-| `check_all.py` | Consistency gate: CSV ↔ fixtures, note table ↔ fixtures, rc2 dashboard `DATA` ↔ fixtures, governance markers, and per-version dashboard sha256 pairing (rc1 frozen snapshot + rc2 release snapshot) against `finding.json` `versions[]`. |
+| `check_all.py` | Consistency gate: CSV ↔ fixtures, note table ↔ fixtures, rc2 dashboard `DATA` ↔ fixtures, governance markers, per-entry category/source label resolution to non-empty en/zh strings, a rendered-markup scan for `undefined`/`NaN`/blank cells, and per-version dashboard sha256 pairing (rc1 frozen snapshot + rc2 release snapshot) against `finding.json` `versions[]`. |
 
 ## Reproduce
 

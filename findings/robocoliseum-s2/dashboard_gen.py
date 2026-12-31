@@ -45,7 +45,7 @@ STR = {
         "tile_overlap_k": "Paired-separable pairs",
         "tile_overlap_n": "Agent pairs whose matched-track paired 95% interval excludes 0",
         "tile_gap_k": "Reference gap",
-        "tile_gap_n": "58.4 vs 54.1, cross-condition system point difference",
+        "tile_gap_n": "58.4 vs 54.08, cross-condition system point difference",
         "tile_budget_k": "Budget · ICC 0",
         "tile_budget_n": "Episodes per system needed to separate 4.32 pts",
         "c1_num": "01 — Two readings",
@@ -65,6 +65,7 @@ STR = {
         "th_overall": "Overall", "th_sd": "SD", "th_lo": "95% low", "th_hi": "95% hi",
         "th_pairci": "Paired 95% CI",
         "cat_Agent": "Agent", "cat_VLA": "VLA",
+        "src_paperA": "Paper A T3/IV", "src_paperB": "Paper B Tab.2", "src_auriga": "Auriga repo",
         "note_rug": "Gemini 4 Argon dexterous sub-suite aggregation is unresolved; its derived Overall is flagged.",
         "c3_num": "03 — Separation budget",
         "c3_h2": "What separating a gap requires, in episodes per system",
@@ -119,7 +120,7 @@ STR = {
         "tile_overlap_k": "配对可分对",
         "tile_overlap_n": "配对差值 95% 区间不含 0 的 Agent 对",
         "tile_gap_k": "参考分差",
-        "tile_gap_n": "58.4 对 54.1，跨条件系统点差",
+        "tile_gap_n": "58.4 对 54.08，跨条件系统点差",
         "tile_budget_k": "预算 · ICC 0",
         "tile_budget_n": "分开 4.32 分所需每系统回合数",
         "c1_num": "01 — 两种读数",
@@ -139,6 +140,7 @@ STR = {
         "th_overall": "Overall", "th_sd": "SD", "th_lo": "95% 下限", "th_hi": "95% 上限",
         "th_pairci": "配对 95% 区间",
         "cat_Agent": "Agent", "cat_VLA": "VLA",
+        "src_paperA": "论文 A T3/IV", "src_paperB": "论文 B 表 2", "src_auriga": "Auriga 仓库",
         "note_rug": "Gemini 4 Argon 灵巧子套件聚合口径未解决，派生 Overall 存疑，已标注。",
         "c3_num": "03 — 分开预算",
         "c3_h2": "分开一个分差所需的每系统回合数",
@@ -472,16 +474,12 @@ const f1 = x => (x==null||!isFinite(x))?"–":Number(x).toFixed(1);
 const f2 = x => (x==null||!isFinite(x))?"–":Number(x).toFixed(2);
 const nf = x => Number(x).toLocaleString("en-US");
 
-const SRCS = {
-  en: {paperA: "Paper A T3/IV", paperB: "Paper B Tab.2"},
-  zh: {paperA: "论文 A T3/IV", paperB: "论文 B 表 2"},
-};
 function entriesRows(){
   return DATA.entries.map(r=>{
     const rug = r.note ? " flag" : "";
     return `<tr><td class="sys${rug}">${r.label}${rug?" ‡":""}</td>`+
       `<td class="cat">${t("cat_"+r.cat)}</td>`+
-      `<td class="cat">${(SRCS[L]||SRCS.en)[r.source]}</td>`+
+      `<td class="cat">${t("src_"+r.source)}</td>`+
       `<td>${f1(r.overall)}</td><td>${f1(r.sd)}</td>`+
       `<td>${f1(r.lo)}</td><td>${f1(r.hi)}</td></tr>`;
   }).join("");

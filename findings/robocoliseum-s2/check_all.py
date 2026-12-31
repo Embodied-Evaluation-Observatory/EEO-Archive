@@ -18,6 +18,7 @@ import csv
 import hashlib
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +108,23 @@ embedded = dashboard_gen._balanced_json(open(RC2_HTML, encoding="utf-8").read(),
 strings = dashboard_gen._balanced_json(open(RC2_HTML, encoding="utf-8").read(), "const STR =")
 check(embedded == payload, "rc2 dashboard DATA does not match fixtures recomputation")
 check(set(strings["en"]) == set(strings["zh"]), "STR en/zh key parity fails")
+
+# 3b. every rendered category/source label must resolve to a non-empty en/zh STR
+#     key. Previously only DATA<->fixtures and en/zh parity were checked, so a
+#     source key absent from the label table rendered as `undefined` in the page.
+for e in payload["entries"]:
+    for lang in ("en", "zh"):
+        check(bool(strings[lang].get("cat_" + e["cat"])),
+              f"missing {lang} category label cat_{e['cat']}")
+        check(bool(strings[lang].get("src_" + e["source"])),
+              f"missing {lang} source label src_{e['source']} ({e['id']})")
+
+# 3c. the finished exhibit must not carry unresolved labels, numeric sentinels
+#     or blank label/value cells in its shipped markup.
+html_text = open(RC2_HTML, encoding="utf-8").read()
+check(not re.search(r">undefined<", html_text), "rc2 exhibit renders an unresolved 'undefined' label")
+check(not re.search(r">NaN<", html_text), "rc2 exhibit renders a NaN sentinel")
+check(not re.search(r"<td[^>]*>\s*</td>", html_text), "rc2 exhibit has an empty label/value cell")
 
 check(os.path.exists(RC1_HTML), "frozen rc1 dashboard missing")
 if rc1_meta:

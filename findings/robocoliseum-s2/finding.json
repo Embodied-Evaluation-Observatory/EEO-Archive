@@ -30,7 +30,7 @@
       "retrieved": "2026-12-31",
       "note": "audits/2026-12-31-robocoliseum-s2-2611.27042.md",
       "dashboard": "findings/robocoliseum-s2/dashboard-robocoliseum-s2-0.1.0-rc2.html",
-      "dashboard_sha256": "2c9d80703a368fffd4a5aeb03187cb8a67b8c93f91c79d9f26305ef2c041337e",
+      "dashboard_sha256": "1593a11fbe29fa2701d73cb342ca44c7bfc9a18d7c3c5ab14e4ae8dd00bcc13c",
       "signable": false,
       "summary": "rc2: full Paper B Table 2 transcript archived. Two leaderboard categories only, Agent and VLA (the Season II 'policy'/WAM board is the VLA board, not a third category); two source queues. 23 source rows, 4 cross-batch duplicates (3 Agent + π0.5) counted once, 19 unique systems (14 Agent, 5 VLA); merged-universe pairs are descriptive only and overlap systems carry their cohort-A values. Paper A: 8 Agent, 28 pairs, 3 paired-separable, 7 adjacent; 3 VLA, 3 pairs, 0 paired-separable, 2 adjacent, on the disclosed N=255, m≈5.1 design. Paper B: 9 Agent, 36 pairs, 14 paired-separable, 8 adjacent; 3 VLA, 3 pairs, 0 paired-separable, 2 adjacent, denominators undisclosed and no budget. Every adjacent pair includes 0 in its paired-difference 95% interval. Separating the 4.32-pt Agent reference gap requires 1,030 (ICC=0) to 3,397 (ICC=0.10) episodes per system; the organizer-run 1,200-episode capacity only marginally covers ICC≈0. The cohort-A VLA full range 5.29 pts is below its ICC=0 resolution floor 8.68. The Omnimind−baseline gap is resolution-limited (both printed 1dp Overall, envelope locked to the printed-total layer |δ|<0.2); only a δ=0.2 lower bound is printed."
     }
