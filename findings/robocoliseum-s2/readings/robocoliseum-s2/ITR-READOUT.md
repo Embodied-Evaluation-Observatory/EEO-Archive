@@ -1,9 +1,9 @@
 # RoboColiseum Season II — ITR 预算反推研究读数（不是记录）
 
-- 读数标识：`eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1`
-- 取回日期：2026-12-30。来源：arXiv:2611.27042**v2** Table III/IV（Eq.7–10；v1→v2 表格已复核未改）、arXiv:2610.23479v4 Tab.2、robocoliseum.ai 第二赛季榜单快照（仅总分）、OpenAI Voyager 参考批次分数（媒体转述）。
+- 读数标识：`eeo-dsr/findings/robocoliseum-s2/0.1.0-rc2`，`supersedes: eeo-dsr/findings/robocoliseum-s2/0.1.0-rc1`。
+- 取回日期：2026-12-30（Auriga 仓库 2026-12-31 复核）。来源：arXiv:2611.27042**v2** Table III/IV（Eq.7–10；v1→v2 表格已复核未改）、arXiv:2610.23479v4 Tab.2 全表、lose4578/Auriga 仓库（eval 984582cd，rev 59e0cb8）、robocoliseum.ai 第二赛季榜单快照（仅总分）、OpenAI Voyager 参考批次分数（媒体转述）。
 - 状态：研究读数（`research_readout`），`nees_record: not_issued`，`nominal_95_claim: not_permitted`。**可签发 ≠ 已签发记录。** 本读数不是客户本地层 2 预检日志，不挂 `pre_check_not_a_record` 标记。
-- 队列提示：8 Agent + 3 VLA 来自论文 A 快照，HexaShell、Xiaomi-R1、Xiaomi-R0 来自论文 B 表；不同批次/条件不构成同一受控队列排名。
+- 队列提示：相邻关系只在各来源队列内、同一类别内计算——队列 A = 论文 A 表 III/IV（8 Agent、3 VLA），队列 B = 论文 B 表 2（9 Agent、3 VLA）。RoboColiseum 只有 Agent、VLA 两个类别；第二赛季 "policy"/WAM 榜就是 VLA 榜，不是第三类。两份材料是不同批次/条件，不构成同一受控队列排名，不在混合合并序上判定相邻，Agent×VLA 也不成对。队列 B 的 VLA 行分母未披露、不出预算；队列 A 的 VLA 行采用论文 A 披露设计 N=255、m≈5.1。Omnimind−baseline 一对两 Overall 均为 1dp，真 δ∈(0, 0.20)，只印 δ=0.20 下界。
 
 ## 这份读数在算什么
 
@@ -46,16 +46,16 @@ ITR（独立试次折算）的正向用法是：给定簇轴 ICC，N 个回合�
 
 ## 边界与再签发
 
-- Agent 与 VLA 分榜，不做跨类别因果比较。
+- Agent、VLA 分榜，不做跨类别因果比较。
 - 58.4 参考条目无分赛道分、分母未公开，其 Neff、区间与预算不能从公开数据计算。
 - 回合数按每系统计；成对比较总回合数为其两倍。
 - **再签发触发**：一旦平台披露逐任务/逐回合记录（任务 id、种子/布局、结局、评分
   规则）、ICC 与重复试验设计，本读数按新版本标识重算并重新签发，而不是撤回后
-  重写一份新 note。当前版本 `supersedes: null`。
+  重写一份新 note。rc2 `supersedes: 0.1.0-rc1`；旧 2026-12-30 note 字节不动。
 
 ## 文件
 
-- `itr_robocoliseum_s2.csv`：相邻 Agent 对与参考对在 ICC 0.00/0.05/0.10 下的
-  Neff* 与每系统回合预算；每行带最不利口径标注与 `signable` 字段。
+- `itr_robocoliseum_s2.csv`：分源队列 × 分类别相邻对与参考对在 ICC 0.00/0.05/0.10 下的
+  Neff* 与每系统回合预算；分辨率限界行为空预算并附 δ=0.20 下界；队列 B 的 VLA 行预算留空；每行带最不利口径标注与 `signable` 字段。
 - `reading.json`：机器可读元数据（版本标识、签发状态、三项读数状态、再签发触发）。
 - `build_readings.py`：由 `fixtures.py` 重生上述文件；数字不手抄。
